@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="xc-messages.png" alt="XC-Messages" width="200">
+<img src="xc-messages.png" alt="XC-Messages" width="128">
 
 # Messages
 
@@ -158,11 +158,11 @@ infile.close(); // finish the file and release resource
 ```
 ## 2. Learn More
 
-<p align="center">
-  <img src="images/learn-more.png" alt="The xcmessages.pdf guide: introduction, worked examples, custom bindings" width="760">
-</p>
+Please see `examples/` for a few concise Python and C++ apps to demonstrate basic usage.
 
-Please see `xcmessages.pdf` for thorough introduction and examples.
+A bundled LLM-generated XC-file editor demonstrates compatible app generation upon a well-formed schema. This can be a useful tool, but it barely touches the possibilities with human interaction and machine automation. We are starting to explore the branches of possibilities but have yet to pursue 99% of it. Play around; you will likely discover something new everyone can do!
+
+Try the XC-file editor Python app: `cd editor; python3 xcmessages_editor.py`
 
 ## 3. license and fair use
 
