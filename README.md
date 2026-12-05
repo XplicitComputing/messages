@@ -156,13 +156,37 @@ Messages::Vector64 msg; // create an empty message container
 msg.ParseFromIStream(&infile); // de-serialize binary file to fill message
 infile.close(); // finish the file and release resource
 ```
+
+### 1.5. editor apps (for convenience)
+
+Bundled LLM-generated XC-file editors demonstrate compatible app generation leveraging the open schema. These editors can be a useful tools for viewing and editing XCS, XCG, XCO, and XCM files, but they barely touches the possibilities of human interaction and machine automation. We are starting to explore the possibilities; we encourage everyone to play around; you will likely discover something new everyone can do!
+
+Python apps require the Protobuf plug installed:
+```
+pip install protobuf
+```
+
+or
+```
+sudo apt install python3-protobuf
+```
+
+Run the GUI-based XC-editor: 
+```
+cd editor
+python3 xc-editor-gui.py
+```
+The TUI-based XC-editor permits access over SSH: 
+```
+cd editor
+python3 xc-editor-tui.py
+```
+
+
 ## 2. Learn More
 
-Please see `examples/` for a few concise Python and C++ apps to demonstrate basic usage.
+Refer to `examples/` for a few concise Python and C++ apps that demonstrate basic code integration.
 
-A bundled LLM-generated XC-file editor demonstrates compatible app generation upon a well-formed schema. This can be a useful tool, but it barely touches the possibilities with human interaction and machine automation. We are starting to explore the branches of possibilities but have yet to pursue 99% of it. Play around; you will likely discover something new everyone can do!
-
-Try the XC-file editor Python app: `cd editor; python3 xcmessages_editor.py`
 
 ## 3. license and fair use
 
