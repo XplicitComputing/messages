@@ -1,0 +1,167 @@
+== unit + round-trip + golden-file tests
+== element type mappings
+  [ok]   XC 1 (NODE1) -> VTK 10
+  [ok]   XC 1 -> Gmsh 0
+  [ok]   VTK 10 -> XC
+  [ok]   Gmsh 0 -> XC
+  [ok]   XC 2 (LINE2) -> VTK 3
+  [ok]   XC 2 -> Gmsh 1
+  [ok]   VTK 3 -> XC
+  [ok]   Gmsh 1 -> XC
+  [ok]   XC 20 (TRI3) -> VTK 5
+  [ok]   XC 20 -> Gmsh 2
+  [ok]   VTK 5 -> XC
+  [ok]   Gmsh 2 -> XC
+  [ok]   XC 24 (QUAD4) -> VTK 8
+  [ok]   XC 24 -> Gmsh 3
+  [ok]   VTK 8 -> XC
+  [ok]   Gmsh 3 -> XC
+  [ok]   XC 30 (TET4) -> VTK 9
+  [ok]   XC 30 -> Gmsh 8
+  [ok]   VTK 9 -> XC
+  [ok]   Gmsh 8 -> XC
+  [ok]   XC 45 (HEX8) -> VTK 13
+  [ok]   XC 45 -> Gmsh 9
+  [ok]   VTK 13 -> XC
+  [ok]   Gmsh 9 -> XC
+  [ok]   unknown VTK type id rejected
+  [ok]   unknown Gmsh tcode rejected
+  [ok]   unsupported XC code -> VTK rejected
+== core helpers
+  [ok]   topo_nodes shape
+  [ok]   12 cells parsed
+  [ok]   hex stride 8
+  [ok]   tet stride 4
+  [ok]   region ids present
+  [ok]   scalar field shape (29,1)
+  [ok]   vector field shape (29,3)
+== round trips
+  [ok]   vtu rt: node coords exact
+  [ok]   vtu rt: cell types exact
+  [ok]   vtu rt: region ids exact
+  [ok]   vtu rt: connectivity exact
+  [ok]   vtu rt: field count
+  [ok]   vtu rt: field 'T' exact
+  [ok]   vtu rt: field 'v' exact
+  [ok]   vtk rt: node coords exact
+  [ok]   vtk rt: cell types exact
+  [ok]   vtk rt: region ids exact
+  [ok]   vtk rt: connectivity exact
+  [ok]   vtk rt: field count
+  [ok]   vtk rt: field 'T' exact
+  [ok]   vtk rt: field 'v' exact
+  [ok]   msh rt: node coords exact
+  [ok]   msh rt: cell types exact
+  [ok]   msh rt: region ids exact
+  [ok]   msh rt: connectivity exact
+  [ok]   msh rt: field count
+  [ok]   msh rt: field 'T' exact
+  [ok]   msh rt: field 'v' exact
+== cross-format agreement
+  [ok]   vtu vs vtk: nodes identical
+  [ok]   vtu vs vtk: cells identical
+  [ok]   vtu vs msh: nodes identical
+  [ok]   vtu vs msh: cells identical
+== golden files (hand-written)
+  [ok]   vtk golden: 12 nodes
+  [ok]   vtk golden: tet+hex types
+  [ok]   vtk golden: region ids 7,8
+  [ok]   vtk golden: conn exact
+  [ok]   vtk golden: T values
+  [ok]   msh golden: 4 nodes
+  [ok]   msh golden: tet type
+  [ok]   msh golden: region id 7
+  [ok]   msh golden: 1-based -> 0-based conn
+  [ok]   vtu golden: 4 nodes
+  [ok]   vtu golden: quad type
+  [ok]   vtu golden: region id 42
+  [ok]   vtu golden: P values
+== error handling
+  [ok]   missing file (vtu)
+  [ok]   missing file (msh)
+  [ok]   out-of-range node index
+  [ok]   unsupported msh version
+== fieldlab integration
+  [ok]   fieldlab gradient runs on imported data
+  [ok]   fieldlab divcurl runs on reference data
+
+78 passed, 0 failed
+
+== CLI smoke: native files + exports to every format
+wrote data/ref.vtu: 29 nodes, 12 cells, 2 field(s) [VTU]
+wrote data/ref.vtk: 29 nodes, 12 cells, 2 field(s) [VTK]
+wrote data/ref.msh: 29 nodes, 12 cells, 2 field(s) [MSH]
+
+== CLI smoke: info on every format
+--- data/ref.xcg
+file     : xc-xfer-reference   (source: n/a)
+ndim     : 3
+nodes    : 29
+cells    : 12  (4 TET4, 8 HEX8)
+bounds   : min=[0.0, 0.0, 0.0] max=[1.0, 1.0, 2.0] (local units)
+--- data/ref.vtu
+file     : ref   (source: n/a)
+ndim     : 3
+nodes    : 29
+cells    : 12  (4 TET4, 8 HEX8)
+bounds   : min=[0.0, 0.0, 0.0] max=[1.0, 1.0, 2.0] (local units)
+field    : T  components=1  units=''  nodes=29
+field    : v  components=3  units=''  nodes=29
+--- data/ref.vtk
+file     : ref   (source: n/a)
+ndim     : 3
+nodes    : 29
+cells    : 12  (4 TET4, 8 HEX8)
+bounds   : min=[0.0, 0.0, 0.0] max=[1.0, 1.0, 2.0] (local units)
+field    : T  components=1  units=''  nodes=29
+field    : v  components=3  units=''  nodes=29
+--- data/ref.msh
+file     : ref   (source: n/a)
+ndim     : 3
+nodes    : 29
+cells    : 12  (4 TET4, 8 HEX8)
+bounds   : min=[0.0, 0.0, 0.0] max=[1.0, 1.0, 2.0] (local units)
+field    : T  components=1  units=''  nodes=29
+field    : v  components=3  units=''  nodes=29
+
+== CLI smoke: full conversion cycle (xcg -> vtu -> xcg)
+wrote test_runs/cycle/cycle.vtu: 29 nodes, 12 cells, 2 field(s) [VTU]
+wrote test_runs/cycle/cycle.xcg: 29 nodes, 12 cells
+wrote test_runs/cycle/cycle|T.xco: components=1 values=29
+wrote test_runs/cycle/cycle|v.xco: components=3 values=87
+
+== demo (round-trips + cross-format + fieldlab integration)
+== reference: 29 nodes, 12 cells, 2 fields
+== round-trip via VTU
+  [PASS] node coordinates exact
+  [PASS] cell types exact
+  [PASS] cell region ids exact
+  [PASS] connectivity exact
+  [PASS] field count preserved
+  [PASS] field 'T' values exact  (components 1->1)
+  [PASS] field 'v' values exact  (components 3->3)
+== round-trip via VTK
+  [PASS] node coordinates exact
+  [PASS] cell types exact
+  [PASS] cell region ids exact
+  [PASS] connectivity exact
+  [PASS] field count preserved
+  [PASS] field 'T' values exact  (components 1->1)
+  [PASS] field 'v' values exact  (components 3->3)
+== round-trip via MSH
+  [PASS] node coordinates exact
+  [PASS] cell types exact
+  [PASS] cell region ids exact
+  [PASS] connectivity exact
+  [PASS] field count preserved
+  [PASS] field 'T' values exact  (components 1->1)
+  [PASS] field 'v' values exact  (components 3->3)
+== cross-format agreement
+  [PASS] vtu == vtk == msh topology
+== schema validity (imported .xco re-parses through the binding)
+  [PASS] Vector64 round-trip 'T'
+  [PASS] Vector64 round-trip 'v'
+
+demo complete: all checks passed
+
+ALL TESTS PASSED
