@@ -1,0 +1,13 @@
+{
+  "target": "data/plate_flow_complete.xcs",
+  "status": 3,
+  "findings": [
+    {
+      "check": "coupling_direction",
+      "severity": "warning",
+      "message": "The coupling direction for the 'no_slip_wall' condition is not specified, which could lead to incorrect boundary treatment.",
+      "field": "",
+      "source": "llm"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+note: no LLM server at http://127.0.0.1:8080; using llama-cli with CFD-copilot-8B.Q8_0.gguf
+
+== setup report -- flat_plate_2d ==
+
+  system: flat_plate_2d
+  llm used: yes
+  wrote: test_runs/setup_llm/partial_completed.xcs
+  changes applied:
+    - model.incompressible_flow.dofs += ['p', 'u', 'v']
+    - model.incompressible_flow.algorithms += ['PISO']
+    - physical_constants.rho = 1.225
+    - physical_constants.nu = 1.789e-05
+    - variables.double.U_inf = 10.0
+    - variables.double.L_plate = 1.0
+  model notes:
+    - Assuming air at sea level with rho = 1.225 kg/m^3 and nu = 1.789e-5 Pa*s
+    - Using PISO algorithm for pressure-velocity coupling
+    - Plate length set to 1 m
+
+  (no findings)
+
+status: Complete (exit 0)

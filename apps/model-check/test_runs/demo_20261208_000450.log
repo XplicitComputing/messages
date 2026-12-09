@@ -1,0 +1,11 @@
+xc-modelqa demo -- verification against exact finding counts
+
+  [PASS] clean system: no findings
+  [PASS] clean system: status Complete (21)
+  [PASS] broken system: exact finding counts
+  [PASS] broken system: status Error (1)
+  [PASS] wire round-trip: identical findings
+
+artifacts written to test_runs/demo_out/
+
+demo result: PASS

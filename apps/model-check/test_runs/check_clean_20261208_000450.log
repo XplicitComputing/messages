@@ -1,0 +1,9 @@
+system   : clean_system   (clean_system.xcs)
+units    : m (enum 2)  [source: meta.length_units]
+vectors  : 4 total, 4 annotated, 4 distinct names
+
+audit: 0 error(s), 0 warning(s), 0 info note(s)
+  ok       : no findings
+
+status   : Complete (21)
+report   : test_runs/check_clean_20261208_000450.json

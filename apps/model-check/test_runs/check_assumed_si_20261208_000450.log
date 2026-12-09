@@ -1,0 +1,9 @@
+system   : assumed_si   (assumed_si.xcs)
+units    : SI meters (assumed)  [source: assumed-SI]
+vectors  : 4 total, 4 annotated, 4 distinct names
+
+audit: 0 error(s), 1 warning(s), 1 info note(s)
+  WARNING M304  [geometry:grid_control]: system assumes SI meters but grid_control.length_units declares in (enum 4)
+  INFO    M305  [meta]: no nonzero length_units found in meta; SI meters assumed (proto3 cannot distinguish unset from 0=mm)
+
+status   : Warning (3)

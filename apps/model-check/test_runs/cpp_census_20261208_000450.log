@@ -1,0 +1,7 @@
+system   : clean_system
+scripts  : 2
+models   : 1
+commands : 3
+variables: 4
+vectors  : 4 (annotated=4 distinct names=4)
+couplings: 1

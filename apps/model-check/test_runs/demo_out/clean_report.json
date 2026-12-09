@@ -1,0 +1,11 @@
+{
+  "tool": "xc-modelqa",
+  "version": "0.1.0",
+  "status": {
+    "code": 21,
+    "name": "Complete"
+  },
+  "timestamp": "2026-12-08T00:04:51",
+  "inputs": [],
+  "findings": []
+}

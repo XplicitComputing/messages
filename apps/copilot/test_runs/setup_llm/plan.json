@@ -1,0 +1,34 @@
+{
+  "system": "flat_plate_2d",
+  "llm_used": true,
+  "fills": {
+    "model.incompressible_flow.dofs": [
+      "p",
+      "u",
+      "v"
+    ],
+    "model.incompressible_flow.algorithms": [
+      "PISO"
+    ],
+    "variables.double.U_inf": 10.0,
+    "variables.double.L_plate": 1.0,
+    "physical_constants.rho": 1.225,
+    "physical_constants.nu": 1.789e-05
+  },
+  "questions": [],
+  "answers": {},
+  "todos": [],
+  "log": [
+    "model.incompressible_flow.dofs += ['p', 'u', 'v']",
+    "model.incompressible_flow.algorithms += ['PISO']",
+    "physical_constants.rho = 1.225",
+    "physical_constants.nu = 1.789e-05",
+    "variables.double.U_inf = 10.0",
+    "variables.double.L_plate = 1.0"
+  ],
+  "notes": [
+    "Assuming air at sea level with rho = 1.225 kg/m^3 and nu = 1.789e-5 Pa*s",
+    "Using PISO algorithm for pressure-velocity coupling",
+    "Plate length set to 1 m"
+  ]
+}

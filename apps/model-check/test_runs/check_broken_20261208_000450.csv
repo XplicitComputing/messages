@@ -1,0 +1,22 @@
+severity,code,location,message
+ERROR,M101,script[0],variables.int: 2 names vs 1 values (parallel arrays must agree)
+ERROR,M102,script[0],duplicate double variable name 'T'
+ERROR,M103,script[0],script has an empty name (scripts are referenced by name)
+ERROR,M104,script[0].command[1],duplicate command id 7 at sequence[1]
+WARNING,M105,script[0].command[0],region_id set without its pair (region_type/region_id)
+ERROR,M106,script[0].command[1],command has an empty function name but claims args_are_set/is_ready
+WARNING,M201,model[0],"model 'heat' lists algorithm 'unknown_alg', not bound to any command in this system (may be a server built-in)"
+ERROR,M202,script[0].command[0],"function 'advect' requires input 'missing_pk', bound neither in script variables nor command data (unbound input)"
+WARNING,M203,script[0].command[0],"function 'advect' references 'alpha', absent from script variables and command data (may be set at runtime)"
+WARNING,M204,model[0],"model 'heat' lists condition 'ghost_cond', not bound to any command in this system (may be a server built-in)"
+ERROR,M205,coupling[0],source_system 'other_system' matches neither the system name nor a declared child
+ERROR,M206,coupling[0],sampling_mode 99 out of range 0-8
+WARNING,M207,coupling[0],enabled coupling has neither forward nor reverse set
+WARNING,M208,coupling[0],enabled coupling has an empty target_region name
+WARNING,M209,system,referenced file not found: missing_geometry.xcg
+INFO,M210,meta,meta property key 'ghost_pk' matches no vector in this system (may resolve at runtime)
+ERROR,M301,physical_constants.data[1],unparseable units 'kg m s^2 xyz': unknown unit symbol at 'xyz'
+ERROR,M302,"script[0].command[0].data[0], physical_constants.data[0]",property key 'T' used with 2 different dimensions: K [K] at script[0].command[0].data[0]; N [m kg s^-2] at physical_constants.data[0]
+INFO,M305,meta,no nonzero length_units found in meta; SI meters assumed (proto3 cannot distinguish unset from 0=mm)
+ERROR,M401,physical_constants.data[2],1 non-finite value(s) (NaN); first at index 1
+WARNING,M501,physical_constants.data[3],physical constant 'density' has 1 negative value(s) (first at index 0); advisory: key name implies a non-negative quantity

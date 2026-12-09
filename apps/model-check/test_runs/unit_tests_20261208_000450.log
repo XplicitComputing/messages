@@ -1,0 +1,36 @@
+test_exact_finding_counts (__main__.TestBrokenSystem.test_exact_finding_counts) ... ok
+test_severities (__main__.TestBrokenSystem.test_severities) ... ok
+test_status_error (__main__.TestBrokenSystem.test_status_error) ... ok
+test_wire_roundtrip (__main__.TestBrokenSystem.test_wire_roundtrip) ... ok
+test_census (__main__.TestCleanSystem.test_census) ... ok
+test_function_registry (__main__.TestCleanSystem.test_function_registry) ... ok
+test_status_complete (__main__.TestCleanSystem.test_status_complete) ... ok
+test_zero_findings (__main__.TestCleanSystem.test_zero_findings) ... ok
+test_cli_exit_codes (__main__.TestFileIO.test_cli_exit_codes) ... ok
+test_load_clean_from_file (__main__.TestFileIO.test_load_clean_from_file) ... ok
+test_report_structure (__main__.TestFileIO.test_report_structure) ... ok
+test_anonymous_vectors_do_not_collide (__main__.TestIndividualDefects.test_anonymous_vectors_do_not_collide) ... ok
+test_length_unit_resolution_order (__main__.TestIndividualDefects.test_length_unit_resolution_order) ... ok
+test_m101_parallel_arrays (__main__.TestIndividualDefects.test_m101_parallel_arrays) ... ok
+test_m205_coupling_unknown_system (__main__.TestIndividualDefects.test_m205_coupling_unknown_system) ... ok
+test_m302_dimension_collision (__main__.TestIndividualDefects.test_m302_dimension_collision) ... ok
+test_m303_alias_info (__main__.TestIndividualDefects.test_m303_alias_info) ... ok
+test_m304_assumed_si_path (__main__.TestIndividualDefects.test_m304_assumed_si_path) ... ok
+test_m304_consistent_geometry (__main__.TestIndividualDefects.test_m304_consistent_geometry) ... ok
+test_m304_length_mismatch (__main__.TestIndividualDefects.test_m304_length_mismatch) ... ok
+test_m401_inf (__main__.TestIndividualDefects.test_m401_inf) ... ok
+test_m501_negative_rho (__main__.TestIndividualDefects.test_m501_negative_rho) ... ok
+test_m501_positive_rho_clean (__main__.TestIndividualDefects.test_m501_positive_rho_clean) ... ok
+test_base_parsing (__main__.TestUnits.test_base_parsing) ... ok
+test_compound_and_fractional (__main__.TestUnits.test_compound_and_fractional) ... ok
+test_conversion_factors (__main__.TestUnits.test_conversion_factors) ... ok
+test_dimensionless (__main__.TestUnits.test_dimensionless) ... ok
+test_equivalent_spellings (__main__.TestUnits.test_equivalent_spellings) ... ok
+test_errors (__main__.TestUnits.test_errors) ... ok
+test_length_unit_enum (__main__.TestUnits.test_length_unit_enum) ... ok
+test_si_prefix_conventions (__main__.TestUnits.test_si_prefix_conventions) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.260s
+
+OK

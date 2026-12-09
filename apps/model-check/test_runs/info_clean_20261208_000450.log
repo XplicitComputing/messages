@@ -1,0 +1,14 @@
+system   : clean_system   (clean_system.xcs)
+meta     : uid=0 owner=xc-modelqa series=- rev=0.0
+units    : m (enum 2, source: meta.length_units)
+scripts  : 2
+  [0] solver               commands=2    vars: int=1 bool=0 double=2 string=0
+  [1] conditions           commands=1    vars: int=0 bool=0 double=1 string=0
+models   : 1
+  [0] model[0]       heat                 dofs=1 algorithms: advect,diffuse
+commands : 3 total; conditions: 0
+vectors  : 4 (Vector64/32 reachable) -- annotated=4 unannotated=0 distinct names=4
+couplings: 1
+  [0] clean_system -> child_a  mode=2 on fwd-
+children : child_a
+files    : clean_geometry.xcg

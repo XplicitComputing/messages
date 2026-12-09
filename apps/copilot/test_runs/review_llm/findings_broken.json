@@ -1,0 +1,83 @@
+{
+  "target": "data/broken_project",
+  "status": 1,
+  "findings": [
+    {
+      "check": "D2-missing-reference",
+      "severity": "error",
+      "message": "referenced geometry 'missing_mesh.xcg' not found",
+      "field": ".xcg reference",
+      "source": "deterministic"
+    },
+    {
+      "check": "D3-unit-mismatch",
+      "severity": "error",
+      "message": "system declares m but geometry 'cavity_in.xcg' resolves to in (source: grid_control); physical quantities would be mis-scaled",
+      "field": "meta.length_units",
+      "source": "deterministic"
+    },
+    {
+      "check": "D4-model-no-dofs",
+      "severity": "warning",
+      "message": "model 'incompressible_flow' declares no dofs; the solver has nothing to advance",
+      "field": "model.incompressible_flow.dofs",
+      "source": "deterministic"
+    },
+    {
+      "check": "D4-model-no-algorithms",
+      "severity": "info",
+      "message": "model 'incompressible_flow' declares no algorithms (bound solver-side?)",
+      "field": "model.incompressible_flow.algorithms",
+      "source": "deterministic"
+    },
+    {
+      "check": "D5-duplicate-names",
+      "severity": "error",
+      "message": "variables.double: duplicate names ['rho']",
+      "field": "variables.double",
+      "source": "deterministic"
+    },
+    {
+      "check": "D5-non-finite",
+      "severity": "error",
+      "message": "variables.double.rho is not finite (inf)",
+      "field": "variables.double.rho",
+      "source": "deterministic"
+    },
+    {
+      "check": "D7-dangling-coupling",
+      "severity": "error",
+      "message": "coupling #0: target system 'ghost_system' is not in the project",
+      "field": "couplings[0].target_system",
+      "source": "deterministic"
+    },
+    {
+      "check": "D6-boundary-conditions",
+      "severity": "warning",
+      "message": "no boundary conditions defined for the flow problem (source: conditions)",
+      "field": "",
+      "source": "llm"
+    },
+    {
+      "check": "D8-missing-outputs",
+      "severity": "warning",
+      "message": "no outputs defined for the simulation (source: available_outputs)",
+      "field": "",
+      "source": "llm"
+    },
+    {
+      "check": "D9-solver-parameters",
+      "severity": "warning",
+      "message": "no solver parameters defined for the incompressible_flow model (source: algorithms)",
+      "field": "",
+      "source": "llm"
+    },
+    {
+      "check": "D10-undefined-variables",
+      "severity": "warning",
+      "message": "rho variable is defined but not used in the simulation (source: variables.double.rho)",
+      "field": "",
+      "source": "llm"
+    }
+  ]
+}

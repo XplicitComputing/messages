@@ -1,0 +1,132 @@
+{
+  "tool": "xc-modelqa",
+  "version": "0.1.0",
+  "status": {
+    "code": 1,
+    "name": "Error"
+  },
+  "timestamp": "2026-12-08T00:04:51",
+  "inputs": [],
+  "findings": [
+    {
+      "severity": "ERROR",
+      "code": "M101",
+      "message": "variables.int: 2 names vs 1 values (parallel arrays must agree)",
+      "location": "script[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M102",
+      "message": "duplicate double variable name 'T'",
+      "location": "script[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M103",
+      "message": "script has an empty name (scripts are referenced by name)",
+      "location": "script[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M104",
+      "message": "duplicate command id 7 at sequence[1]",
+      "location": "script[0].command[1]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M105",
+      "message": "region_id set without its pair (region_type/region_id)",
+      "location": "script[0].command[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M106",
+      "message": "command has an empty function name but claims args_are_set/is_ready",
+      "location": "script[0].command[1]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M201",
+      "message": "model 'heat' lists algorithm 'unknown_alg', not bound to any command in this system (may be a server built-in)",
+      "location": "model[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M202",
+      "message": "function 'advect' requires input 'missing_pk', bound neither in script variables nor command data (unbound input)",
+      "location": "script[0].command[0]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M203",
+      "message": "function 'advect' references 'alpha', absent from script variables and command data (may be set at runtime)",
+      "location": "script[0].command[0]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M204",
+      "message": "model 'heat' lists condition 'ghost_cond', not bound to any command in this system (may be a server built-in)",
+      "location": "model[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M205",
+      "message": "source_system 'other_system' matches neither the system name nor a declared child",
+      "location": "coupling[0]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M206",
+      "message": "sampling_mode 99 out of range 0-8",
+      "location": "coupling[0]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M207",
+      "message": "enabled coupling has neither forward nor reverse set",
+      "location": "coupling[0]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M208",
+      "message": "enabled coupling has an empty target_region name",
+      "location": "coupling[0]"
+    },
+    {
+      "severity": "INFO",
+      "code": "M210",
+      "message": "meta property key 'ghost_pk' matches no vector in this system (may resolve at runtime)",
+      "location": "meta"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M301",
+      "message": "unparseable units 'kg m s^2 xyz': unknown unit symbol at 'xyz'",
+      "location": "physical_constants.data[1]"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M302",
+      "message": "property key 'T' used with 2 different dimensions: K [K] at script[0].command[0].data[0]; N [m kg s^-2] at physical_constants.data[0]",
+      "location": "script[0].command[0].data[0], physical_constants.data[0]"
+    },
+    {
+      "severity": "INFO",
+      "code": "M305",
+      "message": "no nonzero length_units found in meta; SI meters assumed (proto3 cannot distinguish unset from 0=mm)",
+      "location": "meta"
+    },
+    {
+      "severity": "ERROR",
+      "code": "M401",
+      "message": "1 non-finite value(s) (NaN); first at index 1",
+      "location": "physical_constants.data[2]"
+    },
+    {
+      "severity": "WARNING",
+      "code": "M501",
+      "message": "physical constant 'density' has 1 negative value(s) (first at index 0); advisory: key name implies a non-negative quantity",
+      "location": "physical_constants.data[3]"
+    }
+  ]
+}

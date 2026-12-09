@@ -1,0 +1,34 @@
+== fixtures ==
+[PASS] fixtures.written
+
+== brief: content + references ==
+[PASS] brief.nodes
+[PASS] brief.cells
+[PASS] brief.regions
+[PASS] brief.bounds_si
+[PASS] brief.units
+
+== setup: offline gap list + placeholder policy ==
+[PASS] setup.gaps
+[PASS] setup.aligned
+[PASS] setup.nan_placeholders
+[PASS] setup.completed_reviews_clean
+
+== review: deterministic gates ==
+[PASS] review.complete_exit0
+[PASS] review.twin_exit0
+[PASS] review.broken_exit1
+
+== LLM pass ==
+[PASS] llm.setup_used
+[PASS] llm.setup_fills_plausible
+[PASS] llm.setup_aligned
+  model filled: ['L_plate', 'U_inf']; asked about: (none)
+  note: Assuming air at sea level with rho = 1.225 kg/m^3 and nu = 1.789e-5 Pa*s
+  note: Using Reynolds-averaged Navier-Stokes equations for incompressible flow
+  note: Choosing U_inf as the characteristic velocity
+[PASS] llm.review_no_errors
+[PASS] llm.review_summary
+  LLM summary: The coupling direction for the wall region is missing, potentially leading to incorrect boundary condition application.
+
+18 passed, 0 failed

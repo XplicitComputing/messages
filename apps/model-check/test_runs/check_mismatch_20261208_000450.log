@@ -1,0 +1,8 @@
+system   : length_mismatch   (length_mismatch.xcs)
+units    : m (enum 2)  [source: meta.length_units]
+vectors  : 4 total, 4 annotated, 4 distinct names
+
+audit: 0 error(s), 1 warning(s), 0 info note(s)
+  WARNING M304  [geometry:grid_control]: length-unit mismatch: system uses m (enum 2) but grid_control.length_units declares in (enum 4)
+
+status   : Warning (3)

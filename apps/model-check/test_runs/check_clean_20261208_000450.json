@@ -1,0 +1,46 @@
+{
+  "tool": "xc-modelqa",
+  "version": "0.1.0",
+  "status": {
+    "code": 21,
+    "name": "Complete"
+  },
+  "timestamp": "2026-12-08T00:04:51",
+  "inputs": [
+    {
+      "path": "/home/graham/.unsloth/studio/sandbox/__LOCALID_SElB26H/messages/apps/modelqa/data/clean_system.xcs",
+      "size_bytes": 465,
+      "sha1": "342565b4c4ec298f9f9b658264edcb0fd023ca29"
+    },
+    {
+      "path": "/home/graham/.unsloth/studio/sandbox/__LOCALID_SElB26H/messages/apps/modelqa/data/clean_geometry.xcg",
+      "size_bytes": 335,
+      "sha1": "de2b39549d224b402d885904de79e104ad07143d"
+    }
+  ],
+  "system": {
+    "name": "clean_system",
+    "path": "/home/graham/.unsloth/studio/sandbox/__LOCALID_SElB26H/messages/apps/modelqa/data/clean_system.xcs",
+    "length_units_enum": 2,
+    "length_units_source": "meta.length_units",
+    "scripts": 2,
+    "models": 1,
+    "commands": 3,
+    "couplings": 1
+  },
+  "summary": {
+    "vectors": {
+      "total": 4,
+      "annotated": 4,
+      "unannotated": 0,
+      "distinct_names": 4
+    },
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    },
+    "codes": {}
+  },
+  "findings": []
+}

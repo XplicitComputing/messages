@@ -1,0 +1,31 @@
+note: no LLM server at http://127.0.0.1:8080; using llama-cli with CFD-copilot-8B.Q8_0.gguf
+== review -- broken_demo ==
+
+  ERROR   D2-missing-reference  (.xcg reference)
+         referenced geometry 'missing_mesh.xcg' not found
+  ERROR   D3-unit-mismatch  (meta.length_units)
+         system declares m but geometry 'cavity_in.xcg' resolves to in (source: grid_control); physical quantities would be mis-scaled
+  ERROR   D5-duplicate-names  (variables.double)
+         variables.double: duplicate names ['rho']
+  ERROR   D5-non-finite  (variables.double.rho)
+         variables.double.rho is not finite (inf)
+  ERROR   D7-dangling-coupling  (couplings[0].target_system)
+         coupling #0: target system 'ghost_system' is not in the project
+  WARNING D10-undefined-variables [llm]
+         rho variable is defined but not used in the simulation (source: variables.double.rho)
+  WARNING D4-model-no-dofs  (model.incompressible_flow.dofs)
+         model 'incompressible_flow' declares no dofs; the solver has nothing to advance
+  WARNING D6-boundary-conditions [llm]
+         no boundary conditions defined for the flow problem (source: conditions)
+  WARNING D8-missing-outputs [llm]
+         no outputs defined for the simulation (source: available_outputs)
+  WARNING D9-solver-parameters [llm]
+         no solver parameters defined for the incompressible_flow model (source: algorithms)
+  INFO    D4-model-no-algorithms  (model.incompressible_flow.algorithms)
+         model 'incompressible_flow' declares no algorithms (bound solver-side?)
+
+  LLM summary: The simulation lacks essential components such as boundary conditions, solver algorithms, and output definitions. Additionally, the rho variable is defined but not utilized in the simulation.
+
+status: Error (exit 1)
+
+wrote: test_runs/review_llm/findings_broken.json

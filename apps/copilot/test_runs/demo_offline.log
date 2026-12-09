@@ -1,0 +1,25 @@
+== fixtures ==
+[PASS] fixtures.written
+
+== brief: content + references ==
+[PASS] brief.nodes
+[PASS] brief.cells
+[PASS] brief.regions
+[PASS] brief.bounds_si
+[PASS] brief.units
+
+== setup: offline gap list + placeholder policy ==
+[PASS] setup.gaps
+[PASS] setup.aligned
+[PASS] setup.nan_placeholders
+[PASS] setup.completed_reviews_clean
+
+== review: deterministic gates ==
+[PASS] review.complete_exit0
+[PASS] review.twin_exit0
+[PASS] review.broken_exit1
+
+== LLM pass ==
+[PASS] llm.skipped
+
+14 passed, 0 failed

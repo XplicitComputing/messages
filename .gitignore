@@ -58,7 +58,6 @@ cmake-build-release
 *_autogen
 debug
 release
-bindings
 Testing
 
 # Build properties
