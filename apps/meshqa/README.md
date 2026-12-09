@@ -55,8 +55,8 @@ python xc-meshqa.py check data/shear_hex.xcg --length-units mm \
 python xc-meshqa.py demo
 ```
 
-`--length-units` accepts a name (`mm cm m km in ft yd mi`) or the schema
-enum value 0–7. Exit codes mirror the platform `Status` semantics:
+`--length-units` accepts a name (`m cm mm um km in ft yd mi`) or the schema
+enum value 0–8. Exit codes mirror the platform `Status` semantics:
 
 | exit | status   | meaning |
 |------|----------|---------|
@@ -118,11 +118,13 @@ computed in **SI**. The length unit is resolved in this order:
 3. otherwise **meters are assumed** (source: `default_SI`) — and the report
    says so explicitly.
 
-That last step is a deliberate policy. Proto3 silently defaults an unset
-enum to 0, which in this schema is `mm`; trusting that would rescale every
-volume by 10⁶ without a trace. xc-meshqa therefore treats *unset* as
-*unknown*, assumes SI, and flags the assumption in every report so a
-mis-declared mesh is caught at review time instead of inside a solver.
+The enum default is `0` = **meters** (common/space.hpp), so proto3’s zero
+value reads as SI: a control block that leaves `length_units` unset means
+meters, with no mm/unset ambiguity. Step 3 remains a deliberate policy for
+files that carry no control block at all — xc-meshqa assumes SI and flags
+the assumption in every report so a mis-declared mesh is caught at review
+time instead of inside a solver. Files written under the old enum (`0` = mm)
+must be re-stamped or passed `--length-units` explicitly.
 
 ## Package layout
 

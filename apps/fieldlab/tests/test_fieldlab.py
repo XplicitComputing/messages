@@ -57,7 +57,7 @@ class TestUnits(unittest.TestCase):
             parse_units("N").conversion_to(parse_units("m"))
 
     def test_length_unit_enum(self):
-        self.assertEqual(len(LENGTH_UNIT_NAMES), 8)
+        self.assertEqual(len(LENGTH_UNIT_NAMES), 9)
         for i, name in enumerate(LENGTH_UNIT_NAMES):
             self.assertAlmostEqual(
                 parse_units(name).conversion_to(parse_units("m")), LENGTH_UNIT_METERS[i])
@@ -65,7 +65,7 @@ class TestUnits(unittest.TestCase):
 
 class TestMesh(unittest.TestCase):
     def setUp(self):
-        self.tet = load_topology(p("cube_tet.xcg"), length_units=0)  # mm
+        self.tet = load_topology(p("cube_tet.xcg"), length_units=2)  # mm
         self.hex = load_topology(p("cube_hex.xcg"))                  # SI default
 
     def test_tet_geometry(self):
@@ -91,7 +91,7 @@ class TestMesh(unittest.TestCase):
 
 class TestAnalysis(unittest.TestCase):
     def setUp(self):
-        self.tet = load_topology(p("cube_tet.xcg"), length_units=0)
+        self.tet = load_topology(p("cube_tet.xcg"), length_units=2)
         self.hex = load_topology(p("cube_hex.xcg"))
         self.T = load_field(p("linear_T.xco"), mesh=self.hex)
         self.rot = load_field(p("rotation_v.xco"), mesh=self.hex)

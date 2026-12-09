@@ -10,14 +10,14 @@ Spatial-physical consistency policy
 -----------------------------------
 * node coordinates are retained in the file's *local* length units;
 * all derived measures (areas, volumes, angles) are computed in SI meters
-  via the length_units enumeration (0-7: mm, cm, m, km, in, ft, yd, mi),
+  via the length_units enumeration (0-8: m, cm, mm, um, km, in, ft, yd, mi),
   so global physical quantities stay in SI while geometric local units
   remain user-defined at runtime.
 
 Length-unit resolution order (first hit wins):
   1. explicit argument to load_topology() / --length-units on the CLI;
   2. mesh_control.length_units or grid_control.length_units, when present
-     and nonzero (proto3 cannot distinguish 'unset' from 0);
+     (the enum default is 0 = meters, so an unset field reads as SI);
   3. SI meters, flagged as an assumption in reports.
 
 QA leniency
@@ -92,16 +92,17 @@ SUPPORTED_NODE_COUNTS = {
 # element_types array is absent (see _parse_elements)
 _INFER_STRIDES = (1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 14, 15, 18, 20, 27)
 
-# length_units enumeration (common/space.hpp): mm, cm, m, km, in, ft, yd, mi
+# length_units enumeration (common/space.hpp): m, cm, mm, um, km, in, ft, yd, mi
 LENGTH_UNIT_FACTORS = {
-    0: 1e-3,   # mm -> m
-    1: 1e-2,   # cm -> m
-    2: 1.0,    # m  -> m (SI)
-    3: 1e3,    # km -> m
-    4: 25.4e-3,   # in -> m
-    5: 0.3048,    # ft -> m
-    6: 0.9144,    # yd -> m
-    7: 1609.344,  # mi -> m
+    0: 1.0,       # m  -> m (SI)
+    1: 1e-2,      # cm -> m
+    2: 1e-3,      # mm -> m
+    3: 1e-6,      # um -> m
+    4: 1e3,       # km -> m
+    5: 25.4e-3,   # in -> m
+    6: 0.3048,    # ft -> m
+    7: 0.9144,    # yd -> m
+    8: 1609.344,  # mi -> m
 }
 
 
@@ -110,8 +111,8 @@ def type_name(code: int) -> str:
 
 
 def length_unit_name(enum: int) -> str:
-    return {0: "mm", 1: "cm", 2: "m", 3: "km",
-            4: "in", 5: "ft", 6: "yd", 7: "mi"}.get(int(enum), f"?({int(enum)})")
+    return {0: "m", 1: "cm", 2: "mm", 3: "um", 4: "km",
+            5: "in", 6: "ft", 7: "yd", 8: "mi"}.get(int(enum), f"?({int(enum)})")
 
 
 # --------------------------------------------------------------------------- #
@@ -131,7 +132,7 @@ class Mesh:
         self.name: str = ""
         self.ndim: int = 3
         self.basis: int = 0
-        self.length_units: int = 2          # enum 0-7 (default: SI meters)
+        self.length_units: int = 0          # enum 0-8 (default: SI meters)
         self.m_per_unit: float = 1.0        # [m per local unit]
         self.length_units_source: str = "default_SI"
         self.nodes_local: np.ndarray = np.zeros((0, 3))
@@ -280,8 +281,8 @@ def _parse_elements(elem, ndim: int, what: str) -> tuple[np.ndarray, np.ndarray,
 def load_topology(path: str, length_units: int | None = None) -> Mesh:
     """Load a Messages::Topology from an *.xcg file into a Mesh.
 
-    length_units : optional explicit enum 0-7 (mm, cm, m, km, in, ft, yd, mi).
-                   See the module docstring for the resolution order.
+    length_units : optional explicit enum 0-8 (m, cm, mm, um, km, in, ft,
+                   yd, mi). See the module docstring for the resolution order.
     """
     if not os.path.isfile(path):
         raise MeshError(f"no such file: {path}")
@@ -345,25 +346,21 @@ def load_topology(path: str, length_units: int | None = None) -> Mesh:
     # -- length units (see module docstring for the resolution order)
     if length_units is not None:
         if int(length_units) not in LENGTH_UNIT_FACTORS:
-            raise MeshError(f"length_units must be 0-7, got {int(length_units)}")
+            raise MeshError(f"length_units must be 0-8, got {int(length_units)}")
         m.length_units = int(length_units)
         m.m_per_unit = LENGTH_UNIT_FACTORS[m.length_units]
         m.length_units_source = "argument"
-    elif topo.HasField("mesh_control") and topo.mesh_control.length_units != 0:
+    elif topo.HasField("mesh_control"):
+        # enum default 0 == meters: an unset field reads as SI, no ambiguity
         m.length_units = int(topo.mesh_control.length_units)
         m.m_per_unit = LENGTH_UNIT_FACTORS[m.length_units]
         m.length_units_source = "mesh_control"
-    elif topo.HasField("grid_control") and topo.grid_control.length_units != 0:
+    elif topo.HasField("grid_control"):
         m.length_units = int(topo.grid_control.length_units)
         m.m_per_unit = LENGTH_UNIT_FACTORS[m.length_units]
         m.length_units_source = "grid_control"
     else:
-        m.length_units = 2  # SI meters
+        m.length_units = 0  # SI meters
         m.m_per_unit = 1.0
         m.length_units_source = "default_SI"
-        if topo.HasField("mesh_control") or topo.HasField("grid_control"):
-            m.notes.append(
-                "length_units enum is 0 (mm) or unset in the control block; "
-                "SI meters assumed -- pass --length-units to override"
-            )
     return m

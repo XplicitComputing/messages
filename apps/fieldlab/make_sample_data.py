@@ -4,7 +4,7 @@ make_sample_data -- generate demo/test XC-Messages data for xc-fieldlab.
 
 Produces (in the output directory, default ./data):
   cube_tet.xcg   unit cube in mm (1000 local units), Delaunay TET4 cells,
-                 mesh_control.length_units = 0 (mm)
+                 mesh_control.length_units = 2 (mm)
   cube_hex.xcg   unit cube in m (SI default path: no control block), one HEX8
   linear_T.xco   T = 300 + 10x + 20y + 30z  [K]      (x,y,z in SI meters)
   uniform_v.xco  v = (1, 2, 3)               [m/s]
@@ -63,7 +63,7 @@ def make_cube_tet(path, size=1000.0):
     topo.cells.element_types.extend([TET4] * len(cells))
     topo.cells.element_ids.extend([0] * len(cells))
     topo.cells.node_indices.extend(cells.reshape(-1).tolist())
-    topo.mesh_control.length_units = 0  # mm
+    topo.mesh_control.length_units = 2  # mm
     _write(path, topo)
     return len(cells)
 

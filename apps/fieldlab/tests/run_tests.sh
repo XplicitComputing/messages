@@ -28,7 +28,7 @@ DATA=$RUN/data
 echo "== [3/3] flux sanity checks (Gauss theorem, tolerance 1e-9 relative)"
 check() { # mesh field expected_net
     local mesh=$1 field=$2 expect=$3 lu=""
-    [ "$mesh" = "cube_tet.xcg" ] && lu="--length-units 0"
+    [ "$mesh" = "cube_tet.xcg" ] && lu="--length-units 2"   # 2 == mm
     local net
     net=$(python3 "$ROOT/xc-fieldlab.py" flux "$DATA/$field" --mesh "$DATA/$mesh" $lu \
           | grep '^NET_FLUX' | awk '{print $2}')
@@ -57,7 +57,7 @@ if [ -f "$ROOT/cpp/flux_check.cpp" ]; then
     for mesh in cube_hex.xcg cube_tet.xcg; do
         for field in uniform_v.xco linear_v.xco rotation_v.xco; do
             lu=""
-            [ "$mesh" = "cube_tet.xcg" ] && lu="--length-units 0"
+            [ "$mesh" = "cube_tet.xcg" ] && lu="--length-units 2"   # 2 == mm
             py_net=$(python3 "$ROOT/xc-fieldlab.py" flux "$DATA/$field" \
                      --mesh "$DATA/$mesh" $lu | grep '^NET_FLUX' | awk '{print $2}')
             cpp_net=$("$ROOT/cpp/flux_check" "$DATA/$mesh" "$DATA/$field" $lu \

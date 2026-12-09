@@ -38,10 +38,10 @@ check("loader.bounds_si", np.allclose(s["bounds_si_m"]["min"], [0, 0, 0])
 
 # length units: same solid stored in mm, explicit enum -> SI volume 1 m^3
 mm = tmp_mesh(nodes * 1000.0, elements, "mm")
-m_mm = load_topology(mm, length_units=0)   # 0 == mm
+m_mm = load_topology(mm, length_units=2)   # 2 == mm
 check("loader.mm_to_si", abs(element_metrics(m_mm).results[0].metrics["volume"] - 1.0) < TOL)
 
-# no hint: proto3 default 0 is indistinguishable from unset -> SI assumed
+# no hint: file carries no control block -> SI assumed by policy
 m_si = load_topology(mm, length_units=None)
 v_si = element_metrics(m_si).results[0].metrics["volume"]
 check("loader.si_assumption", abs(v_si - 1.0e9) < 1.0, f"v={v_si}")

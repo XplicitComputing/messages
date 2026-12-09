@@ -10,14 +10,14 @@ Spatial-physical consistency policy
 -----------------------------------
 * node coordinates are retained in the file's *local* length units;
 * all derived geometry (areas, volumes, gradients, fluxes) is computed in
-  SI meters via the length_units enumeration (0-7: mm, cm, m, km, in, ft,
-  yd, mi), so global physical quantities stay in SI while geometric local
-  units remain user-defined at runtime.
+  SI meters via the length_units enumeration (0-8: m, cm, mm, um, km, in,
+  ft, yd, mi), so global physical quantities stay in SI while geometric
+  local units remain user-defined at runtime.
 
 Length-unit resolution order (first hit wins):
   1. explicit argument to load_topology() / --length-units on the CLI;
   2. mesh_control.length_units or grid_control.length_units, when present
-     and nonzero (proto3 cannot distinguish 'unset' from 0);
+     (the enum default is 0 = meters, so an unset field reads as SI);
   3. SI meters, flagged as an assumption in reports.
 """
 
@@ -127,7 +127,7 @@ class Mesh:
         self.name: str = ""
         self.ndim: int = 3
         self.basis: int = 0
-        self.length_units: int = 2          # enum 0-7 (default: SI meters)
+        self.length_units: int = 0          # enum 0-8 (default: SI meters)
         self.m_per_unit: float = 1.0        # [m per local unit]
         self.length_units_source: str = "default_SI"
         self.nodes_local: np.ndarray = np.zeros((0, 3))
@@ -389,8 +389,8 @@ def _parse_elements(elem, ndim: int, n_nodes: int, what: str,
 def load_topology(path: str, length_units: int | None = None) -> Mesh:
     """Load a Messages::Topology from an *.xcg file into a Mesh.
 
-    length_units : optional explicit enum 0-7 (mm, cm, m, km, in, ft, yd, mi).
-                   See the module docstring for the resolution order.
+    length_units : optional explicit enum 0-8 (m, cm, mm, um, km, in, ft,
+                   yd, mi). See the module docstring for the resolution order.
     """
     if not os.path.isfile(path):
         raise MeshError(f"no such file: {path}")
@@ -444,20 +444,16 @@ def load_topology(path: str, length_units: int | None = None) -> Mesh:
     if length_units is not None:
         m.length_units = int(length_units)
         m.length_units_source = "argument"
-    elif topo.HasField("mesh_control") and topo.mesh_control.length_units != 0:
+    elif topo.HasField("mesh_control"):
+        # enum default 0 == meters: an unset field reads as SI, no ambiguity
         m.length_units = int(topo.mesh_control.length_units)
         m.length_units_source = "mesh_control"
-    elif topo.HasField("grid_control") and topo.grid_control.length_units != 0:
+    elif topo.HasField("grid_control"):
         m.length_units = int(topo.grid_control.length_units)
         m.length_units_source = "grid_control"
     else:
-        m.length_units = 2  # SI meters
+        m.length_units = 0  # SI meters
         m.length_units_source = "default_SI"
-        if topo.HasField("mesh_control") or topo.HasField("grid_control"):
-            m.notes.append(
-                "length_units enum is 0 (mm) or unset in the control block; "
-                "SI meters assumed -- pass --length-units to override"
-            )
     m.m_per_unit = meters_per_length_unit(m.length_units)
 
     # -- bounds

@@ -40,14 +40,14 @@ def _vec(s: str) -> list[float]:
 def _length_units(s: str) -> int:
     if s.isdigit():
         v = int(s)
-        if 0 <= v < 8:
+        if 0 <= v < 9:
             return v
-        raise argparse.ArgumentTypeError(f"length-units enum must be 0-7, got {v}")
+        raise argparse.ArgumentTypeError(f"length-units enum must be 0-8, got {v}")
     try:
         return LENGTH_UNIT_NAMES.index(s.lower())
     except ValueError:
         raise argparse.ArgumentTypeError(
-            f"unknown length unit {s!r} (choose from {', '.join(LENGTH_UNIT_NAMES)} or 0-7)")
+            f"unknown length unit {s!r} (choose from {', '.join(LENGTH_UNIT_NAMES)} or 0-8)")
 
 
 def _load(args):
@@ -205,20 +205,20 @@ def cmd_demo(args):
     outdir = args.outdir
     make_sample_data.make_all(outdir)
     d = lambda p: os.path.join(outdir, p)
-    # NOTE: cube_tet.xcg stores mm in mesh_control.length_units = 0; proto3
-    # cannot distinguish 'unset' from 0, so the loader flags it and we pass
-    # the units explicitly here (see README, 'length-unit resolution').
+    # NOTE: cube_tet.xcg stores mm in mesh_control.length_units = 2; the
+    # loader would pick that up on its own, but we pass the units explicitly
+    # here to exercise the override path (see README, 'length-unit resolution').
     print("\n=== info ===")
     a = argparse.Namespace(mesh=d("cube_tet.xcg"), fields=[d("linear_T.xco")],
-                           length_units=0, report=None, layout="auto")
+                           length_units=2, report=None, layout="auto")
     cmd_info(a)
     print("\n=== stats (linear_T) ===")
     a = argparse.Namespace(field=d("linear_T.xco"), mesh=d("cube_tet.xcg"),
-                           length_units=0, report=None, layout="auto")
+                           length_units=2, report=None, layout="auto")
     cmd_stats(a)
     print("\n=== gradient (linear_T on tet mesh; expect 10,20,30 K/m) ===")
     a = argparse.Namespace(field=d("linear_T.xco"), mesh=d("cube_tet.xcg"),
-                           length_units=0, report=None, layout="auto", output=None)
+                           length_units=2, report=None, layout="auto", output=None)
     cmd_gradient(a)
     print("\n=== divcurl (rotation_v; expect div=0, curl=(0,0,10)) ===")
     a = argparse.Namespace(field=d("rotation_v.xco"), mesh=d("cube_hex.xcg"),
@@ -251,7 +251,7 @@ def main(argv=None):
         if need_mesh:
             p.add_argument("--mesh", required=True, help="topology file (*.xcg)")
         p.add_argument("--length-units", type=_length_units, default=None,
-                       help="override length units (mm cm m km in ft yd mi or 0-7)")
+                       help="override length units (m cm mm um km in ft yd mi or 0-8)")
         p.add_argument("--layout", choices=["auto", "interleaved", "planar"],
                        default="auto", help="Vector64 value layout")
         p.add_argument("--report", metavar="PATH", help="write a JSON provenance report")

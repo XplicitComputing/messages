@@ -287,14 +287,15 @@ def run_demo(outdir: str | None = None) -> int:
         nodes, elements = SAMPLES["unit_hex"]()
         mm_path = os.path.join(td, "unit_hex_mm.xcg")
         write_topology(mm_path, "unit_hex_mm", nodes * 1000.0, elements)  # [mm]
-        s_mm, p_mm, t_mm = run_check(mm_path, 0, crit, 5)  # 0 == mm
+        s_mm, p_mm, t_mm = run_check(mm_path, 2, crit, 5)  # 2 == mm
         s_si, p_si, t_si = run_check(mm_path, None, crit, 5)  # no hint: SI assumed
         add("units.mm_explicit",
             abs(_cell(t_mm, 0)["volume"] - 1.0) < TOL,
             f"volume={_cell(t_mm, 0)['volume']!r} m^3 with --length-units mm (want 1)")
         add("units.si_assumption",
             abs(_cell(t_si, 0)["volume"] - 1.0e9) < 1.0,
-            f"volume={_cell(t_si, 0)['volume']!r} m^3 without hint (proto3 pitfall: want 1e9)")
+            f"volume={_cell(t_si, 0)['volume']!r} m^3 without hint "
+            f"(no control block: SI assumed, want 1e9)")
 
     # -- CLI smoke test: entry point, report and csv -------------------------- #
     with tempfile.TemporaryDirectory() as td:

@@ -30,12 +30,13 @@ from xcmeshqa.quality import METRIC_UNITS
 
 
 def _length_units(s: str) -> int:
-    names = {"mm": 0, "cm": 1, "m": 2, "km": 3, "in": 4, "ft": 5, "yd": 6, "mi": 7}
+    names = {"m": 0, "cm": 1, "mm": 2, "um": 3, "km": 4,
+             "in": 5, "ft": 6, "yd": 7, "mi": 8}
     if s in names:
         return names[s]
     v = int(s)
-    if not 0 <= v <= 7:
-        raise argparse.ArgumentTypeError(f"length units must be 0-7 or a name, got {s!r}")
+    if not 0 <= v <= 8:
+        raise argparse.ArgumentTypeError(f"length units must be 0-8 or a name, got {s!r}")
     return v
 
 
@@ -208,7 +209,7 @@ def main(argv=None) -> int:
         if need_mesh:
             p.add_argument("mesh", help="*.xcg Topology file")
         p.add_argument("--length-units", type=_length_units, default=None,
-                       metavar="U", help="local length units 0-7 or mm/cm/m/km/in/ft/yd/mi "
+                       metavar="U", help="local length units 0-8 or m/cm/mm/um/km/in/ft/yd/mi "
                                         "(overrides the file's control block)")
 
     p = sub.add_parser("check", help="topology audit + quality metrics + criteria")

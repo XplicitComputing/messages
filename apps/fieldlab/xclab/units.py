@@ -3,7 +3,7 @@ xclab.units -- unit parsing and dimensional analysis for XC-Messages data.
 
 XC-Messages carries physical units as string literals (see vector.proto,
 field 'units', e.g. "kg m s^2") and geometric length units as an enumeration
-(0-7: mm, cm, m, km, in, ft, yd, mi; see spatial.proto). This module turns
+(0-8: m, cm, mm, um, km, in, ft, yd, mi; see spatial.proto). This module turns
 those conventions into first-class objects for dimensional analysis:
 
     >>> u = parse_units("kg m / s^2")
@@ -358,24 +358,25 @@ def parse_units(expr: str | None) -> Unit:
 
 
 # --------------------------------------------------------------------------- #
-#  geometric length units (spatial.proto enumeration 0-7)                      #
+#  geometric length units (spatial.proto enumeration 0-8)                      #
 # --------------------------------------------------------------------------- #
 
-LENGTH_UNIT_NAMES = ("mm", "cm", "m", "km", "in", "ft", "yd", "mi")
-LENGTH_UNIT_METERS = (1e-3, 1e-2, 1.0, 1e3, 0.0254, 0.3048, 0.9144, 1609.344)
+LENGTH_UNIT_NAMES = ("m", "cm", "mm", "um", "km", "in", "ft", "yd", "mi")
+LENGTH_UNIT_METERS = (1.0, 1e-2, 1e-3, 1e-6, 1e3, 0.0254, 0.3048, 0.9144, 1609.344)
 
 
 def meters_per_length_unit(enum: int) -> float:
     """SI meters per local geometric unit, for the spatial.proto enumeration.
 
-    0-7: mm, cm, m, km, in, ft, yd, mi (as defined in common/space.hpp).
+    0-8: m, cm, mm, um, km, in, ft, yd, mi (as defined in common/space.hpp).
+    The default (0) is SI meters, matching proto3's zero value.
     """
     if not isinstance(enum, int) or not (0 <= enum < len(LENGTH_UNIT_NAMES)):
-        raise UnitsError(f"length_units enum out of range 0-7: {enum!r}")
+        raise UnitsError(f"length_units enum out of range 0-8: {enum!r}")
     return LENGTH_UNIT_METERS[enum]
 
 
 def length_unit_name(enum: int) -> str:
     if not (0 <= enum < len(LENGTH_UNIT_NAMES)):
-        raise UnitsError(f"length_units enum out of range 0-7: {enum!r}")
+        raise UnitsError(f"length_units enum out of range 0-8: {enum!r}")
     return LENGTH_UNIT_NAMES[enum]

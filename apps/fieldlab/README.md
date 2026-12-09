@@ -68,21 +68,18 @@ running from this checkout they are picked up automatically from
 
 * Node coordinates are retained in the file's **local** length units; every
   derived quantity (areas, volumes, gradients, fluxes) is computed in **SI**
-  meters via the `length_units` enum (0-7: mm cm m km in ft yd mi). Global
+  meters via the `length_units` enum (0-8: m cm mm um km in ft yd mi). Global
   physical quantities stay SI while geometric local units remain user-defined.
 
 * Length-unit resolution order (first hit wins):
   1. explicit `--length-units` / `load_topology(length_units=...)`;
-  2. `mesh_control.length_units` or `grid_control.length_units`, when present
-     and **nonzero**;
+  2. `mesh_control.length_units` or `grid_control.length_units`, when present;
   3. SI meters, flagged as an assumption in the report.
 
-  > **Schema pitfall (feedback for Xplicit):** proto3 cannot distinguish an
-  > unset `length_units` from the value `0` (= mm). A file that genuinely
-  > stores millimeters therefore looks identical to one that left the field
-  > unset, and this tool must assume SI in both cases unless told otherwise.
-  > An optional field (or a companion `has_length_units` flag) would remove
-  > the ambiguity.
+  > The enum default is `0` = **meters** (common/space.hpp), so proto3's zero
+  > value reads as SI: a control block that leaves `length_units` unset means
+  > meters, and there is no mm/unset ambiguity. Files written under the old
+  > enum (`0` = mm) must be re-stamped or passed `--length-units` explicitly.
 
 ### Units
 
