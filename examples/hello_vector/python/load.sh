@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export PYTHONPATH=../../bindings/python         # assumes bindings have been built
+export PYTHONPATH=../../../bindings/python         # assumes bindings have been built
 
 # various bad and good cases
 #./load_vector.py                       # missing arguments
