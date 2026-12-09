@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="xc-messages.png" alt="XC-Messages" width="128">
+<img src="images/xc-messages.png" alt="XC-Messages" width="128">
 
 # Messages
 
@@ -171,17 +171,18 @@ or
 sudo apt install python3-protobuf
 ```
 
-Run the GUI-based XC-editor: 
+Run the GUI-based file editor: 
 ```
-cd editor
+cd apps/editor
 python3 xc-editor-gui.py
 ```
 The TUI-based XC-editor permits access over SSH: 
 ```
-cd editor
+cd apps/editor
 python3 xc-editor-tui.py
 ```
 
+Check out the `apps/` directory
 
 ## 2. Learn More
 
