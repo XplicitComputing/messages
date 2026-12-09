@@ -58,7 +58,7 @@ message GridControl
     repeated uint32 size = 2;
     repeated double spacing = 3;
     repeated double grading = 4;
-    uint32 length_units = 8;					// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    uint32 length_units = 8;					// 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
     uint64 target_n = 9;
     Extrema bounds = 10;
     repeated bool symmetries = 11;
@@ -81,7 +81,7 @@ message MeshControl
     double curv_exponent = 8;
     double node_radius = 9;
     Extrema bounds = 10;
-    uint32 length_units = 11;					// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    uint32 length_units = 11;					// 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
     bool interior = 12;
     bool exterior = 13;
     bool shell = 14;
@@ -106,7 +106,7 @@ message TreeControl
     uint64 max_size = 3;
     //reserved
     uint32 ref_dimensionality = 7;                  //reference mesh element dimensionality: build from nodes(0), edges(1), faces(2), or cells(3)
-    uint32 length_units = 8;					// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    uint32 length_units = 8;					// 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
     //reserved
     Extrema bounds = 10;
 }
