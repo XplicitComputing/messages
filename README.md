@@ -6,7 +6,7 @@
 
 **A file & wire schema for sharing numerical data across high-performance computing sessions and programming environments.**
 
-_Managed by XC-Development Team_
+_Managed by XC-Operations Team_
 
 </div>
 
@@ -44,7 +44,7 @@ Messages are distributed in four proto files, used as needed in each context:
 - `meta.proto` - meta-data and user-graphics for a specific system (compatible with xcm files)
 
 
-Google's Protoc 3 compiler generates a linkable library and bindings for the following languages: C++, Objective-C, C#, PHP, Python, Java, Javascript, Ruby, Dart, and Go. Many other 3rd-party language bindings are available (see xcmessages.pdf).
+Google's Protoc 3 compiler generates a linkable library and bindings for the following languages: C++, Objective-C, C#, PHP, Python, Java, Javascript, Ruby, Dart, Go, and now Fortran! Search the web for more language bindings.
 
 ### 0.1.1 data: vector.proto
 
@@ -52,7 +52,7 @@ Google's Protoc 3 compiler generates a linkable library and bindings for the fol
   <img src="images/vector-proto.png" alt="Mirrored FP64 server and FP32 client vectors of packed repeated fields" width="760">
 </p>
 
-With `vector.proto`, vectorized data takes advantage of packed repeated fields to permit parallel operations and direct copying, representing the underlying bits according to IEEE-754 in contiguous memory. This information is routinely transmitted across client and server sessions as single and double precision, respectively. In xcmessages.pdf see examples on how to implement `Messages::Vector` zero-copy semantics and parallel iteration.
+With `vector.proto`, vectorized data takes advantage of packed repeated fields to permit parallel operations and direct copying, representing the underlying bits according to IEEE-754 in contiguous memory. This information is routinely transmitted across client and server sessions as single and double precision, respectively. See `examples/` for how to implement `Messages::Vector` zero-copy semantics and parallel iteration.
 
 ### 0.1.2 server-side: concept.proto, spatial.proto
 
@@ -203,6 +203,6 @@ You are free to use these components for personal, academic, commercial, and/or 
 
 A copy of the BSD 3-Clause License resides in the LICENSE file of this software. It can also be found online at OSI-License-URL.
 
-Custom extensions to the schema are permitted for private use.  (See "Building custom bindings" in `xcmessages.pdf`.)
+Custom extensions to the schema are permitted for private use.
 However, to foster schema consistency across the Messages user community, please share proposed public schema and documentation updates with the maintainers at info@xplicitcomputing.com.
 
