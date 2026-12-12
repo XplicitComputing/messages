@@ -1,4 +1,4 @@
-# xc-hypervisor — AHI App Deck
+# xc-hypervisor — AHI Hyperspace XC-Messages Apps
 
 A hypervisor-level launcher for the XCOMPUTE augmented-human-intelligence (AHI)
 app ecosystem: one dark panel that discovers every app under the messages
