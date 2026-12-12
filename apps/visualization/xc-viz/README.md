@@ -231,10 +231,14 @@ color -- so field colors keep contrast against a near-black backdrop. Tk
 widgets are restyled directly (ttk via a clam override); mplot3d panes darken
 to match; the toggle is reversible.
 
+![gui](screenshots/0_gui.png)
+*Typical GUI view for xc-viz (dark mode).*
+
 ## Screenshots
 
 Generated headlessly by `make_screenshots.py` through the same library entry
 points the GUI uses, so these images are the app's own output.
+
 
 ![hero](screenshots/00_hero_sinusoid.png)
 *Traveling wave over the wiggles benchmark solid (40.5k nodes / 183k TET4

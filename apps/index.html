@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHI Hyperspace — App Deck</title>
+<style>
+  /* ---- palette: one dark panel, geometric, rounded ------------------- */
+  :root {
+    --bg:      #0b0e14;   /* deck background            */
+    --panel:   #12161f;   /* card / console surface     */
+    --panel-2: #171c28;   /* raised surface             */
+    --line:    #232b3a;   /* hairline borders           */
+    --text:    #e8edf5;
+    --muted:   #8b96a9;
+    --accent:  #4da3ff;   /* xcBlue family              */
+    --accent-2:#7ee0c3;
+    --ok:      #3ddc97;   /* Status Complete            */
+    --warn:    #ffb454;   /* Status Warning             */
+    --err:     #ff6b6b;   /* Status Error               */
+    --r-lg: 22px; --r-md: 16px; --r-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #2a3345; border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---- header --------------------------------------------------------- */
+  header {
+    display: flex; align-items: center; gap: 18px;
+    padding: 16px 26px; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 34px; height: 34px; }
+  .brand h1 { font-size: 17px; letter-spacing: .14em; font-weight: 700; }
+  .brand small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .22em; }
+  #search {
+    flex: 1; min-width: 180px; max-width: 420px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    border-radius: 999px; padding: 10px 18px; font-size: 14px; outline: none;
+  }
+  #search:focus { border-color: var(--accent); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { color: var(--text); border-color: #35415a; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; }
+
+  /* ---- main split: featured panel + carousel -------------------------- */
+  main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 20px 26px 14px; gap: 16px; }
+
+  .featured {
+    flex: 1; min-height: 0; display: grid; gap: 16px;
+    grid-template-columns: minmax(300px, 5fr) minmax(380px, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head head" "preview docs";
+  }
+  .f-head { grid-area: head; display: flex; align-items: center; gap: 16px; }
+  .f-icon {
+    width: 58px; height: 58px; border-radius: var(--r-md); flex: none;
+    background: linear-gradient(135deg, #1b2536, #10141d);
+    border: 1px solid var(--line); display: grid; place-items: center;
+  }
+  .f-icon svg { width: 30px; height: 30px; }
+  .f-title h2 { font-size: 24px; font-weight: 700; }
+  .f-title p { color: var(--muted); font-size: 13.5px; max-width: 900px; }
+  .f-meta { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .tag {
+    font-size: 11.5px; letter-spacing: .08em; color: var(--accent-2);
+    border: 1px solid #274238; background: #12211c; padding: 5px 12px; border-radius: 999px;
+  }
+
+  .card-surface {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--r-lg); overflow: hidden; min-height: 0;
+    display: flex; flex-direction: column;
+  }
+  .surface-label {
+    padding: 10px 18px; font-size: 11px; letter-spacing: .2em; color: var(--muted);
+    border-bottom: 1px solid var(--line); background: var(--panel-2);
+  }
+  .preview { grid-area: preview; }
+  .docs    { grid-area: docs; }
+  .preview-body { flex: 1; display: grid; place-items: center; padding: 14px; min-height: 0; }
+  .preview-body img { max-width: 100%; max-height: 100%; border-radius: var(--r-md); object-fit: contain; }
+  .placeholder { text-align: center; color: #3d4a63; }
+  .placeholder svg { width: 90px; height: 90px; opacity: .5; }
+  .placeholder p { font-size: 12px; margin-top: 8px; letter-spacing: .08em; }
+  .docs-body { flex: 1; overflow-y: auto; padding: 20px 26px; }
+
+  /* ---- markdown rendering --------------------------------------------- */
+  .md { font-size: 14px; color: #cdd6e4; }
+  .md h1, .md h2, .md h3, .md h4 { color: var(--text); margin: 1.1em 0 .45em; line-height: 1.3; }
+  .md h1:first-child { margin-top: 0; }
+  .md h1 { font-size: 21px; } .md h2 { font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .md h3 { font-size: 15.5px; } .md h4 { font-size: 14px; color: var(--muted); }
+  .md p { margin: .55em 0; }
+  .md a { color: var(--accent); text-decoration: none; }
+  .md a:hover { text-decoration: underline; }
+  .md code {
+    background: #1c2333; border: 1px solid #26304a; border-radius: 6px;
+    padding: 1px 6px; font: 12.5px ui-monospace, "Cascadia Code", Consolas, monospace; color: #9fd0ff;
+  }
+  .md pre {
+    background: #0d1119; border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 14px 16px; overflow-x: auto; margin: .7em 0;
+  }
+  .md pre code { background: none; border: none; padding: 0; color: #b9c6da; }
+  .md ul, .md ol { margin: .5em 0 .5em 1.4em; }
+  .md li { margin: .25em 0; }
+  .md blockquote { border-left: 3px solid var(--accent); padding: 4px 14px; color: var(--muted); margin: .6em 0; }
+  .md hr { border: none; border-top: 1px solid var(--line); margin: 1.2em 0; }
+  .md table { border-collapse: collapse; margin: .7em 0; width: 100%; font-size: 13px; }
+  .md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .md th { background: var(--panel-2); color: var(--text); }
+  .md img { max-width: 100%; border-radius: var(--r-sm); }
+
+  /* ---- command console -------------------------------------------------- */
+  .console-bar { display: flex; gap: 10px; align-items: stretch; }
+  #cmd {
+    flex: 1; background: #0d1119; color: #d7e3f4; border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 13px 18px; outline: none;
+    font: 13.5px ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  #cmd:focus { border-color: var(--accent); }
+  .btn {
+    border: none; border-radius: var(--r-md); padding: 0 26px; font-size: 15px;
+    font-weight: 700; cursor: pointer; letter-spacing: .04em; transition: filter .15s, transform .05s;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-run { background: var(--accent); color: #06121f; }
+  .btn-run:hover { filter: brightness(1.12); }
+  .btn-stop { background: #3a2430; color: var(--err); border: 1px solid #59303c; }
+  .btn-ghost { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); padding: 8px 16px; font-size: 12.5px; }
+  .btn-ghost:hover { color: var(--text); }
+  #console {
+    display: none; margin-top: 10px; background: #0d1119; border: 1px solid var(--line);
+    border-radius: var(--r-md); max-height: 180px; overflow-y: auto; padding: 12px 16px;
+    font: 12.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+    white-space: pre-wrap; word-break: break-word; color: #aeb9cc;
+  }
+  #console.show { display: block; }
+  .status-pill {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 6px 14px;
+    border-radius: 999px; display: none; align-items: center; gap: 7px;
+  }
+  .status-pill.show { display: inline-flex; }
+  .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .st-run  { color: var(--accent); background: #10203a; }
+  .st-run .dot { animation: pulse 1s infinite alternate; }
+  .st-ok   { color: var(--ok);   background: #10251c; }
+  .st-warn { color: var(--warn); background: #2a2010; }
+  .st-err  { color: var(--err);  background: #2a1416; }
+  @keyframes pulse { from { opacity: .35; } to { opacity: 1; } }
+
+  /* ---- carousel rail ---------------------------------------------------- */
+  .rail-wrap { position: relative; flex: none; }
+  .rail {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px 54px 14px; scrollbar-width: thin;
+  }
+  .tile {
+    scroll-snap-align: center; flex: none; width: 235px; cursor: pointer;
+    background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--r-lg);
+    padding: 16px; transition: all .18s; position: relative;
+  }
+  .tile:hover { border-color: #3a4763; transform: translateY(-3px); }
+  .tile.focused {
+    border-color: var(--accent); background: linear-gradient(160deg, #16233a, #12161f);
+    box-shadow: 0 8px 30px rgba(77, 163, 255, .18); transform: translateY(-3px) scale(1.03);
+  }
+  .tile-top { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+  .tile-icon {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    background: var(--panel-2); border: 1px solid var(--line); display: grid; place-items: center;
+  }
+  .tile-icon svg { width: 22px; height: 22px; }
+  .tile h3 { font-size: 14.5px; line-height: 1.25; }
+  .tile .cat { font-size: 10.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .tile p { font-size: 12px; color: var(--muted); line-height: 1.45; height: 52px; overflow: hidden; }
+  .tile .shot {
+    margin-top: 10px; height: 86px; border-radius: var(--r-sm); background: #0d1119;
+    border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden;
+    color: #33405a; font-size: 10.5px; letter-spacing: .1em;
+  }
+  .tile .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .rail-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text); font-size: 18px; cursor: pointer;
+    display: grid; place-items: center; transition: all .15s;
+  }
+  .rail-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rail-prev { left: 4px; } .rail-next { right: 4px; }
+
+  footer { padding: 8px 26px 14px; color: #4a5568; font-size: 11.5px; letter-spacing: .06em; display: flex; gap: 18px; }
+  footer b { color: var(--muted); font-weight: 600; }
+
+  @media (max-width: 980px) {
+    .featured { grid-template-columns: 1fr; grid-template-areas: "head" "preview" "docs"; }
+    .preview-body img { max-height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 34 34" fill="none">
+      <rect x="2" y="2" width="30" height="30" rx="9" stroke="#4da3ff" stroke-width="2.4"/>
+      <circle cx="17" cy="17" r="5.5" fill="#4da3ff"/>
+      <path d="M17 6.5v5M17 22.5v5M6.5 17h5M22.5 17h5" stroke="#7ee0c3" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>AHI HYPERSPACE</h1>
+      <small>XC-MESSAGES APPS</small>
+    </div>
+  </div>
+  <input id="search" type="text" placeholder="Search apps…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <!-- featured app -->
+  <section class="featured">
+    <div class="f-head">
+      <div class="f-icon" id="fIcon"></div>
+      <div class="f-title">
+        <h2 id="fTitle">—</h2>
+        <p id="fTagline"></p>
+      </div>
+      <div class="f-meta">
+        <span class="tag" id="fCat"></span>
+        <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText"></span></span>
+      </div>
+    </div>
+
+    <div class="card-surface preview">
+      <div class="surface-label">PREVIEW</div>
+      <div class="preview-body" id="fPreview"></div>
+    </div>
+
+    <div class="card-surface docs">
+      <div class="surface-label" style="display:flex;align-items:center;gap:12px;">
+        README.md
+        <button class="btn btn-ghost" id="openRepo" style="margin-left:auto;display:none;">Open in GitHub ↗</button>
+      </div>
+      <div class="docs-body md" id="fReadme"></div>
+    </div>
+  </section>
+
+  <!-- command console -->
+  <section>
+    <div class="console-bar">
+      <input id="cmd" type="text" spellcheck="false" placeholder="command string…">
+      <button class="btn btn-run" id="runBtn">▶&nbsp;RUN</button>
+      <button class="btn btn-stop" id="stopBtn" style="display:none;">■&nbsp;STOP</button>
+    </div>
+    <div id="console"></div>
+  </section>
+
+  <!-- carousel of app tiles -->
+  <section class="rail-wrap">
+    <button class="rail-btn rail-prev" id="railPrev" aria-label="previous">‹</button>
+    <div class="rail" id="rail"></div>
+    <button class="rail-btn rail-next" id="railNext" aria-label="next">›</button>
+  </section>
+</main>
+
+<footer>
+  <span><b>←/→</b> browse apps</span>
+  <span><b>Enter</b> in command bar executes</span>
+  <span>exit codes follow platform Status: <b style="color:var(--ok)">0 Complete</b> · <b style="color:var(--warn)">3 Warning</b> · <b style="color:var(--err)">other Error</b></span>
+</footer>
+
+<script>
+"use strict";
+
+/* ---------------------------------------------------------------- state */
+const state = {
+  apps: [], filtered: [], focused: null, category: "all", query: "",
+  runId: null, pollTimer: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+/* ------------------------------------------------- geometric icon set */
+const ICONS = {
+  copilot:        '<path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z" fill="#7ee0c3"/><circle cx="19" cy="19" r="2.4" fill="#4da3ff"/>',
+  "data-review":  '<path d="M3 17l5-6 4 3 6-8 3 4" stroke="#4da3ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="#8b96a9" stroke-width="2" stroke-linecap="round"/>',
+  exchange:       '<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" stroke="#7ee0c3" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  "file-editors": '<rect x="4" y="3" width="16" height="18" rx="3" stroke="#4da3ff" stroke-width="2" fill="none"/><path d="M8 9h8M8 13h8M8 17h4" stroke="#8b96a9" stroke-width="1.8" stroke-linecap="round"/>',
+  "mesh-check":   '<path d="M12 3l8 5v8l-8 5-8-5V8z" stroke="#4da3ff" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M12 3v18M4 8l16 8M20 8L4 16" stroke="#31415e" stroke-width="1.4"/>',
+  "model-check":  '<path d="M6 3h12v6a6 6 0 01-12 0z" stroke="#7ee0c3" stroke-width="2" fill="none"/><path d="M9 21h6M12 15v6" stroke="#7ee0c3" stroke-width="2" stroke-linecap="round"/><path d="M9 7l2 2 4-4" stroke="#4da3ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  visualization:  '<circle cx="12" cy="12" r="3.2" fill="#4da3ff"/><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" stroke="#7ee0c3" stroke-width="2" fill="none"/>',
+  _default:       '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" stroke="#4da3ff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#7ee0c3"/>',
+};
+const icon = (cat) =>
+  `<svg viewBox="0 0 24 24">${ICONS[cat] || ICONS._default}</svg>`;
+
+/* ------------------------------------------------ markdown → HTML panel */
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function inlineMd(s, mediaBase) {
+  s = s
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, (_, alt, src) =>
+      `<img alt="${alt}" loading="lazy" src="${mediaBase ? mediaBase + src : src}">`)
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\\([\\`*_{}\[\]()#+\-.!>~|])/g, "$1");
+  return s;
+}
+
+function mdToHtml(src, mediaBase) {
+  const lines = src.split(/\r?\n/);
+  const out = [];
+  let para = [], listStack = [], inCode = false, codeBuf = [], quote = [], table = null;
+
+  const flushPara = () => { if (para.length) { out.push(`<p>${inlineMd(para.join(" "), mediaBase)}</p>`); para = []; } };
+  const flushQuote = () => { if (quote.length) { out.push(`<blockquote>${inlineMd(quote.join(" "), mediaBase)}</blockquote>`); quote = []; } };
+  const closeLists = () => { while (listStack.length) out.push(listStack.pop() === "ul" ? "</ul>" : "</ol>"); };
+  const flushTable = () => {
+    if (!table) return;
+    let h = "<table><thead><tr>" + table.head.map(c => `<th>${inlineMd(c, mediaBase)}</th>`).join("") + "</tr></thead><tbody>";
+    for (const row of table.rows) h += "<tr>" + row.map(c => `<td>${inlineMd(c, mediaBase)}</td>`).join("") + "</tr>";
+    out.push(h + "</tbody></table>"); table = null;
+  };
+  const flushAll = () => { flushPara(); flushQuote(); closeLists(); flushTable(); };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (/^```/.test(line.trim())) {                       // fenced code
+      if (inCode) { out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`); codeBuf = []; inCode = false; }
+      else { flushAll(); inCode = true; }
+      continue;
+    }
+    if (inCode) { codeBuf.push(line); continue; }
+
+    const t = line.trim();
+    if (!t) { flushPara(); flushQuote(); closeLists(); flushTable(); continue; }
+
+    const h = t.match(/^(#{1,6})\s+(.*)/);                // heading
+    if (h) { flushAll(); const lv = Math.min(h[1].length + 1, 6); out.push(`<h${lv}>${inlineMd(h[2], mediaBase)}</h${lv}>`); continue; }
+
+    if (/^(-{3,}|\*{3,})$/.test(t)) { flushAll(); out.push("<hr>"); continue; }
+
+    if (t.startsWith("|")) {                              // table row
+      const cells = t.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      if (/^[\s|:-]+$/.test(t) && t.includes("-")) continue;         // separator
+      if (!table) { flushAll(); table = { head: cells, rows: [] }; }
+      else table.rows.push(cells);
+      continue;
+    } else flushTable();
+
+    if (t.startsWith(">")) { flushPara(); closeLists(); quote.push(t.replace(/^>\s?/, "")); continue; }
+    flushQuote();
+
+    const ul = t.match(/^\s*[-*+]\s+(.*)/), ol = t.match(/^\s*\d+[.)]\s+(.*)/);
+    if (ul || ol) {                                       // list item
+      flushPara(); flushTable();
+      const kind = ul ? "ul" : "ol";
+      if (listStack[listStack.length - 1] !== kind) { closeLists(); out.push(`<${kind}>`); listStack.push(kind); }
+      out.push(`<li>${inlineMd((ul || ol)[1], mediaBase)}</li>`);
+      continue;
+    }
+    closeLists();
+    para.push(t);
+  }
+  if (inCode && codeBuf.length) out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+  flushAll();
+  return out.join("\n");
+}
+
+/* ------------------------------------------------------------- rendering */
+function renderChips() {
+  const cats = ["all", ...new Set(state.apps.map(a => a.category))];
+  $("chips").innerHTML = cats.map(c =>
+    `<button class="chip ${state.category === c ? "on" : ""}" data-cat="${c}">${c === "all" ? "All apps" : c}</button>`).join("");
+  for (const b of document.querySelectorAll(".chip"))
+    b.onclick = () => { state.category = b.dataset.cat; applyFilter(); };
+}
+
+function applyFilter() {
+  const q = state.query.toLowerCase();
+  state.filtered = state.apps.filter(a =>
+    (state.category === "all" || a.category === state.category) &&
+    (!q || (a.title + " " + a.tagline + " " + a.category + " " + a.name).toLowerCase().includes(q)));
+  renderChips(); renderRail();
+  if (!state.filtered.some(a => a.id === state.focused))
+    focusApp(state.filtered[0] ? state.filtered[0].id : null);
+}
+
+function renderRail() {
+  $("rail").innerHTML = state.filtered.map(a => `
+    <div class="tile ${a.id === state.focused ? "focused" : ""}" data-id="${a.id}">
+      <div class="tile-top">
+        <div class="tile-icon">${icon(a.category)}</div>
+        <div><h3>${esc(a.title)}</h3><span class="cat">${esc(a.category)}</span></div>
+      </div>
+      <p>${esc(a.tagline)}</p>
+      <div class="shot">${a.screenshots.length
+        ? `<img loading="lazy" src="/media/${encodeURIComponent(a.id)}/${a.screenshots[0]}">`
+        : "NO PREVIEW"}</div>
+    </div>`).join("");
+  for (const tile of document.querySelectorAll(".tile")) {
+    tile.onclick = () => focusApp(tile.dataset.id);
+    tile.ondblclick = () => { $("cmd").focus(); };
+  }
+}
+
+function focusApp(id) {
+  state.focused = id;
+  const app = state.apps.find(a => a.id === id);
+  document.querySelectorAll(".tile").forEach(t => t.classList.toggle("focused", t.dataset.id === id));
+  const tile = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
+  if (tile) tile.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+  if (!app) { $("fTitle").textContent = "No apps match"; $("fReadme").innerHTML = ""; $("fPreview").innerHTML = ""; return; }
+
+  $("fIcon").innerHTML = icon(app.category);
+  $("fTitle").textContent = app.title;
+  $("fTagline").textContent = app.tagline;
+  $("fCat").textContent = app.category;
+  $("cmd").value = app.default_command;
+  hideConsole();
+
+  const mediaBase = `/media/${encodeURIComponent(app.id)}/`;
+  $("fPreview").innerHTML = app.screenshots.length
+    ? `<img src="${mediaBase}${app.screenshots[0]}" alt="${esc(app.title)} preview">`
+    : `<div class="placeholder">${icon(app.category).replace("<svg", '<svg style="width:90px;height:90px"')}<p>NO SCREENSHOT SHIPPED</p></div>`;
+  $("fReadme").innerHTML = app.readme.trim()
+    ? mdToHtml(app.readme, mediaBase)
+    : "<p><em>No README.md in this app directory.</em></p>";
+  $("fReadme").scrollTop = 0;
+
+  const gh = app.path.match(/messages[\\/]apps[\\/](.+)$/);
+  $("openRepo").style.display = "inline-flex";
+  $("openRepo").onclick = () => window.open(`https://github.com/XplicitComputing/messages/tree/master/apps/${gh ? gh[1] : ""}`, "_blank");
+}
+
+/* -------------------------------------------------------------- console */
+function setStatus(kind, text) {
+  const pill = $("statusPill");
+  pill.className = "status-pill show " + kind;
+  $("statusText").textContent = text;
+}
+function hideConsole() {
+  $("console").classList.remove("show");
+  $("console").textContent = "";
+  $("statusPill").className = "status-pill";
+  $("stopBtn").style.display = "none";
+  $("runBtn").disabled = false;
+  if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+}
+
+async function runCommand() {
+  const app = state.apps.find(a => a.id === state.focused);
+  if (!app) return;
+  hideConsole();
+  $("console").classList.add("show");
+  $("console").textContent = `$ ${$("cmd").value}\n`;
+  setStatus("st-run", "RUNNING");
+  $("runBtn").disabled = true; $("stopBtn").style.display = "inline-flex";
+
+  let res;
+  try {
+    res = await fetch("/api/run", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: app.id, command: $("cmd").value }),
+    }).then(r => r.json());
+  } catch (e) { return setStatus("st-err", "LAUNCH FAILED"); }
+  if (res.error) {
+    $("console").textContent += `error: ${res.error}\n`;
+    return setStatus("st-err", "ERROR");
+  }
+  state.runId = res.run_id;
+
+  state.pollTimer = setInterval(async () => {
+    const snap = await fetch(`/api/run/${state.runId}`).then(r => r.json()).catch(() => null);
+    if (!snap || snap.error) return;
+    $("console").textContent = `$ ${snap.command}\n` + snap.output + (snap.done ? "" : "…");
+    $("console").scrollTop = $("console").scrollHeight;
+    if (snap.done) {
+      clearInterval(state.pollTimer); state.pollTimer = null;
+      $("runBtn").disabled = false; $("stopBtn").style.display = "none";
+      const c = snap.exit_code;
+      if (c === 0) setStatus("st-ok", "COMPLETE · exit 0");
+      else if (c === 3) setStatus("st-warn", "WARNING · exit 3");
+      else setStatus("st-err", `ERROR · exit ${c}`);
+    }
+  }, 500);
+}
+
+$("runBtn").onclick = runCommand;
+$("cmd").addEventListener("keydown", e => { if (e.key === "Enter") runCommand(); });
+$("stopBtn").onclick = async () => {
+  if (state.runId) await fetch(`/api/run/${state.runId}`, { method: "DELETE" }).catch(() => {});
+};
+
+/* ------------------------------------------------------------- carousel */
+const step = () => { const t = document.querySelector(".tile"); return t ? t.offsetWidth + 14 : 250; };
+$("railPrev").onclick = () => $("rail").scrollBy({ left: -step() * 2, behavior: "smooth" });
+$("railNext").onclick = () => $("rail").scrollBy({ left:  step() * 2, behavior: "smooth" });
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const idx = state.filtered.findIndex(a => a.id === state.focused);
+  if (e.key === "ArrowRight" && idx < state.filtered.length - 1) focusApp(state.filtered[idx + 1].id);
+  if (e.key === "ArrowLeft"  && idx > 0)                            focusApp(state.filtered[idx - 1].id);
+});
+
+$("search").addEventListener("input", e => { state.query = e.target.value; applyFilter(); });
+
+/* ----------------------------------------------------------------- boot */
+(async function boot() {
+  try {
+    state.apps = await fetch("/api/apps").then(r => r.json());
+  } catch (e) {
+    $("fTitle").textContent = "Cannot reach hypervisor server";
+    return;
+  }
+  applyFilter();
+})();
+</script>
+</body>
+</html>

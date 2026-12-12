@@ -1,0 +1,48 @@
+xc-meshqa 0.1.0 demo -- verification against exact values
+data: demo_out/data
+
+[PASS] unit_hex.status              status=Complete (want Complete)
+[PASS] unit_hex.volume              volume=0.9999999999999999 m^3 (want 1)
+[PASS] unit_hex.jacobian            jacobian_ratio=1.0 (want 1)
+[PASS] unit_hex.skewness            skewness=0.0 (want 0)
+[PASS] unit_hex.warp                warp=0.0, warp_deg=0.0 (want 0)
+[PASS] unit_hex.aspect              aspect_ratio=1.0 (want 1)
+[PASS] unit_hex.angles              min_angle=90.0, max_angle=90.0 (want 90/90)
+[PASS] grid_hex.status              status=Complete (want Complete)
+[PASS] grid_hex.count               cells=64 (want 64)
+[PASS] grid_hex.ideal               max |V - 1/64| = 1.214e-17 m^3
+[PASS] grid_hex.total_volume        sum V = 0.9999999999999994 m^3 (want 1)
+[PASS] shear_hex.status             status=Warning (want Warning)
+[PASS] shear_hex.jacobian_affine    jacobian_ratio=1.0 (affine map -> want 1)
+[PASS] shear_hex.skewness_exact     skewness=0.7048327646991278 (want 0.704832764699)
+[PASS] shear_hex.angles_exact       min_angle=26.565051177078004 (want 26.565051), max_angle=153.434948822922 (want 153.434949)
+[PASS] shear_hex.violations         violated metrics=['max_angle', 'skewness'] (want max_angle, skewness)
+[PASS] taper_hex.status             status=Complete (want Complete: gate passes)
+[PASS] taper_hex.jacobian_exact     jacobian_ratio=0.4999999999999999 (analytic want 0.5)
+[PASS] taper_hex.volume_exact       volume=0.7499999999999999 m^3 (analytic want 0.75)
+[PASS] taper_quad.status            status=Complete (want Complete)
+[PASS] taper_quad.area_exact        area=0.75 m^2 (analytic want 0.75)
+[PASS] taper_quad.taper_exact       taper=0.33333333333333337 (analytic want 1/3 = 0.333333333333)
+[PASS] taper_quad.jacobian_exact    jacobian_ratio=0.5 (analytic want 0.5)
+[PASS] taper_quad.angles_exact      min_angle=75.96375653207367 (want 75.963757), max_angle=104.0362434679262
+[PASS] warp_hex.status              status=Warning (want Warning: warp > 15 deg)
+[PASS] warp_hex.warp_deg_xcheck     warp_deg=19.749922795642572 (independent 19.749922796)
+[PASS] warp_hex.jacobian_xcheck     jacobian_ratio=0.8 (finite-difference 0.799999999)
+[PASS] warp_hex.volume_xcheck       volume=1.0624999999999996 m^3 (divergence theorem 1.062500000)
+[PASS] sliver_tet.status            status=Warning (want Warning)
+[PASS] sliver_tet.skewness_xcheck   skewness=0.6152571722672728 (independent 0.615257172, gate limit 0.5)
+[PASS] sliver_tet.volume_exact      volume=0.0033333333333333335 m^3 (want 0.003333333)
+[PASS] inverted_hex.status          status=Error (want Error)
+[PASS] inverted_hex.defect          inverted elements=1 (want 1)
+[PASS] disconnected.status          status=Warning (want Warning)
+[PASS] disconnected.components      components={'count': 2, 'sizes': [8, 8]} (want two of 8 nodes)
+[PASS] disconnected.orphans         orphans=[16, 17] (want [16, 17])
+[PASS] nonmanifold.status           status=Warning (want Warning)
+[PASS] nonmanifold.edge             nonmanifold edges=[{'edge': [5, 6], 'cells': [0, 1, 2]}] (want exactly the shared edge of cells 0,1,2)
+[PASS] bad_indices.status           status=Error (want Error)
+[PASS] bad_indices.flagged          out_of_range=[{'set': 'cells', 'index': 1, 'type': 'HEX8', 'region_id': 0, 'bad_nodes': [999]}] (want cells/1)
+[PASS] units.mm_explicit            volume=0.9999999999999999 m^3 with --length-units mm (want 1)
+[PASS] units.si_assumption          volume=1000000000.0000008 m^3 without hint (no control block: SI assumed, want 1e9)
+[PASS] cli.smoke                    exit=0, report status=Complete, csv rows=2
+
+43/43 checks passed
