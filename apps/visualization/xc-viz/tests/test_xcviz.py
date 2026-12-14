@@ -26,8 +26,8 @@ from xcviz import (GEOMETRY_DATA_DIR, SYSTEM_DATA_DIR, ClipBox, ClipPlane,
 from xcviz import render2d, render3d
 
 DATA = os.path.join(_ROOT, "data")
-SYSTEM_XCS = os.path.join(DATA, "demo_system", "system.xcs")
-GEOMETRY_XCG = os.path.join(DATA, "demo_geometry", "wiggles.xcg")
+SYSTEM_XCS = os.path.join(DATA, "demo_system", "system.xcg")
+GEOMETRY_XCG = os.path.join(DATA, "demo_geometry", "ball.xcg")
 
 
 def _require_demo():
@@ -73,7 +73,7 @@ class SpatialConsistency(unittest.TestCase):
         self.s = open_session(system_path=SYSTEM_XCS)
 
     def test_units_restamped_to_meters(self):
-        # wiggles.xcg ships meter coordinates stamped as mm; the adopted copy
+        # ball.xcg ships meter coordinates stamped as mm; the adopted copy
         # is re-stamped to 0 (meters) so SI stays consistent end to end
         m = self.s.mesh
         self.assertEqual(m.length_units_source, "mesh_control")
@@ -286,11 +286,11 @@ class SchemaShowcase(unittest.TestCase):
         _require_demo()
         self.s = open_session(system_path=SYSTEM_XCS)
         self.p = open_session(
-            geometry_path=os.path.join(DATA, "demo_points", "wiggles_nodes.xcg"))
+            geometry_path=os.path.join(DATA, "demo_points", "ball_nodes.xcg"))
 
     def test_system_summary_parses_metadata(self):
         info = self.s.system_summary()
-        self.assertEqual(info["name"], "demo-wiggles-system")
+        self.assertEqual(info["name"], "demo-ball-system")
         algos = [a for mo in info["models"] for a in mo["algorithms"]]
         self.assertIn("advect", algos)
         consts = {c["name"]: c for c in info["physical_constants"]}

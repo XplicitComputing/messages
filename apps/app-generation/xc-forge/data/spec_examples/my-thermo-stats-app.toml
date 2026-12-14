@@ -1,0 +1,21 @@
+# xc-forge example spec -- thermophysical field reduction.
+# Copy it, rename the app, and forge:  python3 xc-forge.py generate this-file.toml
+
+name = "my-thermo-stats-app"
+category = "analysis"          # becomes apps/analysis/xc-thermo in the deck
+
+tagline = "thermophysical field reduction over XC-Messages"
+
+overview = """
+**xc-thermo** reduces thermophysical Vector64 fields carried in the open
+XC-Messages schema: probe signals, temperature traces, and pressure series
+arrive as packed FP64 vectors; the app summarizes them (count, extrema,
+mean, rms) with SI-preferred unit strings travelling inside the message.
+It is the example app of the xc-forge factory -- a working scaffold whose
+stub command below marks where domain physics would go next.
+"""
+
+# built-ins (info/stats/demo) need no help text; stubs must say what they'll do
+[[command]]
+name = "profile"
+help = "radial profile reduction of a scalar trace (example stub)"

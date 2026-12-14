@@ -46,7 +46,9 @@ build.ninja
 rules.ninja
 *.pb.cc 
 *.pb.h 
-
+*.xcs
+*.xcg
+*.xco
 
 
 # Directories

@@ -1,4 +1,4 @@
-# xc-hypervisor — AHI App Deck
+# xc-hypervisor — AHI Hyperspace XC-Messages Apps
 
 A hypervisor-level launcher for the XCOMPUTE augmented-human-intelligence (AHI)
 app ecosystem: one dark panel that discovers every app under the messages
@@ -32,6 +32,11 @@ cd messages/apps/xc-hypervisor && python3 xc-hypervisor.py
   (screenshot if the app ships one, e.g. xc-viz) and a rendered README.md
   (headings, tables, code fences, lists, links; relative images resolve
   through the `/media` route).
+* **Screenshot gallery.** Apps ship their previews under `screenshots/`
+  (hero first by name order). The featured panel shows one at a time with a
+  filmstrip of thumbnails underneath; click any thumbnail to switch, click
+  the preview (or a thumbnail's zoom) for the full-size lightbox where
+  ←/→ browse shots and Esc closes.
 * **Execution.** The command bar is pre-filled with a sensible first-run
   command per app and fully editable. Commands run with the app directory as
   working directory — exactly as in a terminal. Output streams into an
@@ -55,9 +60,41 @@ cd messages/apps/xc-hypervisor && python3 xc-hypervisor.py
 
 ```
 xc-hypervisor.py    server: discovery + execution registry + HTTP surface
-index.html          the single dark panel (UI, markdown renderer, carousel)
+index.html          the single dark panel (UI, markdown renderer, carousel,
+                    screenshot filmstrip + lightbox)
+termshot.py         terminal screenshot studio shared by the app generators
 test-render.js      node smoke test for the markdown renderer (optional)
 ```
+
+## Screenshots
+
+Every app under `apps/` ships previews in its own `screenshots/` directory;
+the deck discovers them by convention (`_screenshots()` reads
+`screenshots/`, `images/`, `docs/`, hero first, at most eight) and serves
+them through `/media/<app-id>/<relpath>`.
+
+Each app also carries a `make_screenshots.py` that regenerates its set from
+the app's own output -- never a re-implementation:
+
+* **terminal apps** (xc-copilot, xc-fieldlab, xc-xfer, xc-meshqa,
+  xc-modelqa) and the **curses editor** (xc-editor-tui) run under a pty;
+  `termshot.py` emulates the screen with pyte and lays the buffer out as a
+  dark-panel PNG in the deck palette. TUI shots script their keys.
+* **the Tkinter editor** (xc-editor-gui) boots a virtual X screen (Xvfb, or
+  the system Xorg with a locally built `dummy_drv.so`), opens the editor on
+  a sample file and grabs the root window with Pillow.
+* **xc-viz** draws through its own matplotlib entry points; note that its
+  generator first needs `make_sample_data.py`, which in turn reads the
+  uncommitted `data_src/` source mesh -- the committed screenshots remain
+  authoritative for that app.
+
+Regenerate one app with:
+
+```bash
+cd messages/apps/<category>/<app> && python3 make_screenshots.py
+```
+
+Requires: Python 3.10+, `pyte`, `Pillow` (and `Xvfb`/Xorg for the GUI editor).
 
 ## Notes
 

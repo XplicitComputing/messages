@@ -86,6 +86,17 @@ TYPE_SINT64 = 17
 
 LABEL_REPEATED = 3
 
+
+def field_is_repeated(field) -> bool:
+    """
+    Compatibility check for repeated fields that works on both modern protobuf
+    runtimes (FieldDescriptor.is_repeated) and older ones (field.label).
+    """
+    if hasattr(field, "is_repeated"):
+        return bool(field.is_repeated)
+    return field.label == LABEL_REPEATED
+
+
 INT_TYPES = {
     TYPE_INT32,
     TYPE_UINT32,
@@ -243,7 +254,7 @@ def field_type_text(field) -> str:
     else:
         base = base_map.get(field.type, str(field.type))
 
-    if field.label == LABEL_REPEATED:
+    if field_is_repeated(field):
         return f"repeated {base}"
     return base
 
@@ -1055,7 +1066,7 @@ class XCMessagesEditor(tk.Tk):
 
     def _preview_field(self, msg, field) -> str:
         try:
-            if field.label == LABEL_REPEATED:
+            if field_is_repeated(field):
                 values = getattr(msg, field.name)
                 count = len(values)
 
@@ -1095,7 +1106,7 @@ class XCMessagesEditor(tk.Tk):
 
             parts = []
             for field, value in fields[:3]:
-                if field.label == LABEL_REPEATED:
+                if field_is_repeated(field):
                     parts.append(f"{field.name}={len(value)}")
                 elif field.type == TYPE_BYTES:
                     parts.append(f"{field.name}={len(value)}B")
@@ -1174,7 +1185,7 @@ class XCMessagesEditor(tk.Tk):
             font=("Helvetica", 12, "bold"),
         ).pack(anchor=tk.W, padx=5, pady=(6, 0))
 
-        if field.label == LABEL_REPEATED:
+        if field_is_repeated(field):
             self._create_repeated_editor(field, container)
         else:
             self._create_single_editor(field, container)
@@ -1189,7 +1200,7 @@ class XCMessagesEditor(tk.Tk):
             return
 
         if field.type == TYPE_MESSAGE:
-            if field.label == LABEL_REPEATED:
+            if field_is_repeated(field):
                 values = getattr(self.current_message(), field.name)
                 if not values:
                     messagebox.showinfo(
@@ -1203,7 +1214,7 @@ class XCMessagesEditor(tk.Tk):
             return
 
         if field.type == TYPE_STRING:
-            if field.label == LABEL_REPEATED:
+            if field_is_repeated(field):
                 values = getattr(self.current_message(), field.name)
 
                 idx = 0
@@ -2109,7 +2120,7 @@ class XCMessagesEditor(tk.Tk):
             if field.type != TYPE_MESSAGE:
                 continue
 
-            if field.label == LABEL_REPEATED:
+            if field_is_repeated(field):
                 values = getattr(msg, field.name)
                 for i in range(min(len(values), 1000)):
                     yield from self._iter_messages_of_type(values[i], full_name, depth + 1)
@@ -2583,7 +2594,7 @@ class XCMessagesEditor(tk.Tk):
         for field in msg.DESCRIPTOR.fields:
             name = field.name
 
-            if field.label == LABEL_REPEATED:
+            if field_is_repeated(field):
                 values = getattr(msg, field.name)
                 limit = 1000
 

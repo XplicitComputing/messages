@@ -54,7 +54,7 @@ def main():
     ax = fig.add_subplot(111, projection="3d")
     sm = render3d.draw_scene(ax, s.mesh, full, vals, "seismic", glo, ghi)
     ax.view_init(elev=35, azim=-60)     # iso over the wavy sheet
-    ax.set_title("demo-wiggles · temperature [K] · iteration 4 — traveling wave")
+    ax.set_title("demo-ball · temperature [K] · iteration 4 — traveling wave")
     render3d.annotate_extrema(ax, full, vals, "K")
     fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
     _save(fig, "00_hero_sinusoid.png")
@@ -80,7 +80,7 @@ def main():
     fig = plt.figure(figsize=(6.5, 5))
     ax = fig.add_subplot(111, projection="3d")
     sm = render3d.draw_scene(ax, s.mesh, full, mv, "viridis", 0.0, np.sqrt(2.0))
-    ax.set_title("demo-wiggles · velocity magnitude [m/s] · iteration 4")
+    ax.set_title("demo-ball · velocity magnitude [m/s] · iteration 4")
     fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("m/s")
     _save(fig, "03_vector_magnitude.png")
 
@@ -89,11 +89,11 @@ def main():
     ax1 = fig.add_subplot(121)
     ax2 = fig.add_subplot(122)
     tcf = render2d.projection(ax1, full, vals, "turbo", glo, ghi, plane="YZ")
-    ax1.set_title("demo-wiggles · temperature [K] · iteration 4 — YZ projection")
+    ax1.set_title("demo-ball · temperature [K] · iteration 4 — YZ projection")
     render2d.annotate_extrema_2d(ax1, full, vals, "K", "YZ")
     fig.colorbar(tcf, ax=ax1, shrink=0.85, label="K")
     render2d.histogram(ax2, vals, "K")
-    ax2.set_title("demo-wiggles · temperature [K] · iteration 4 — distribution")
+    ax2.set_title("demo-ball · temperature [K] · iteration 4 — distribution")
     _save(fig, "04_projection_yz.png")
 
     # -- 05 statistics vs iteration (post-processing series) ---------------- #
@@ -105,7 +105,7 @@ def main():
     _save(fig, "05_series_chart.png")
 
     # -- 06 point-cloud topology (dimensionality-0 Elements) ---------------- #
-    p = open_session(geometry_path=os.path.join(DATA, "demo_points", "wiggles_nodes.xcg"))
+    p = open_session(geometry_path=os.path.join(DATA, "demo_points", "ball_nodes.xcg"))
     pv = component_values(p.frame("temperature", 2), 0)
     fig = plt.figure(figsize=(6.5, 5))
     ax = fig.add_subplot(111, projection="3d")

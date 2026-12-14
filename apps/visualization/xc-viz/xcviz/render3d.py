@@ -45,7 +45,7 @@ def mesh_surface(mesh, clip=None, region_id=None, with_ids=False):
     When the topology carries an explicit face set, it is preferred over the
     cell boundary: it is what the writer exported as the visual skin, it
     carries region ids for filtering, and it avoids the O(cells) pairwise
-    cancellation (wiggles.xcg ships 183k cells + a 40.6k-face boundary).
+    cancellation (ball.xcg ships 183k cells + a 40.6k-face boundary).
     """
     ids = None
     if mesh.face_conn is not None:

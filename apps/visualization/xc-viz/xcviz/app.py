@@ -72,6 +72,11 @@ class ViewerApp:
         self._build_left_panel()
         self._build_canvas()
 
+        # apply the startup scheme once: _toggle_dark owns theme application,
+        # so reuse it instead of duplicating palette logic here
+        if self.dark_mode.get():
+            self._toggle_dark()
+
     # ------------------------------------------------------------------ #
     #  widget construction                                                #
     # ------------------------------------------------------------------ #
@@ -85,7 +90,7 @@ class ViewerApp:
         ttk.Button(bar, text="Statistics vs iteration...", command=self.open_series_window).pack(side=tk.LEFT, padx=2)
         ttk.Button(bar, text="System info...", command=self.open_system_info).pack(side=tk.LEFT, padx=2)
         ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=6)
-        self.dark_mode = tk.BooleanVar(value=False)
+        self.dark_mode = tk.BooleanVar(value=True)   # dark by default
         ttk.Checkbutton(bar, text="dark mode", variable=self.dark_mode,
                         command=self._toggle_dark).pack(side=tk.LEFT, padx=2)
         ttk.Button(bar, text="GPU view...", command=self.open_gpu_view).pack(side=tk.LEFT, padx=2)

@@ -50,8 +50,8 @@ python3 make_sample_data.py
 # launch the GUI
 python3 xc-viz.py                                   # open via dialogs
 python3 xc-viz.py --system data/demo_system/system.xcs
-python3 xc-viz.py --geometry data/demo_geometry/wiggles.xcg
-python3 xc-viz.py --geometry data/demo_points/wiggles_nodes.xcg  # point cloud
+python3 xc-viz.py --geometry data/demo_geometry/ball.xcg
+python3 xc-viz.py --geometry data/demo_points/ball_nodes.xcg  # point cloud
 
 # regenerate the README screenshots (headless)
 python3 make_screenshots.py
@@ -67,7 +67,7 @@ The generated bindings need a protobuf runtime compatible with the generator
 
 ## Demo subject
 
-The demo geometry is **wiggles.xcg** (bundled under `data_src/`): a wavy
+The demo geometry is **ball.xcg** (bundled under `data_src/`): a wavy
 benchmark solid with 40,527 nodes, 183,292 TET4 cells and an explicit
 40,600-triangle boundary face set carrying region ids 1..13 (sides / top /
 bottom / x-bands). Two adoption details matter:
@@ -94,7 +94,7 @@ sibling `*.xcg`:
 ```
 demo_system/
   system.xcs                     Messages::System
-  wiggles.xcg                    referenced Messages::Topology
+  ball.xcg                    referenced Messages::Topology
   _system_data/
     1/ temperature.xco velocity.xco
     2/ ...                       iteration directories are plain integers
@@ -105,7 +105,7 @@ demo_system/
 
 ```
 demo_geometry/
-  wiggles.xcg                    Messages::Topology
+  ball.xcg                    Messages::Topology
   _geometry_data/
     1/ temperature.xco velocity.xco
     ...6/
@@ -241,7 +241,7 @@ points the GUI uses, so these images are the app's own output.
 
 
 ![hero](screenshots/00_hero_sinusoid.png)
-*Traveling wave over the wiggles benchmark solid (40.5k nodes / 183k TET4
+*Traveling wave over the ball benchmark solid (40.5k nodes / 183k TET4
  cells): diverging color map centered on 300 K, Lambert-shaded, black min/max
 call-outs. All 3-D demo views are shaded; none ships unshaded.*
 
