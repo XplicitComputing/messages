@@ -321,7 +321,8 @@ def _shoelace_area_vec(pts: np.ndarray) -> np.ndarray:
 
 
 def _parse_elements(elem, ndim: int, n_nodes: int, what: str,
-                    require_types: bool) -> tuple[np.ndarray, np.ndarray, list[np.ndarray]]:
+                    require_types: bool,
+                    notes: list[str] | None = None) -> tuple[np.ndarray, np.ndarray, list[np.ndarray]]:
     """Parse an Elements sub-message into (types, ids, conn-list).
 
     The flat node_indices array is split per element using the node count of
@@ -375,10 +376,17 @@ def _parse_elements(elem, ndim: int, n_nodes: int, what: str,
     for s in strides:
         conn.append(flat[pos:pos + int(s)].copy())
         pos += int(s)
+    # Region ids are advisory: real client output frequently ships a short or
+    # absent element_ids array beside full connectivity, so a length mismatch
+    # degrades to "one unnamed region" with a note rather than failing the load.
     if ids is None:
         ids = np.zeros(len(conn), dtype=np.int32)
     elif len(ids) != len(conn):
-        raise MeshError(f"{what}: element_ids count {len(ids)} != element count {len(conn)}")
+        if notes is not None:
+            notes.append(
+                f"{what}: element_ids count {len(ids)} != element count {len(conn)}; "
+                f"all elements assigned to region 0")
+        ids = np.zeros(len(conn), dtype=np.int32)
 
     # validate node indices
     if conn and int(np.max(np.concatenate([c for c in conn]))) >= n_nodes:
@@ -421,17 +429,20 @@ def load_topology(path: str, length_units: int | None = None) -> Mesh:
 
     # -- cells (3D)
     if len(topo.cells.node_indices):
-        t, i, conn = _parse_elements(topo.cells, m.ndim, n_nodes, "cells", require_types=True)
+        t, i, conn = _parse_elements(topo.cells, m.ndim, n_nodes, "cells",
+                                     require_types=True, notes=m.notes)
         m.cell_types, m.cell_ids, m.cell_conn = t, i, conn
 
     # -- explicit faces (2D surface meshes)
     if len(topo.faces.node_indices):
-        t, i, conn = _parse_elements(topo.faces, m.ndim, n_nodes, "faces", require_types=True)
+        t, i, conn = _parse_elements(topo.faces, m.ndim, n_nodes, "faces",
+                                     require_types=True, notes=m.notes)
         m.face_types, m.face_ids, m.face_conn = t, i, conn
 
     # -- edges (1D), retained for completeness of the edge set
     if len(topo.edges.node_indices):
-        t, i, conn = _parse_elements(topo.edges, m.ndim, n_nodes, "edges", require_types=True)
+        t, i, conn = _parse_elements(topo.edges, m.ndim, n_nodes, "edges",
+                                     require_types=True, notes=m.notes)
         if not m.cell_conn and m.face_conn is None:
             # pure 1D mesh: treat edges as the element set for incidence
             m.cell_types, m.cell_ids, m.cell_conn = t, i, conn

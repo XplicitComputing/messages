@@ -23,10 +23,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from xclab import (AnalysisError, FieldError, MeshError, UnitsError,
-                   LENGTH_UNIT_NAMES, __version__, curl, divergence,
-                   face_flux, field_stats, load_field, load_topology,
-                   make_report, nodal_gradient, parse_units, slice_field,
+from xclab import (AnalysisError, FieldError, MeshError, SessionError, UnitsError,
+                   GEOMETRY_SERIES, LENGTH_UNIT_NAMES, __version__, curl, divergence,
+                   discover, face_flux, field_stats, geometry_scale_audit,
+                   length_unit_name, load_field, load_topology, make_report,
+                   nodal_gradient, parse_units, resolve_length_units, slice_field,
                    write_report)
 
 
@@ -50,8 +51,37 @@ def _length_units(s: str) -> int:
             f"unknown length unit {s!r} (choose from {', '.join(LENGTH_UNIT_NAMES)} or 0-8)")
 
 
+def _resolve_units(args):
+    """Length-unit enum to believe for this run, plus its provenance.
+
+    An explicit --length-units always wins. Otherwise a *system* declaration is
+    preferred over the topology's own control block only when an independent
+    witness (global_transform) corroborates it and the two disagree: real client
+    files leave mesh_control.length_units at the proto3 default of 0 (= meters)
+    while the sibling .xcs says millimetres, and trusting the former silently
+    scales every derived quantity by 1e3. Standalone files are untouched.
+    """
+    if getattr(args, "length_units", None) is not None:
+        return args.length_units, "argument"
+
+    mesh_path = getattr(args, "mesh", None)
+    ev = resolve_length_units(mesh_path)
+    if not ev.source.startswith("system:"):
+        # no session header in play: the topology's own control block (or SI by
+        # default) stands, and the 'units' line already reports its source.
+        return None, ""
+    if not ev.corroborated:
+        return None, f"{ev.source} uncorroborated ({ev.note}); deferring to the file"
+    # a corroborated system declaration outranks an empty control block
+    return ev.enum, f"{ev.source}: {ev.note} [{length_unit_name(ev.enum)}, "\
+                    f"{ev.m_per_unit:g} m/unit]"
+
+
 def _load(args):
-    mesh = load_topology(args.mesh, length_units=args.length_units) if args.mesh else None
+    units, provenance = _resolve_units(args)
+    if provenance and not provenance.startswith(("argument", "no declaration")):
+        print(f"units    : {provenance}")
+    mesh = load_topology(args.mesh, length_units=units) if args.mesh else None
     field = load_field(args.field, mesh=mesh, layout=args.layout)
     return mesh, field
 
@@ -62,12 +92,30 @@ def _report(args, status, sections, inputs):
         print(f"report: {args.report}")
 
 
+def status_to_exit(code: int) -> int:
+    """Map a platform Status code to the process exit code.
+
+    The hypervisor deck reads only three outcomes -- 0 Complete, 3 Warning,
+    anything else Error -- so a run that found something worth saying must not
+    report success by exiting clean. Keeping this mapping in one place is what
+    stops the JSON report and the console from disagreeing.
+    """
+    if code == 21:                       # Complete
+        return 0
+    if code == 3:                        # Warning
+        return 3
+    return 1                             # Error / anything else
+
+
 def cmd_info(args):
-    mesh = load_topology(args.mesh, length_units=args.length_units)
+    units, provenance = _resolve_units(args)
+    mesh = load_topology(args.mesh, length_units=units)
     s = mesh.summary()
     print(f"mesh     : {s['name']}  ndim={s['ndim']}  nodes={s['nodes']}  cells={s['cells']}")
     print(f"units    : {s['length_units']} (enum {s['length_units_enum']}, "
           f"{s['m_per_unit']:g} m/unit, source: {s['length_units_source']})")
+    if provenance and not provenance.startswith(("argument", "no declaration")):
+        print(f"unit ctx : {provenance}")
     print(f"elements : {s['cell_types']}")
     print(f"bounds   : local min={s['bounds_local']['min']} max={s['bounds_local']['max']}")
     print(f"           SI    min={s['bounds_si_m']['min']} max={s['bounds_si_m']['max']} [m]")
@@ -76,13 +124,24 @@ def cmd_info(args):
     for note in s["notes"]:
         print(f"note     : {note}")
     fields = []
+    audits = []
     for p in args.fields:
         f = load_field(p, mesh=mesh)
         fs = f.summary()
         fields.append(fs)
         print(f"field    : {fs['name']}  units={fs['units']} {fs['dimension']}  "
               f"components={fs['components']}  nodes={fs['nodes']}  layout={fs['layout']}")
-    _report(args, 21, {"mesh": s, "fields": fields}, [args.mesh] + args.fields)
+        # a unit string is a claim; the mesh is evidence -- test it when both exist
+        audit = geometry_scale_audit(mesh, f)
+        if audit:
+            audits.append(audit)
+            print(f"audit    : {audit['note']}")
+    # an unresolved unit claim is a Warning: the data loaded, but its magnitudes
+    # do not agree with the units it declares
+    status = 21 if all(a["verdict"] == "declared_si" for a in audits) else 3
+    _report(args, status, {"mesh": s, "fields": fields, "audits": audits},
+            [args.mesh] + args.fields)
+    return status_to_exit(status)
 
 
 def cmd_stats(args):
@@ -200,6 +259,46 @@ def cmd_units(args):
         print(f"1 {u.to_string()} = {k:.15g} {v.to_string()}")
 
 
+def cmd_tree(args):
+    """Discover a saved project tree and report systems, frames and fields.
+
+    Read-only: nothing is parsed beyond system headers, so this is safe on very
+    large sessions. Unit provenance is shown per system because that is where
+    the local-vs-global length-unit story actually lives.
+    """
+    try:
+        session = discover(args.project)
+    except SessionError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    root = session.root
+    print(f"project  : {root.name}  ({len(session.nodes) + 1} systems, "
+          f"series '{root.series}')")
+    for node in session.walk():
+        rel = os.path.relpath(node.path, root.path)
+        rel = "." if rel == os.curdir else rel
+        sys_frames = node.frames()
+        geo_frames = node.frames(GEOMETRY_SERIES) if args.geometry else []
+        print(f"  {rel}")
+        print(f"      units    : {length_unit_name(node.length_units)} "
+              f"(enum {node.length_units}, {node.m_per_unit:g} m/unit)")
+        for note in node.notes:
+            print(f"      note     : {note}")
+        if sys_frames:
+            last = sys_frames[-1]
+            fields = node.frame_fields(last)
+            print(f"      frames   : {len(sys_frames)} system "
+                  f"[{sys_frames[0]}..{last}]"
+                  + (f", fields@{last}: {', '.join(fields)}" if fields else ", no fields"))
+        for it in geo_frames:
+            print(f"      geometry : frame {it} -> {', '.join(node.frame_fields(it, GEOMETRY_SERIES))}")
+    if session.skipped_snapshots:
+        print(f"  (skipped {len(session.skipped_snapshots)} auto-save snapshot director"
+              f"{'y' if len(session.skipped_snapshots) == 1 else 'ies'})")
+    return 0
+
+
 def cmd_demo(args):
     import make_sample_data
     outdir = args.outdir
@@ -291,15 +390,22 @@ def main(argv=None):
     p.add_argument("--to", help="conversion factor to EXPR2")
     p.set_defaults(fn=cmd_units)
 
+    p = sub.add_parser("tree", help="discover a saved project tree (systems, frames, fields)")
+    p.add_argument("project", help="project directory holding <Name>.xcs")
+    p.add_argument("--geometry", action="store_true",
+                   help="list _geometry_data frames as well as the system series")
+    p.set_defaults(fn=cmd_tree)
+
     p = sub.add_parser("demo", help="generate sample data and run the pipeline")
     p.add_argument("outdir", nargs="?", default="data")
     p.set_defaults(fn=cmd_demo)
 
     args = ap.parse_args(argv)
     try:
-        args.fn(args)
-        return 0
-    except (MeshError, FieldError, AnalysisError, UnitsError) as e:
+        # a command may report its own status (0 Complete, 3 Warning); honour it
+        rc = args.fn(args)
+        return int(rc) if rc else 0
+    except (MeshError, FieldError, AnalysisError, UnitsError, SessionError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
 

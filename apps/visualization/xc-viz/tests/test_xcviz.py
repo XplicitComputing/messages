@@ -99,6 +99,58 @@ class SpatialConsistency(unittest.TestCase):
         self.assertGreater(float(np.ptp(x[:, 2])), 0.1)     # the wiggle itself
 
 
+class RealClientTolerance(unittest.TestCase):
+    """Regression: xcompute-client writes a short element_ids array.
+
+    Demo4a geometry ships 6 placeholder region ids against connectivity of
+    tens of thousands of elements. Region identity is advisory, so the loader
+    must degrade to a single unnamed region and say so -- not refuse the file.
+    """
+
+    def _topology_with_short_ids(self):
+        import spatial_pb2
+        topo = spatial_pb2.Topology()
+        topo.name = "short-ids-hex"
+        topo.ndim = 3
+        # one HEX8 cell: 8 nodes, full connectivity, deliberately short ids
+        pts = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0],
+                        [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], dtype=np.float64)
+        topo.nodes.element_centers.extend(pts.reshape(-1).tolist())
+        topo.cells.element_indices.extend([0])
+        topo.cells.element_types.extend([45])            # HEX8
+        topo.cells.element_ids.extend([-12345, 7])       # client-style placeholder
+        topo.cells.node_indices.extend(list(range(8)))
+        return topo
+
+    def test_short_element_ids_degrade_with_a_note(self):
+        import tempfile
+        from xcviz import mesh as mesh_mod
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "short_ids.xcg")
+            with open(path, "wb") as fout:
+                fout.write(self._topology_with_short_ids().SerializeToString())
+            m = mesh_mod.load_topology(path)             # must not raise
+        self.assertEqual(m.n_nodes, 8)
+        self.assertEqual(len(m.cell_conn), 1)
+        self.assertTrue(any("element_ids count" in n and "region 0" in n for n in m.notes),
+                        str(m.notes))
+
+    def test_matching_element_ids_still_raise_no_note(self):
+        # the tolerant path must not silence genuine, well-formed files
+        import tempfile
+        from xcviz import mesh as mesh_mod
+        topo = self._topology_with_short_ids()
+        del topo.cells.element_ids[:]
+        topo.cells.element_ids.extend([3])               # one id per element
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "good_ids.xcg")
+            with open(path, "wb") as fout:
+                fout.write(topo.SerializeToString())
+            m = mesh_mod.load_topology(path)
+        self.assertEqual(list(m.cell_ids), [3])
+        self.assertFalse(any("element_ids count" in n for n in m.notes), str(m.notes))
+
+
 class Statistics(unittest.TestCase):
     def setUp(self):
         _require_demo()

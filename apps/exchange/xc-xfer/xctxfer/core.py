@@ -129,12 +129,15 @@ def topo_nodes(topo: "spatial_pb2.Topology") -> np.ndarray:
     return flat.reshape(-1, ndim)
 
 
-def topo_elements(topo: "spatial_pb2.Topology", what: str = "cells") -> tuple[np.ndarray, np.ndarray, list[np.ndarray]]:
+def topo_elements(topo: "spatial_pb2.Topology", what: str = "cells",
+                  notes: list[str] | None = None) -> tuple[np.ndarray, np.ndarray, list[np.ndarray]]:
     """Parse an Elements sub-message into (types, ids, conn-list).
 
     The flat node_indices array is split per element using the node count of
     each element's type. 'what' names the slot (nodes/edges/faces/cells) for
     error messages. Returns empty results when the slot carries no elements.
+
+    notes : optional list receiving provenance notes (e.g. degraded region ids)
     """
     elem = getattr(topo, what)
     n_conn = len(elem.node_indices)
@@ -179,10 +182,17 @@ def topo_elements(topo: "spatial_pb2.Topology", what: str = "cells") -> tuple[np
     for s in strides:
         conn.append(flat[pos:pos + int(s)].copy())
         pos += int(s)
+    # Region ids are advisory: real client output often ships a short or absent
+    # element_ids array beside full connectivity, so a length mismatch degrades
+    # to "one unnamed region" with a note instead of failing the conversion.
     if ids is None:
         ids = np.zeros(len(conn), dtype=np.int32)
     elif len(ids) != len(conn):
-        raise XferError(f"{what}: element_ids count {len(ids)} != element count {len(conn)}")
+        if notes is not None:
+            notes.append(
+                f"{what}: element_ids count {len(ids)} != element count {len(conn)}; "
+                f"all elements assigned to region 0")
+        ids = np.zeros(len(conn), dtype=np.int32)
 
     n_nodes = topo_nodes(topo).shape[0]
     if conn and int(np.max(flat)) >= n_nodes:
@@ -267,7 +277,7 @@ def summarize_topology(topo: "spatial_pb2.Topology", fields: list["vector_pb2.Ve
     s.bounds_max = nodes.max(axis=0).tolist()
 
     for what, slot in (("cells", s.cell_counts), ("faces", s.face_counts)):
-        types, ids, conn = topo_elements(topo, what)
+        types, ids, conn = topo_elements(topo, what, notes=s.notes)
         if len(types):
             for t in np.unique(types):
                 slot[xc_name(int(t))] = int(np.sum(types == t))

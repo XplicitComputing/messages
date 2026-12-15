@@ -10,9 +10,7 @@ Vector64) and the open CAE formats:
 | VTK legacy ASCII | `.vtk` | classic text interchange, easy to diff |
 | Gmsh | `.msh` (2.2 / 4.x) | de-facto open meshing format |
 
-**Scope discipline:** no physics is solved here. xcompute-server owns the
-primary computational role (FEM/CFD solvers); `xc-xfer` is the *interchange
-layer* -- it lets ParaView, Gmsh, FEniCS, SU2 and friends bring data **into**
+`xc-xfer` is the *interchange layer* -- it lets ParaView, Gmsh, FEniCS, SU2 and friends bring data **into**
 XCOMPUTE workflows through the generated libxcmessages bindings, and take
 results **back out**. It pairs with `xc-fieldlab` (post-processing): import a
 `.vtu`, then run fieldlab operators on the imported `.xco` fields.

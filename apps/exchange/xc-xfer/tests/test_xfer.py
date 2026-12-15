@@ -19,6 +19,7 @@ import numpy as np
 from xctxfer import (XferError, ElementMapError, XC_ELEMENT_NAMES, XC_NODE_COUNTS,
                      VTK_TYPE_IDS, GMSH_TCODES, vtk_to_xc, gmsht_to_xc, xc_to_vtk,
                      xc_to_gmsh, topo_nodes, topo_elements, field_values)
+from xctxfer.core import summarize_topology
 from xctxfer import read_vtu, write_vtu, read_vtk, write_vtk, read_msh, write_msh
 import make_sample_data
 
@@ -359,6 +360,43 @@ def test_fieldlab_integration():
         shutil.rmtree(tmp, ignore_errors=True)
 
 # --------------------------------------------------------------------------- #
+# real-client tolerance -- xcompute-client writes short element_ids arrays     #
+# --------------------------------------------------------------------------- #
+def test_real_client_tolerance():
+    print("== real-client element_ids tolerance")
+    import spatial_pb2
+
+    def hex_topology(ids):
+        topo = spatial_pb2.Topology()
+        topo.name = "short-ids-hex"
+        topo.ndim = 3
+        pts = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0],
+                        [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], dtype=np.float64)
+        topo.nodes.element_centers.extend(pts.reshape(-1).tolist())
+        topo.cells.element_indices.extend([0])
+        topo.cells.element_types.extend([45])            # HEX8
+        topo.cells.element_ids.extend(ids)
+        topo.cells.node_indices.extend(list(range(8)))
+        return topo
+
+    notes = []
+    types, ids, conn = topo_elements(hex_topology([-12345, 7]), "cells", notes=notes)
+    check("short element_ids do not raise", len(conn) == 1, str(len(conn)))
+    check("degraded to region 0", list(map(int, ids)) == [0], str(list(ids)))
+    check("note records the degradation",
+          any("element_ids count" in n and "region 0" in n for n in notes), str(notes))
+
+    notes2 = []
+    _t, good_ids, _c = topo_elements(hex_topology([3]), "cells", notes=notes2)
+    check("well-formed ids are preserved", list(map(int, good_ids)) == [3], str(list(good_ids)))
+    check("no spurious note for well-formed ids", notes2 == [], str(notes2))
+
+    # summarize_topology must surface the same provenance through its notes field
+    s = summarize_topology(hex_topology([-1, -2, -3]))
+    check("summary carries the degradation note",
+          any("region 0" in n for n in s.notes), str(s.notes))
+
+# --------------------------------------------------------------------------- #
 def main():
     test_mappings()
     test_core_helpers()
@@ -366,6 +404,7 @@ def main():
     test_cross_format()
     test_golden_files()
     test_errors()
+    test_real_client_tolerance()
     test_fieldlab_integration()
     summary = f"\n{PASS} passed, {FAIL} failed"
     if SKIP:
