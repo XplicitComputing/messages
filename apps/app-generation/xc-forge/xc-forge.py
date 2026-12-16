@@ -175,16 +175,17 @@ def cmd_demo(args) -> int:
     shutil.rmtree(run_root, ignore_errors=True)
     (run_root / "build").mkdir(parents=True)
 
-    spec_path = HOME / "data" / "spec_examples" / "xc-thermo.toml"
+    # the shipped example spec; xc-thermo.toml never existed under this name
+    spec_path = HOME / "data" / "spec_examples" / "my-thermo-stats-app.toml"
     try:
         spec = load_spec(spec_path)
     except SpecError as exc:
         if "tomllib" in str(exc):     # Python < 3.11: the example's twin values
             print("note: tomllib unavailable; using built-in demo spec")
             spec = AppSpec(
-                name="xc-thermo", category="analysis",
+                name="xc-thermo-stats", category="analysis",
                 tagline="thermophysical field reduction over XC-Messages",
-                overview=("**xc-thermo** reduces thermophysical Vector64 fields "
+                overview=("**xc-thermo-stats** reduces thermophysical Vector64 fields "
                           "carried in the open XC-Messages schema."),
                 commands=[{"name": "profile",
                            "help": "radial profile reduction (example stub)"}])

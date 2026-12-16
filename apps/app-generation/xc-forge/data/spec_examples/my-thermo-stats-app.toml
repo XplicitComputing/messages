@@ -1,13 +1,13 @@
 # xc-forge example spec -- thermophysical field reduction.
 # Copy it, rename the app, and forge:  python3 xc-forge.py generate this-file.toml
 
-name = "my-thermo-stats-app"
-category = "analysis"          # becomes apps/analysis/xc-thermo in the deck
+name = "xc-thermo-stats"       # house pattern: xc-<lowercase>, as NAME_RE requires
+category = "analysis"          # becomes apps/analysis/xc-thermo-stats in the deck
 
 tagline = "thermophysical field reduction over XC-Messages"
 
 overview = """
-**xc-thermo** reduces thermophysical Vector64 fields carried in the open
+**xc-thermo-stats** reduces thermophysical Vector64 fields carried in the open
 XC-Messages schema: probe signals, temperature traces, and pressure series
 arrive as packed FP64 vectors; the app summarizes them (count, extrema,
 mean, rms) with SI-preferred unit strings travelling inside the message.
