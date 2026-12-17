@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xc-testbed -- offline SDF test cell</title>
+<!--
+  Offline gameplay: no server, no RPC. Open this file directly (file://) or serve it from the
+  hypervisor deck; physics.js is loaded with a classic script tag so both work.
+
+  Rendering is an implicit-shape ray marcher, not a triangle rasteriser. Measurements in the
+  project bundle showed numpy per-triangle rasterisation at ~1 fps for 4k triangles while
+  pixel-parallel sphere tracing reached 36-133 fps on CPU; on a GPU the same shader is trivial.
+  This also matches spatial.proto, where Topology.implicit_shape holds SDF primitives.
+-->
+<style>
+  :root { --bg:#0b0e14; --panel:#12161f; --line:#232b3a; --text:#e8edf5; --muted:#8b96a9;
+          --accent:#4da3ff; --ok:#3ddc97; --warn:#ffb454; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.5 system-ui,"Segoe UI",sans-serif;
+         display:flex; height:100vh; overflow:hidden; }
+  #cell { flex:1; position:relative; }
+  canvas { width:100%; height:100%; display:block; background:#05070c; }
+  aside { width:340px; border-left:1px solid var(--line); background:var(--panel);
+          padding:16px; overflow-y:auto; }
+  h1 { font-size:15px; letter-spacing:.02em; margin-bottom:4px; }
+  .sub { color:var(--muted); font-size:12px; margin-bottom:14px; }
+  .row { display:flex; justify-content:space-between; padding:3px 0;
+         border-bottom:1px solid rgba(255,255,255,.04); font-variant-numeric:tabular-nums; }
+  .k { color:var(--muted); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+       margin:16px 0 6px; }
+  #events { font-size:12px; }
+  .ev { padding:5px 7px; margin-bottom:4px; border-radius:6px; background:#171c28;
+        border-left:3px solid var(--accent); }
+  .ev.impact     { border-left-color:var(--warn); }
+  .ev.deployment { border-left-color:var(--ok); }
+  button { width:100%; margin-top:10px; padding:9px; border-radius:8px; cursor:pointer;
+           border:1px solid var(--line); background:#1b2130; color:var(--text); font-size:13px; }
+  button:hover { border-color:var(--accent); }
+  .keys { font-size:12px; color:var(--muted); margin-top:12px; line-height:1.7; }
+  kbd { background:#1b2130; border:1px solid var(--line); border-radius:4px; padding:1px 5px;
+        font-family:ui-monospace,monospace; color:var(--text); }
+  #status { margin-top:10px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="cell"><canvas id="gl"></canvas></div>
+<aside>
+  <h1>xc-testbed</h1>
+  <div class="sub">offline test cell &middot; SDF ray marcher &middot; no server involved</div>
+
+  <div class="row"><span class="k">simulated time</span><span id="t">0.000 s</span></div>
+  <div class="row"><span class="k">altitude</span><span id="alt">0.00 m</span></div>
+  <div class="row"><span class="k">speed</span><span id="spd">0.00 m/s</span></div>
+  <div class="row"><span class="k">dynamic pressure</span><span id="q">0 Pa</span></div>
+  <div class="row"><span class="k">steps</span><span id="stp">0</span></div>
+
+  <h2>boundary conditions produced</h2>
+  <div id="events"><div class="ev" style="opacity:.55">none yet -- fly into something</div></div>
+
+  <button id="export">Export session (.xcs)</button>
+  <button id="reset">Reset test article</button>
+  <div id="status"></div>
+
+  <div class="keys">
+    <kbd>&larr;</kbd><kbd>&rarr;</kbd> lateral thrust &nbsp; <kbd>Space</kbd> deploy brake<br>
+    <kbd>G</kbd> gust (wind event) &nbsp; <kbd>R</kbd> reset<br>
+    Physics runs at a fixed 240 Hz step, decoupled from the render rate.
+  </div>
+</aside>
+
+<script src="physics.js"></script>
+<script>
+"use strict";
+const { World, DT } = XCTBPhysics;
+
+// ---------------------------------------------------------------- scene ----
+const MAX_BODIES = 8;                 // [-] uniform array capacity in the shader
+const ZONE_ID    = 7;                 // Zone.id the test article is instrumented on
+
+// Shape kinds carry xcompute-server element type codes (common/element_types.h) so the render
+// path speaks the same vocabulary as the schema rather than inventing an enum of its own.
+const SHAPE = { SPHERE: 60, TETRA: 30, HEXA: 45 };   // SPHERE2, TET4, HEX8
+let bodyKind;
+
+let world, events, brakeDeployed, gustImpulse, rngState;
+// Body slots start inactive. Parking a body below the ground does NOT hide it: the contact
+// solver snaps any penetrating body back to y = radius, so unused slots would pop onto the
+// surface. An explicit active mask is the honest way to keep them out of both draw and events.
+let bodyActive;
+
+function mulberry32(a) {              // seeded PRNG: replay depends only on input history
+    return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function reset() {
+    world = new World(MAX_BODIES, { restitution: 0.35, friction: 0.45 });
+    events = [];
+    brakeDeployed = false;
+    gustImpulse = 0.0;                // [m/s] lateral wind offset applied this step
+    rngState = mulberry32(20261215);  // fixed seed -> deterministic sessions
+
+    bodyActive = new Array(MAX_BODIES).fill(false);
+    bodyKind   = new Array(MAX_BODIES).fill(SHAPE.SPHERE);
+    impactArmed    = new Array(MAX_BODIES).fill(true);
+    lastVy         = new Float64Array(MAX_BODIES);
+    debrisSpawned  = false;
+    for (let i = 0; i < MAX_BODIES; i++) {          // initialise every slot to a known state
+        world.setBody(i, { x: 0.0, y: -50.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
+                           mass: 1.0, area: 0.0, cd: 0.0, cl: 0.0, rad: 0.05 });
+    }
+
+    // Three test articles, one per element type, released together from the same altitude.
+    const specimens = [
+        { x: -4.0, kind: SHAPE.SPHERE, mass: 12.0, area: 0.45, cd: 0.35, rad: 0.6 },
+        { x:  0.0, kind: SHAPE.TETRA,  mass: 12.0, area: 0.50, cd: 0.45, rad: 0.7 },
+        { x:  4.0, kind: SHAPE.HEXA,   mass: 12.0, area: 0.55, cd: 0.55, rad: 0.6 }
+    ];
+    specimens.forEach((s, i) => {
+        bodyActive[i] = true;
+        bodyKind[i]   = s.kind;
+        world.setBody(i, { x: s.x, y: 28.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
+                           mass: s.mass, area: s.area, cd: s.cd, cl: 0.05, rad: s.rad });
+    });
+    world.setBody(0, { x: 0.0, y: 28.0, z: 0.0,     // [m] release altitude
+                       vx: 0.0, vy: 0.0, vz: 0.0,   // [m/s]
+                       mass: 12.0,                  // [kg]
+                       area: 0.45, cd: 0.35, cl: 0.05,
+                       rad: 0.6 });                 // [m] contact radius
+    document.getElementById("events").innerHTML =
+        '<div class="ev" style="opacity:.55">none yet -- fly into something</div>';
+}
+
+function recordEvent(kind, zoneId, magnitude, units) {
+    events.push({ kind, zone_id: zoneId, magnitude, units });
+    const box = document.getElementById("events");
+    if (events.length === 1) { box.innerHTML = ""; }
+    const div = document.createElement("div");
+    div.className = "ev " + kind;
+    div.textContent = `${kind} @ zone ${zoneId}: ${magnitude.toFixed(2)} ${units}`;
+    box.prepend(div);
+}
+
+// ------------------------------------------------------------- gameplay ----
+const keys = Object.create(null);
+addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+    if (e.code === "KeyR") { reset(); }
+    if (e.code === "Space") {
+        e.preventDefault();
+        if (!brakeDeployed) {
+            brakeDeployed = true;
+            world.cd[0] = 1.25;                     // [-] drogue changes the aero coefficients
+            world.area[0] = 1.6;                    // [m^2]
+            recordEvent("deployment", ZONE_ID, world.area[0], "m^2");
+        }
+    }
+    if (e.code === "KeyG") {
+        const gust = (rngState() * 2.0 - 1.0) * 9.0;      // [m/s] seeded, so replayable
+        world.vel[0] += gust;
+        recordEvent("gust", 3, gust, "m/s");
+    }
+});
+addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+function applyControls() {
+    const thrust = 14.0;                             // [N] lateral control authority
+    if (keys["ArrowLeft"] || keys["ArrowRight"]) {
+        const dir = (keys["ArrowLeft"] ? -1.0 : 0.0) + (keys["ArrowRight"] ? 1.0 : 0.0);
+        world.vel[0] += (dir * thrust / world.mass[0]) * DT;      // [m/s] impulse this step
+    }
+}
+
+// Each article arms its own impact event; slots 0-2 are the specimens, 4-6 hold debris.
+let impactArmed = new Array(MAX_BODIES).fill(true);
+let lastVy      = new Float64Array(MAX_BODIES);   // [m/s] vertical velocity before each step
+let debrisSpawned = false;
+const DEBRIS_SLOT = 4;                            // first slot not used by a specimen
+
+function detectEvents() {
+    for (let i = 0; i < MAX_BODIES; i++) {
+        if (!bodyActive[i]) { continue; }
+        const k = i * 3;
+        if (impactArmed[i] && lastVy[i] < 0.0 && world.vel[k + 1] >= 0.0) {  // normal reversed
+            recordEvent("impact", ZONE_ID, -Math.abs(lastVy[i]), "m/s");
+            impactArmed[i] = false;
+            if (!debrisSpawned) { spawnDebris(); debrisSpawned = true; }
+        }
+        if (world.pos[k + 1] > 6.0) { impactArmed[i] = true; }   // re-arm above the deck
+    }
+}
+
+function spawnDebris() {
+    for (let i = DEBRIS_SLOT; i < DEBRIS_SLOT + 3; i++) {   // fragments share the same kernel
+        bodyActive[i] = true;
+        bodyKind[i]   = SHAPE.SPHERE;
+        world.setBody(i, {
+            x: world.pos[0] + (rngState() - 0.5) * 2.0,   // [m]
+            y: world.rad[0] + 0.1,
+            z: world.pos[2] + (rngState() - 0.5) * 2.0,
+            vx: (rngState() - 0.5) * 9.0,                 // [m/s]
+            vy: 3.0 + rngState() * 5.0,
+            vz: (rngState() - 0.5) * 9.0,
+            mass: 0.4 + rngState(), area: 0.02, cd: 0.8, cl: 0.0, rad: 0.12
+        });
+    }
+}
+
+// --------------------------------------------------------------- render ----
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+if (!gl) {
+    document.getElementById("status").textContent = "WebGL unavailable in this browser.";
+}
+
+const VERT = `
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`;
+
+// Sphere-traced implicit scene: ground plane + one sphere per body.
+const FRAG = `
+precision highp float;
+uniform vec2  u_res;          // [px]
+uniform float u_time;         // [s] wall clock, camera easing only (never physics)
+uniform vec3  u_cam;          // [m] eye position
+uniform int   u_count;        // [-] active bodies
+uniform float u_kind[${MAX_BODIES}];      // element type code per body (60/30/45)
+uniform vec4  u_bodies[${MAX_BODIES}];   // xyz centre [m], w radius [m]
+
+float mapGround(vec3 p) { return p.y; }                       // plane y = 0, signed [m]
+
+// Axis-aligned hexahedron (HEX8): exact SDF.
+float sdHexa(vec3 p, vec3 c, float h) {
+    vec3 q = abs(p - c) - h;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+}
+
+// Regular tetrahedron (TET4): intersection of its four face half-spaces.
+// Face normals are the negated vertex directions of a regular tetrahedron; inradius = r/3.
+float sdTetra(vec3 p, vec3 c, float r) {
+    vec3 q = p - c;
+    const float K = 0.57735027;                 // 1/sqrt(3): unit vertex direction component
+    float d = dot(vec3(-K, -K, -K), q) - r * 0.33333333;
+    d = max(d, dot(vec3(-K,  K,  K), q) - r * 0.33333333);
+    d = max(d, dot(vec3( K, -K,  K), q) - r * 0.33333333);
+    d = max(d, dot(vec3( K,  K, -K), q) - r * 0.33333333);
+    return d;
+}
+
+float sdOfKind(vec3 p, vec4 b, float kind) {
+    if (kind < 45.0) {                                   // TET4 = 30
+        return sdTetra(p, b.xyz, b.w);
+    } else if (kind < 60.0) {                            // HEX8 = 45 (cube half-extent = r)
+        return sdHexa(p, b.xyz, b.w * 0.72);             // inscribe cube in the contact radius
+    }
+    return length(p - b.xyz) - b.w;                      // SPHERE2 = 60
+}
+
+float mapScene(vec3 p) {
+    float d = mapGround(p);
+    for (int i = 0; i < ${MAX_BODIES}; i++) {
+        if (i >= u_count) { break; }
+        d = min(d, sdOfKind(p, u_bodies[i], u_kind[i]));
+    }
+    return d;
+}
+
+vec3 normalAt(vec3 p) {
+    vec2 e = vec2(1e-3, 0.0);
+    return normalize(vec3(mapScene(p + e.xyy) - mapScene(p - e.xyy),
+                          mapScene(p + e.yxy) - mapScene(p - e.yxy),
+                          mapScene(p + e.yyx) - mapScene(p - e.yyx)));
+}
+
+void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+    vec3 ro = u_cam;
+    vec3 ta = vec3(0.0, 1.0, 0.0);                            // look at the test deck [m]
+    vec3 fw = normalize(ta - ro);
+    vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+    vec3 up = cross(fw, rt);
+    vec3 rd = normalize(fw * 1.6 + rt * uv.x + up * uv.y);    // [-] ray direction
+
+    float t = 0.0;
+    bool hit = false;
+    for (int i = 0; i < 128; i++) {                           // fixed bound: WebGL1 requires it
+        vec3 p = ro + rd * t;
+        float d = mapScene(p);
+        if (d < 1e-3) { hit = true; break; }
+        // Measured (web/tests/sdf_test.py): the tetrahedron's max-over-half-spaces field never
+        // exceeds the true distance -- it underestimates near edges, ratio <= 1.00 -- which is
+        // the safe direction for sphere tracing. The 0.85 factor is therefore conservative
+        // headroom rather than a correctness requirement.
+        t += d * 0.85;
+        if (t > 90.0) { break; }                              // [m] domain escape
+    }
+
+    vec3 col = vec3(0.02, 0.03, 0.05);                        // sky
+    if (hit) {
+        vec3 p = ro + rd * t;
+        vec3 n = normalAt(p);
+        // Shading model adopted from Xplicit Computing's internal implicit renderer
+        // (gpu-render-implicit-3d/fragment.glsl): illumination = max(Diffusion, 0.5 + Shading*dot(n,L)),
+        // plus a specular lobe. Their shine() reflects in screen space because that renderer marches
+        // there; we use the real view vector since this is a perspective camera.
+        const float DIFFUSION = 0.05;
+        const float SHADING   = 0.5;
+        const float SPECULAR  = 0.25;
+        vec3 L = normalize(vec3(0.0, 1.0, 0.0));                 // LightSource direction (world up)
+        float illum = max(DIFFUSION, 0.5 + SHADING * dot(n, L));
+        vec3 V = normalize(ro - p);                              // toward camera [-]
+        vec3 Hv = normalize(L + V);                              // half vector [-]
+        float spec = SPECULAR * pow(max(dot(n, Hv), 0.0), 32.0);
+        bool onGround = abs(p.y) < 1e-2;
+        // Grid lines every 2 m in BOTH horizontal axes. A pattern driven by x alone fans out
+        // into sunbeams toward the vanishing point, which reads as a bug rather than a deck.
+        vec2 cell = abs(fract(p.xz * 0.5) - 0.5);             // [-] distance to cell edge
+        float line = smoothstep(0.44, 0.5, max(cell.x, cell.y));
+        vec3 base = onGround
+            ? mix(vec3(0.10, 0.12, 0.16), vec3(0.26, 0.31, 0.38), line)
+            : vec3(0.30, 0.64, 1.00);
+        col = base * illum + vec3(onGround ? 0.0 : spec);     // reference illumination + specular lobe
+        col *= exp(-0.02 * t);                                // aerial perspective [1/m]
+    }
+    gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(s));
+    }
+    return s;
+}
+
+let prog, uLoc = {};
+if (gl) {
+    try {
+        prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(prog); gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "a_pos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        for (const n of ["u_res", "u_time", "u_cam", "u_count", "u_kind", "u_bodies"]) {
+            uLoc[n] = gl.getUniformLocation(prog, n);
+        }
+    } catch (err) {
+        document.getElementById("status").textContent = "shader error: " + err.message;
+    }
+}
+
+const bodyUniform = new Float32Array(MAX_BODIES * 4);   // xyz [m], w radius [m]
+const kindUniform = new Float32Array(MAX_BODIES);       // element type codes [-]
+let camY = 12.0;                                        // [m] eased camera height
+
+function draw() {
+    if (!gl || !prog) { return; }
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+        gl.viewport(0, 0, w, h);
+    }
+
+    let active = 0;
+    for (let i = 0; i < MAX_BODIES; i++) {
+        const y = world.pos[i * 3 + 1];
+        if (!bodyActive[i]) { continue; }                 // unused slot, never rendered
+        bodyUniform[active * 4]     = world.pos[i * 3];      // [m]
+        bodyUniform[active * 4 + 1] = y;
+        bodyUniform[active * 4 + 2] = world.pos[i * 3 + 2];
+        bodyUniform[active * 4 + 3] = Math.max(world.rad[i], 0.05);   // [m]
+        kindUniform[active] = bodyKind[i];                             // element type code
+        active++;
+    }
+
+    const targetY = Math.max(2.0, world.pos[1] * 0.6 + 3.0);          // [m]
+    camY += (targetY - camY) * 0.05;                                   // easing only
+
+    gl.useProgram(prog);
+    gl.uniform2f(uLoc.u_res, canvas.width, canvas.height);
+    gl.uniform1f(uLoc.u_time, performance.now() * 0.001);
+    gl.uniform3f(uLoc.u_cam, world.pos[0] * 0.5, camY + 4.0, -16.0);   // [m] eye
+    gl.uniform1i(uLoc.u_count, active);
+    gl.uniform1fv(uLoc.u_kind, kindUniform);
+    gl.uniform4fv(uLoc.u_bodies, bodyUniform);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+// ------------------------------------------------------------------ HUD ----
+function updateHud() {
+    const vx = world.vel[0], vy = world.vel[1], vz = world.vel[2];
+    const speed = Math.sqrt(vx * vx + vy * vy + vz * vz);              // [m/s]
+    const q = 0.5 * XCTBPhysics.RHO_AIR * speed * speed;               // [Pa]
+    document.getElementById("t").textContent   = world.time.toFixed(3) + " s";
+    document.getElementById("alt").textContent = world.pos[1].toFixed(2) + " m";
+    document.getElementById("spd").textContent = speed.toFixed(2) + " m/s";
+    document.getElementById("q").textContent   = q.toFixed(0) + " Pa";
+    document.getElementById("stp").textContent = String(world.steps);
+}
+
+// ----------------------------------------------------------------- loop ----
+let accumulator = 0.0, prevMs = performance.now();
+
+function frame(now) {
+    let elapsed = (now - prevMs) * 0.001;                    // [s] wall clock
+    prevMs = now;
+    if (elapsed > 0.25) { elapsed = 0.25; }                  // clamp after tab switches
+    accumulator += elapsed;
+
+    while (accumulator >= DT) {                              // fixed-step physics
+        for (let i = 0; i < MAX_BODIES; i++) { lastVy[i] = world.vel[i * 3 + 1]; }  // [m/s]
+        applyControls();
+        world.step();
+        detectEvents();
+        accumulator -= DT;
+    }
+
+    draw();
+    updateHud();
+    requestAnimationFrame(frame);
+}
+
+document.getElementById("reset").addEventListener("click", reset);
+document.getElementById("export").addEventListener("click", () => {
+    // Offline export: a JSON session record. Binary .xcs emission happens on the Python side
+    // (xctb_events.promote) so the wire format stays owned by one implementation.
+    const payload = {
+        system: { meta: { name: "xc-testbed-session" } },
+        physical_constants: [
+            { name: "gravity.acceleration", value: XCTBPhysics.G_STD, units: "m/s^2" },
+            { name: "fluid.density",        value: XCTBPhysics.RHO_AIR, units: "kg/m^3" }
+        ],
+        conditions: events,
+        session: { steps: world.steps, time_s: world.time, seed: 20261215 }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "xc-testbed-session.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    document.getElementById("status").textContent =
+        `exported ${events.length} condition(s) as JSON`;
+});
+
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
