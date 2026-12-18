@@ -1,1 +1,0 @@
-../../../../../bindings/python/meta_pb2.py
