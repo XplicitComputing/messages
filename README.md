@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="images/xc-messages.png" alt="XC-Messages" width="128">
-
 # Messages
 
 **A file & wire schema for sharing numerical data across high-performance computing sessions and programming environments.**
