@@ -1,9 +1,11 @@
-# xc-hypervisor — AHI Hyperspace XC-Messages Apps
+# AHI Hyperspace 
+
+## Hypervisor for XC-Messages Apps
 
 <img src="ahi.png" alt="augmented human (or tuna) intelligence" width="480">
 
 A hypervisor-level launcher for the XCOMPUTE augmented-human-intelligence (AHI)
-app ecosystem: one dark panel that discovers every app under the messages
+auto-app ecosystem: one dark panel that discovers every app under the messages
 repository's `apps/` directory, presents them as tiles in a carousel, renders
 each app's README.md with its screenshots, and executes apps through a
 customizable command string.
