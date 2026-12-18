@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  xc-viz -- XC-Messages visualizer (web frontend).
+
+  One dark panel mirroring the desktop window: toolbar / collapsible control
+  pane / scene + view tools / iteration bar. All conventions (theme tokens,
+  style bits, GLSL, colormap and axis lists) arrive from the Python backend;
+  this document only lays out controls and canvases.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xc-viz -- XC-Messages visualizer</title>
+<!-- first paint only: canonical tokens are applied from /api/env (xcviz.theme) -->
+<style>html, body { margin: 0; background: #232629; }</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="toolbar">
+  <button id="open-system-btn">Open system (*.xcs)…</button>
+  <button id="open-geometry-btn">Open geometry (*.xcg)…</button>
+  <span class="sep"></span>
+  <button id="series-btn">Statistics vs iteration…</button>
+  <button id="sysinfo-btn">System info…</button>
+  <span class="sep"></span>
+  <label class="check"><input type="checkbox" id="dark-mode"> dark mode</label>
+</header>
+
+<div id="workspace">
+
+  <aside id="controls">
+    <section>
+      <label for="field-list">Field (*.xco)</label>
+      <select id="field-list" size="6"></select>
+      <label for="component-box">Component</label>
+      <select id="component-box"></select>
+    </section>
+
+    <section>
+      <span class="group-label">View</span>
+      <div class="row">
+        <label class="radio"><input type="radio" name="view" value="3D" checked> 3-D surface</label>
+        <label class="radio"><input type="radio" name="view" value="2D"> 2-D</label>
+      </div>
+      <label class="check"><input type="checkbox" id="cell-slice-check"> show cells (Z slab)</label>
+      <label class="check"><input type="checkbox" id="region-color-check"> color by region (index hash)</label>
+    </section>
+
+    <section>
+      <label for="region-box">Region (element ids)</label>
+      <select id="region-box"></select>
+      <label for="plane-box">Projection plane (2-D)</label>
+      <select id="plane-box"></select>
+      <label for="cmap-box">Color map</label>
+      <select id="cmap-box"></select>
+      <label class="check"><input type="checkbox" id="lock-range" checked> Lock color range across iterations</label>
+    </section>
+
+    <section>
+      <span class="group-label">Clipping (crinkle)</span>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="clip-plane-check"> plane</label>
+        <select id="clip-normal"></select>
+      </div>
+      <span id="clip-pos-label" class="readout">plane offset: --</span>
+      <input type="range" id="clip-pos" min="0" max="1" step="0.001" value="0.5">
+      <label class="check"><input type="checkbox" id="clip-box-check"> box</label>
+      <div id="box-grid">
+        <span>x</span><input type="number" id="box-lo-x"><input type="number" id="box-hi-x">
+        <span>y</span><input type="number" id="box-lo-y"><input type="number" id="box-hi-y">
+        <span>z</span><input type="number" id="box-lo-z"><input type="number" id="box-hi-z">
+      </div>
+      <button id="reset-box-btn">reset box to bounds</button>
+    </section>
+
+    <section>
+      <span class="group-label">Render limits</span>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="cap-check"> cap triangles</label>
+        <input type="number" id="cap-limit" min="1000" max="5000000" step="10000">
+      </div>
+      <span id="tris-label" class="readout">tris: --</span>
+    </section>
+
+    <section class="grow">
+      <span class="group-label">Statistics (current iteration)</span>
+      <pre id="stats-text">no data selected</pre>
+    </section>
+  </aside>
+
+  <main id="scene-column">
+    <div id="title-bar"></div>
+    <div id="bounds-readout" class="readout"></div>
+    <div id="scene-row">
+      <div id="stack">
+        <canvas id="gl"></canvas>
+        <canvas id="overlay"></canvas>
+        <div id="scene-notice"></div>
+      </div>
+      <div id="hist-col"><canvas id="histogram"></canvas></div>
+      <div id="cbar-col">
+        <canvas id="colorbar" width="56" height="400"></canvas>
+        <div id="cbar-units" class="readout"></div>
+      </div>
+    </div>
+    <div id="view-tools">
+      <button id="reset-view-btn">reset view</button>
+      <button id="save-png-btn">save png</button>
+      <span class="hint">wheel zoom · drag rotate · right-drag pan</span>
+    </div>
+  </main>
+
+</div>
+
+<footer id="iteration-bar">
+  <button id="prev-btn" title="previous iteration">&lt;</button>
+  <span id="iter-label">iteration: --</span>
+  <input type="range" id="iter-slider" min="0" max="1" step="1" value="0" disabled>
+  <button id="next-btn" title="next iteration">&gt;</button>
+  <button id="play-btn">Play</button>
+  <label class="inline">speed <select id="speed-box"></select></label>
+  <span id="status-text">Open a system (*.xcs) or geometry (*.xcg) file to begin.</span>
+  <label class="check"><input type="checkbox" id="controls-check" checked> controls</label>
+</footer>
+
+<dialog id="open-dialog">
+  <h2>Open an XC-Messages session</h2>
+  <p class="hint">Paths are resolved on the machine running xc-viz (the Python backend).
+     The geometry's iteration data is discovered beside it: <code>_system_data/#</code>
+     for systems, <code>_geometry_data/#</code> for geometries.</p>
+  <div class="row">
+    <input type="text" id="open-path" placeholder="/path/to/geometry.xcg" spellcheck="false">
+    <button id="open-go-btn">Open</button>
+  </div>
+  <span id="open-error" class="error"></span>
+  <h3>Bundled demos</h3>
+  <div id="demo-list"></div>
+  <div class="dialog-actions"><button class="close-btn">Close</button></div>
+</dialog>
+
+<dialog id="system-info-dialog">
+  <h2>System info — Messages::System</h2>
+  <div id="sysinfo-body"></div>
+  <div class="dialog-actions"><button class="close-btn">Close</button></div>
+</dialog>
+
+<dialog id="series-dialog">
+  <h2 id="series-title">Statistics vs iteration</h2>
+  <div id="series-row">
+    <canvas id="series-chart" width="640" height="380"></canvas>
+    <div id="series-table"></div>
+  </div>
+  <div class="dialog-actions"><button class="close-btn">Close</button></div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

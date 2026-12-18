@@ -1,0 +1,55 @@
+xc-viz 1.0.0 -- WebGL browser visualizer for XC-Messages files
+================================================================
+Package of apps/visualization/xc-viz from the messages repository, including
+pre-generated demo data (data/**/_geometry_data, _system_data, system.xcs), so
+you can test immediately without running the generator.
+
+Requirements: Python 3.10+ with numpy and a protobuf runtime
+              (pip install numpy protobuf). No other backend dependencies --
+              no matplotlib / Tkinter / moderngl anywhere in the path.
+              The browser needs WebGL2 (every current engine has it).
+
+Run:
+    cd xc-viz
+    python3 xc-viz.py                                        # serve + open browser
+    python3 xc-viz.py --geometry data/demo_geometry/ball.xcg # pre-open a session
+    python3 xc-viz.py --system  data/demo_system/system.xcs
+    python3 xc-viz.py --port 9000 --no-browser               # headless serving
+
+Try:
+    * Open dialog: bundled demo entries or a server-side path (the backend
+      resolves iteration data beside the file: _geometry_data/# / _system_data/#).
+    * Field list + Component (magnitude for vector fields); View 3-D <-> 2-D
+      (banded projection on XY/XZ/YZ + histogram with mean/median markers).
+    * Clipping (crinkle): plane presets +/-X/Y/Z with offset slider, box in SI
+      meters -- whole elements keep or drop; no sliced triangles. The region
+      filter works independently of the clip checkboxes.
+    * Region filter and color-by-region (index hash); "show cells (Z slab)".
+    * Iteration bar: prev / slider / next / looping Play at 500/250/100/50 ms;
+      "Lock color range across iterations" keeps scales visually honest.
+    * Statistics panel (server-side summarize), "Statistics vs iteration..."
+      chart + table, "System info..." metadata view.
+    * Camera: wheel zoom, drag rotate, right-drag pan, reset view; save png.
+
+Tests (headless):
+    bash tests/run_tests.sh        # python unittest + node web smoke test
+                                   # (+ integration test when jsdom resolves)
+    npm install jsdom              # optional: enables the full-stack
+                                   # integration test (real backend + real
+                                   # frontend modules in jsdom with a strict
+                                   # WebGL2 mock); $JSDOM_PATH also works.
+    GLSLANG_VALIDATOR=/path/to/glslangValidator bash tests/run_tests.sh
+                                   # additionally compiles both shaders as ESSL 3.00
+
+Demo data: regenerate idempotently with  python3 make_sample_data.py [--force]
+Screenshots: committed images are desktop-era renders (provenance in README);
+regenerate through the live app on any machine where Chromium can run:
+    pip install playwright && python3 -m playwright install chromium-headless-shell
+    python3 make_screenshots.py
+
+Fixed since the first test package (v1.0.0 build 1):
+    * surface draws were discarded by WebGL2 (per-element centroid/region
+      attribute streams not expanded to the per-vertex layout) -- the scene
+      could appear empty and camera controls seemed dead;
+    * locked color range crashed recolor() on first fetch per selection;
+    * region filter now applies without enabling a clip checkbox.

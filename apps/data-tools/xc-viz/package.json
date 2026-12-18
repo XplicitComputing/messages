@@ -1,0 +1,6 @@
+{
+  "name": "xc-viz",
+  "private": true,
+  "type": "module",
+  "description": "WebGL visualizer for XC-Messages files: Python backend (xcviz/) + zero-dependency ES-module frontend (web/). The type field lets node run the web modules directly in tests/test_web.mjs; browsers are unaffected."
+}

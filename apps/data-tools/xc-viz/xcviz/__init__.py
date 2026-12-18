@@ -1,9 +1,11 @@
 """
-xcviz -- 2D/3D visualizer for XC-Messages files (*.xcs / *.xcg / *.xco).
+xcviz -- WebGL visualizer for XC-Messages files (*.xcs / *.xcg / *.xco).
 
 A graphical companion to xc-fieldlab: the same schema loaders (Topology,
-Vector64) feed matplotlib renderers and a Tkinter application with iteration
-seeking, field/component selection, and post-processing statistics.
+Vector64) feed a Python backend that serves typed-array blobs over HTTP, and
+a zero-dependency browser frontend renders them with WebGL2 -- iteration
+seeking, field/component selection, GPU crinkle clipping, region filtering
+and post-processing statistics.
 
 Layering:
     units.py   unit strings + length-unit enum -> SI            (vendored)
@@ -12,9 +14,14 @@ Layering:
     session.py system/geometry sessions, iteration discovery
     stats.py   descriptive statistics + per-iteration series
     clip.py    crinkle clip predicates (plane / box), SI meters
-    style.py   chart typography (-30% font scale)
-    render3d / render2d   matplotlib draw routines (backend-agnostic)
-    app.py     Tkinter GUI shell
+    theme.py   light/dark palette tokens (served to the web css)
+    style_bits.py  xcompute-client style.h bitfield port
+    gpu_shaders.py client-derived GLSL ES 3.00 -- single source, served via /api/env
+    api.py     session registry + JSON/binary payload builders
+    server.py  stdlib HTTP surface for the web/ frontend
+
+The presentation layer lives in ../web (ES modules + WebGL2); this package is
+the backend: schema decoding, SI conversions and statistics only.
 """
 
 import os
@@ -40,14 +47,9 @@ from .stats import (  # noqa: E402
     summarize, component_values, series_table, global_range, METRICS,
 )
 from .clip import ClipError, ClipPlane, ClipBox, ClipSet, AXES  # noqa: E402
-from . import style  # noqa: E402
+from . import theme  # noqa: E402
 
-# matplotlib artists capture font sizes at creation time, so typography must
-# be installed before any figure/artist exists: importing the package is that
-# moment. Render entry points re-apply idempotently as a backstop.
-style.apply()
-
-__version__ = "0.9.5"
+__version__ = "1.0.0"
 
 __all__ = [
     "Unit", "parse_units", "length_unit_name", "meters_per_length_unit",
@@ -56,6 +58,6 @@ __all__ = [
     "Session", "SessionError", "open_session",
     "SYSTEM_DATA_DIR", "GEOMETRY_DATA_DIR",
     "summarize", "component_values", "series_table", "global_range", "METRICS",
-    "ClipError", "ClipPlane", "ClipBox", "ClipSet", "AXES", "style",
+    "ClipError", "ClipPlane", "ClipBox", "ClipSet", "AXES", "theme",
     "__version__",
 ]

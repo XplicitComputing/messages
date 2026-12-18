@@ -1,196 +1,187 @@
 #!/usr/bin/env python3
 """
-make_screenshots -- generate the README screenshots headlessly (Agg backend).
+make_screenshots -- generate the README screenshots through the live web app.
 
-Every image is drawn through the same library entry points the GUI uses
-(render3d / render2d / charts), so a screenshot is the app's own output, not
-a re-implementation. Run after make_sample_data.py:
+Every image is captured from the running frontend (Chromium + WebGL) and driven
+through the app's own automation hooks (window.xcViz in web/js/main.js), so a
+screenshot is never a re-implementation: it is the app's own output, exactly as
+the repository convention requires.
 
-    python3 make_sample_data.py && python3 make_screenshots.py
+    pip install playwright && python3 -m playwright install chromium-headless-shell
+    python3 make_screenshots.py            # writes screenshots/
 
-Outputs into ./screenshots/ (referenced by README.md).
+Demo data: committed sessions under data/ are used when present; otherwise a
+traveling-wave iteration set is synthesized in a temp tree over the committed
+ball.xcg geometry through make_sample_data's field construction (one source of
+truth), so shots work from a clean checkout. The system-info shot requires a
+real *.xcs and is skipped without one -- honestly, not faked.
 """
 import os
+import shutil
 import sys
+import tempfile
+import threading
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _ROOT)
 
-import matplotlib
-matplotlib.use("Agg")
-
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-
-import xcviz  # typography installs at import, before any artist exists
-from xcviz import (ClipBox, ClipPlane, ClipSet, charts, component_values,
-                   global_range, open_session, render2d, render3d, series_table)
+from make_sample_data import _write_iterations      # shared field construction
+from xcviz.api import SessionRegistry
+from xcviz.server import serve
 
 OUT = os.path.join(_ROOT, "screenshots")
 DATA = os.path.join(_ROOT, "data")
-DPI = 110
+VIEWPORT = {"width": 1280, "height": 800}
 
 
-def _save(fig, name):
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, name)
-    fig.tight_layout()
-    fig.savefig(path, dpi=DPI)
-    plt.close(fig)
-    print(f"wrote {os.path.relpath(path, _ROOT)}")
+# --------------------------------------------------------------------------- #
+#  session tree                                                                 #
+# --------------------------------------------------------------------------- #
+
+def build_sessions(tmp: str) -> dict:
+    """Resolve label -> absolute session path for the shot list."""
+    sessions = {}
+
+    ball = os.path.join(DATA, "demo_geometry", "ball.xcg")
+    if not os.path.isfile(ball):
+        sys.exit("error: committed demo geometry data/demo_geometry/ball.xcg is missing")
+    geom_dir = os.path.join(tmp, "geom")
+    os.makedirs(geom_dir)
+    shutil.copy(ball, os.path.join(geom_dir, "ball.xcg"))
+    _write_iterations(os.path.join(geom_dir, "ball.xcg"),
+                      os.path.join(geom_dir, "_geometry_data"), force=True,
+                      n_iters=8)
+    sessions["ball"] = os.path.join(geom_dir, "ball.xcg")
+
+    nodes = os.path.join(DATA, "demo_points", "ball_nodes.xcg")
+    if os.path.isfile(nodes):
+        pts_dir = os.path.join(tmp, "points")
+        os.makedirs(pts_dir)
+        shutil.copy(nodes, os.path.join(pts_dir, "ball_nodes.xcg"))
+        _write_iterations(os.path.join(pts_dir, "ball_nodes.xcg"),
+                          os.path.join(pts_dir, "_geometry_data"), force=True,
+                          n_iters=4)
+        sessions["points"] = os.path.join(pts_dir, "ball_nodes.xcg")
+
+    system_xcs = os.path.join(DATA, "demo_system", "system.xcs")
+    if os.path.isfile(system_xcs):
+        sessions["system"] = system_xcs      # used only by the system-info shot
+    return sessions
 
 
-def main():
-    s = open_session(system_path=os.path.join(DATA, "demo_system", "system.xcs"))
-    # iteration 4: the dipole-modulated pulse crosses the surface with strong
-    # banding (at t=3 the radial sine vanishes on r=R and the ball is flat)
-    vals = component_values(s.frame("temperature", 4), 0)
-    glo, ghi = global_range(s, "temperature", 0)
-    full = render3d.mesh_surface(s.mesh)
+# --------------------------------------------------------------------------- #
+#  shots: (filename, session label, JS steps driven through window.xcViz)       #
+# --------------------------------------------------------------------------- #
 
-    # -- 00 hero: traveling wave, diverging map, Lambert-shaded ------------- #
-    fig = plt.figure(figsize=(7.5, 6))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, full, vals, "seismic", glo, ghi)
-    ax.view_init(elev=35, azim=-60)     # iso over the wavy sheet
-    ax.set_title("demo-ball · temperature [K] · iteration 4 — traveling wave")
-    render3d.annotate_extrema(ax, full, vals, "K")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "00_hero_sinusoid.png")
+SHOTS = [
+    ("00_hero_3d.png", "ball", ["xcViz.iteration(4)"]),
+    ("01_clip_plane_z.png", "ball", ["xcViz.clipPlane('+Z', 0.55)"]),
+    ("02_projection_yz_histogram.png", "ball",
+     ["xcViz.view('2D')", "xcViz.plane('YZ')", "xcViz.iteration(3)"]),
+    ("03_vector_magnitude.png", "ball",
+     ["xcViz.view('3D')", "xcViz.select('velocity', 'magnitude')"]),
+    ("04_region_colors.png", "ball", ["xcViz.colorByRegion(true)"]),
+    ("05_point_cloud.png", "points",
+     ["xcViz.select('temperature', 0)", "xcViz.iteration(2)"]),
+]
 
-    # -- 01 system setup metadata (.xcs) ------------------------------------ #
-    fig = plt.figure(figsize=(7, 3.9))
-    charts.draw_system_info(fig.add_subplot(111), s.system_summary())
-    _save(fig, "01_system_info.png")
+DIALOG_SHOTS = [
+    # (filename, opener JS, dialog element to capture)
+    ("06_series_chart.png", "xcViz.seriesDialog()", "#series-dialog"),
+]
 
-    # -- 02 crinkle clip plane, cut direction REVERSED (keep x <= mid) ------ #
-    mid = 0.457                                          # [m] sheet midpoint
-    clip_r = ClipSet([ClipPlane(origin=[mid, 0, 0], normal=[-1, 0, 0])])
-    surf_r = render3d.mesh_surface(s.mesh, clip=clip_r)
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, surf_r, vals, "turbo", glo, ghi)
-    ax.set_title(f"crinkle clip plane, cut reversed (x <= {mid} m kept) — iteration 4")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "02_clip_plane_reversed.png")
 
-    # -- 03 vector magnitude (multi-component Vector64) --------------------- #
-    mv = component_values(s.frame("velocity", 4), "magnitude")
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, full, mv, "viridis", 0.0, np.sqrt(2.0))
-    ax.set_title("demo-ball · velocity magnitude [m/s] · iteration 4")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("m/s")
-    _save(fig, "03_vector_magnitude.png")
+def main() -> int:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        sys.exit("error: playwright is required for web screenshots:\n"
+                 "  pip install playwright && python3 -m playwright install chromium-headless-shell")
 
-    # -- 04 YZ projection + histogram ---------------------------------------- #
-    fig = plt.figure(figsize=(9, 4))
-    ax1 = fig.add_subplot(121)
-    ax2 = fig.add_subplot(122)
-    tcf = render2d.projection(ax1, full, vals, "turbo", glo, ghi, plane="YZ")
-    ax1.set_title("demo-ball · temperature [K] · iteration 4 — YZ projection")
-    render2d.annotate_extrema_2d(ax1, full, vals, "K", "YZ")
-    fig.colorbar(tcf, ax=ax1, shrink=0.85, label="K")
-    render2d.histogram(ax2, vals, "K")
-    ax2.set_title("demo-ball · temperature [K] · iteration 4 — distribution")
-    _save(fig, "04_projection_yz.png")
+    tmp = tempfile.mkdtemp(prefix="xcviz-shots-")
+    sessions = build_sessions(tmp)
 
-    # -- 05 statistics vs iteration (post-processing series) ---------------- #
-    tab = series_table(s, "temperature", 0)
-    fig = plt.figure(figsize=(7.5, 4.5))
-    charts.draw_series_chart(fig.add_subplot(111), tab,
-                             title="temperature [K] — statistics vs iteration (component 0)",
-                             ylabel="statistic [K]")
-    _save(fig, "05_series_chart.png")
+    # pre-open every session server-side; the UI restores by hash id (#s=<sid>)
+    registry = SessionRegistry()
+    sids = {}
+    for label, path in sessions.items():
+        if label == "system":
+            sid, _s = registry.open(system_path=path)
+        else:
+            sid, _s = registry.open(geometry_path=path)
+        sids[label] = sid
 
-    # -- 06 point-cloud topology (dimensionality-0 Elements) ---------------- #
-    p = open_session(geometry_path=os.path.join(DATA, "demo_points", "ball_nodes.xcg"))
-    pv = component_values(p.frame("temperature", 2), 0)
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    pc = render3d.draw_points(ax, p.mesh, pv, "turbo", *global_range(p, "temperature", 0))
-    ax.set_title("node-only topology (no connectivity) — temperature [K] · iteration 2")
-    fig.colorbar(pc, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "06_point_cloud.png")
+    httpd = serve(port=0, registry=registry)
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
-    # -- 07 region filter (element region ids / Zones) ----------------------- #
-    surf_f = render3d.mesh_surface(s.mesh, region_id=4)   # top sheet patch
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, surf_f, vals, "turbo", glo, ghi)
-    ax.set_title("region filter: element id 4 (top sheet) — turbo [K] · iteration 4")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "07_region_filter.png")
+    try:
+        with sync_playwright() as p:
+            try:
+                browser = p.chromium.launch(args=[
+                    "--use-gl=angle", "--use-angle=swiftshader",
+                    "--enable-unsafe-swiftshader", "--no-sandbox"])
+            except Exception as exc:
+                sys.exit(
+                    "error: Chromium could not start in this environment "
+                    f"({type(exc).__name__}).\nThe session tree and server came up fine; "
+                    "only the browser is missing.\nRun on a machine with a working "
+                    "playwright chromium install, or keep the committed screenshots.")
+            page = browser.new_page(viewport=VIEWPORT)
 
-    # -- 09 crinkle clip in Z at mid-height + cell band at the cut ----------- #
-    # The halving plane keeps the lower shell; a thin band of whole TET4s
-    # sitting exactly at the cut makes the clipped faces/cells read as cells,
-    # while the remaining skin stays visible below it.
-    z_mid = -0.076                                       # [m] mid-height
-    clip_z = ClipSet([ClipPlane(origin=[0, 0, z_mid], normal=[0, 0, -1])])
-    surf_z = render3d.mesh_surface(s.mesh, clip=clip_z)
-    slab, n_cells = render3d.cell_slab_surface(s.mesh, axis=2,
-                                               lo=z_mid - 0.003, hi=z_mid + 0.003)
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, surf_z, vals, "turbo", glo, ghi)
-    fc = render3d.face_colors(slab, vals, plt.get_cmap("turbo"), glo, ghi)
-    ax.add_collection3d(Poly3DCollection(slab.verts[slab.tris], facecolors=fc,
-                                         edgecolors="k", linewidths=0.15))
-    ax.view_init(elev=38, azim=-60)     # look into the cutaway bowl
-    ax.set_title(f"crinkle clip in Z at mid-height (lower half kept) + "
-                 f"{n_cells:,}-cell band at the cut — iteration 4")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "09_clip_plane_z.png")
+            def goto(label):
+                """Fresh boot on a pre-opened session, hooks ready.
 
-    # -- 10 cell slice: whole TET4 centroids in a thin Z band ---------------- #
-    slab, n_cells = render3d.cell_slab_surface(s.mesh, axis=2,
-                                               lo=z_mid - 0.003, hi=z_mid + 0.003)
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, slab, vals, "turbo", glo, ghi, edges=True)
-    # zoom window around the middle hole so individual TET4s resolve
-    x0, x1 = 0.32, 0.60
-    y0, y1 = 0.05, 0.26
-    ax.set_xlim(x0, x1)
-    ax.set_ylim(y0, y1)
-    ax.set_zlim(z_mid - 0.02, z_mid + 0.02)
-    ax.set_box_aspect((x1 - x0, y1 - y0, 0.04))
-    ax.view_init(elev=35, azim=-60)
-    ax.set_title(f"cell slice: {n_cells:,} TET4 centroids in z in [{z_mid - 0.003:.3f}, {z_mid + 0.003:.3f}] m (zoom)")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "10_cell_slice.png")
+                The reload matters: navigating between #s=<id> hashes is a
+                same-document change and would NOT re-run the app's boot.
+                """
+                page.goto(f"{base}/#s={sids[label]}", wait_until="networkidle")
+                page.reload(wait_until="networkidle")
+                page.wait_for_function("window.xcViz !== undefined", timeout=15000)
 
-    # -- 11 regions colorized by the color(UIndex) index hash ---------------- #
-    surf_r, ids_r = render3d.mesh_surface(s.mesh, with_ids=True)
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    render3d.draw_scene(ax, s.mesh, surf_r, None, "turbo", 0.0, 1.0,
-                        colors=render3d.index_color(ids_r))
-    ax.view_init(elev=35, azim=-60)
-    ax.set_title("regions colorized by color(UIndex) index hash — face ids")
-    _save(fig, "11_region_colors.png")
+            def capture(name):
+                os.makedirs(OUT, exist_ok=True)
+                path = os.path.join(OUT, name)
+                page.locator("#scene-row").screenshot(path=path)
+                print(f"wrote {os.path.relpath(path, _ROOT)}")
 
-    # -- 08 crinkle clip box + triangle cap ---------------------------------- #
-    # box over the LEFT HALF of the solid: a small window on the skin yields
-    # scattered fragments, a half-space box reads as a clipped body
-    box = ClipSet([ClipBox(lo=[-0.01, -0.01, -0.16], hi=[0.457, 0.31, 0.01])])
-    surf_b = render3d.mesh_surface(s.mesh, clip=box)
-    # cap at 60% of the kept faces: culling is visible but the solid stays
-    # readable (a fixed tiny limit once left "a few triangles" on screen)
-    n_kept = len(surf_b.tris)
-    surf_k, culled = render3d.cap_triangles(
-        surf_b, max(1, int(0.6 * n_kept)), render3d.viewer_direction(30, -60))
-    fig = plt.figure(figsize=(6.5, 5))
-    ax = fig.add_subplot(111, projection="3d")
-    sm = render3d.draw_scene(ax, s.mesh, surf_k, vals, "turbo", glo, ghi)
-    ax.set_title(f"crinkle clip box + triangle cap (kept {n_kept:,}, "
-                 f"culled {culled:,}) — iteration 4")
-    render3d.annotate_extrema(ax, surf_k, vals, "K")
-    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02).set_label("K")
-    _save(fig, "08_clip_box_cap.png")
+            for name, label, steps in SHOTS:
+                goto(label)
+                for js in steps:
+                    page.evaluate(js)          # playwright awaits the hook promises
+                capture(name)
+
+            for name, opener, element in DIALOG_SHOTS:
+                goto("ball")
+                page.evaluate(opener)
+                page.wait_for_selector(element, state="visible", timeout=10000)
+                os.makedirs(OUT, exist_ok=True)
+                path = os.path.join(OUT, name)
+                page.locator(element).screenshot(path=path)
+                print(f"wrote {os.path.relpath(path, _ROOT)}")
+                page.evaluate(f"document.querySelector('{element}').close()")
+
+            if "system" in sids:
+                # system info needs a real *.xcs; open it by server-side path
+                import json as _json
+                page.goto(f"{base}/", wait_until="networkidle")
+                page.reload(wait_until="networkidle")
+                page.wait_for_function("window.xcViz !== undefined", timeout=15000)
+                page.evaluate(f"xcViz.open({_json.dumps(sessions['system'])}, 'system')")
+                page.evaluate("xcViz.systemInfoDialog()")
+                page.wait_for_selector("#system-info-dialog", state="visible",
+                                       timeout=10000)
+                path = os.path.join(OUT, "07_system_info.png")
+                page.locator("#system-info-dialog").screenshot(path=path)
+                print(f"wrote {os.path.relpath(path, _ROOT)}")
+
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -180,12 +180,17 @@ class Mesh:
             v += float(np.dot(c, a))
         return abs(v) / 3.0
 
-    def boundary_faces(self, region_id: int | None = None) -> tuple[list[np.ndarray], list[np.ndarray]]:
+    def boundary_faces(self, region_id: int | None = None,
+                       with_owner: bool = False):
         """External surface of the mesh.
 
-        Returns (faces, area_vecs_si):
+        Returns (faces, area_vecs_si[, owner_ids]):
           faces      -- list of vertex-index arrays (triangles or quads)
           area_vecs  -- outward vector area per face [m^2] (magnitude = area)
+          owner_ids  -- with_owner: element id owning each face (-1 unknown);
+                        explicit face sets carry their stored ids, cell-derived
+                        boundaries the owning cell's id. The web renderer feeds
+                        these to the GPU region filter / crinkle clip.
 
         For cell meshes (TET4/HEX8) interior faces cancel in pairs and are
         dropped; the remainder is the closed external boundary. For explicit
@@ -210,7 +215,7 @@ class Mesh:
                         del seen[key]  # interior face: paired with a neighbor
                     else:
                         seen[key] = (verts, cell_centroid, int(self.cell_ids[ci]))
-            faces, areas = [], []
+            faces, areas, owners = [], [], []
             for verts, cell_centroid, rid in seen.values():
                 if region_id is not None and rid != int(region_id):
                     continue
@@ -220,12 +225,16 @@ class Mesh:
                     a = -a  # enforce outward orientation
                 faces.append(verts)
                 areas.append(a)
-            return faces, areas
+                owners.append(int(rid))
+            return (faces, areas, owners) if with_owner else (faces, areas)
         if self.face_conn is not None:
-            faces = [np.asarray(f, dtype=np.int64) for i, f in enumerate(self.face_conn)
-                     if region_id is None or int(self.face_ids[i]) == int(region_id)]
+            sel = [i for i in range(len(self.face_conn))
+                   if region_id is None or int(self.face_ids[i]) == int(region_id)]
+            faces = [np.asarray(self.face_conn[i], dtype=np.int64) for i in sel]
             areas = [_shoelace_area_vec(x[f]) for f in faces]
-            return faces, areas
+            owners = [int(self.face_ids[i]) for i in sel] if self.face_ids is not None \
+                else [-1] * len(sel)
+            return (faces, areas, owners) if with_owner else (faces, areas)
         raise MeshError("mesh has neither cells nor explicit faces; no surface to extract")
 
     def edges(self) -> set[tuple[int, int]]:
