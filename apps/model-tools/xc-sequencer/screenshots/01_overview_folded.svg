@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="722" height="1494" viewBox="0 0 722 1494" role="img">
+<rect width="722" height="1494" fill="#12141a"/>
+<text x="40.0" y="34.0" font-size="17" fill="#e6e8ee" text-anchor="start" font-weight="bold" font-family="ui-monospace,Menlo,Consolas,monospace">mesh generation -- overview mode (oversized subtrees folded)</text>
+<text x="40.0" y="54.0" font-size="10" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">96 instructions | depth 6</text>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4aa3ff"/></marker></defs>
+<path d="M119.0,124.0 L119.0,129.0 L295.0,129.0 L295.0,134.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,148.0 L295.0,148.0 L295.0,172.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M295.0,200.0 L295.0,205.0 L471.0,205.0 L471.0,210.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M295.0,200.0 L295.0,224.0 L471.0,224.0 L471.0,248.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M295.0,200.0 L295.0,243.0 L471.0,243.0 L471.0,286.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M295.0,200.0 L295.0,262.0 L471.0,262.0 L471.0,324.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,243.0 L295.0,243.0 L295.0,362.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,262.0 L295.0,262.0 L295.0,400.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,281.0 L295.0,281.0 L295.0,438.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,300.0 L295.0,300.0 L295.0,476.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,319.0 L295.0,319.0 L295.0,514.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,338.0 L295.0,338.0 L295.0,552.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,357.0 L295.0,357.0 L295.0,590.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,376.0 L295.0,376.0 L295.0,628.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,395.0 L295.0,395.0 L295.0,666.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,414.0 L295.0,414.0 L295.0,704.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,433.0 L295.0,433.0 L295.0,742.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,452.0 L295.0,452.0 L295.0,780.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,471.0 L295.0,471.0 L295.0,818.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,490.0 L295.0,490.0 L295.0,856.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,509.0 L295.0,509.0 L295.0,894.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,528.0 L295.0,528.0 L295.0,932.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,547.0 L295.0,547.0 L295.0,970.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,566.0 L295.0,566.0 L295.0,1008.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,585.0 L295.0,585.0 L295.0,1046.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,604.0 L295.0,604.0 L295.0,1084.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,623.0 L295.0,623.0 L295.0,1122.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,642.0 L295.0,642.0 L295.0,1160.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,661.0 L295.0,661.0 L295.0,1198.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,680.0 L295.0,680.0 L295.0,1236.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,699.0 L295.0,699.0 L295.0,1274.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,718.0 L295.0,718.0 L295.0,1312.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,737.0 L295.0,737.0 L295.0,1350.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M119.0,124.0 L119.0,756.0 L295.0,756.0 L295.0,1388.0" fill="none" stroke="#3d4557" stroke-width="1.0" />
+<path d="M374.0,186.0 C374.0,281.0 216.0,281.0 216.0,376.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="278.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,300.0 216.0,300.0 216.0,414.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="297.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,376.0 C374.0,395.0 216.0,395.0 216.0,414.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="392.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Element|Size</text>
+<path d="M374.0,186.0 C374.0,338.0 216.0,338.0 216.0,490.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="335.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,395.0 216.0,395.0 216.0,604.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="392.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,547.0 216.0,547.0 216.0,908.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="544.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,661.0 216.0,661.0 216.0,1136.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="658.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,737.0 216.0,737.0 216.0,1288.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="734.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,756.0 216.0,756.0 216.0,1326.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="753.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,794.0 216.0,794.0 216.0,1402.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="791.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,281.0 216.0,281.0 216.0,376.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="278.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,300.0 216.0,300.0 216.0,414.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="297.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,376.0 C374.0,395.0 216.0,395.0 216.0,414.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="392.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Element|Size</text>
+<path d="M374.0,186.0 C374.0,338.0 216.0,338.0 216.0,490.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="335.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,395.0 216.0,395.0 216.0,604.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="392.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,547.0 216.0,547.0 216.0,908.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="544.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,661.0 216.0,661.0 216.0,1136.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="658.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,737.0 216.0,737.0 216.0,1288.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="734.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,756.0 216.0,756.0 216.0,1326.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="753.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<path d="M374.0,186.0 C374.0,794.0 216.0,794.0 216.0,1402.0" fill="none" stroke="#4aa3ff" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="791.0" font-size="8" fill="#4aa3ff" text-anchor="middle" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">Distance</text>
+<g><title>create_mesh
+script[0].sequence[0]</title>
+<rect x="40.0" y="96.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="48.0" y="113.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">create_mesh</text>
+</g>
+<g><title>resize_background
+script[0].sequence[0].before[0]</title>
+<rect x="216.0" y="134.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="151.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">resize_background</text>
+</g>
+<g><title>sdf_solve
+script[0].sequence[0].before[1]</title>
+<rect x="216.0" y="172.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="189.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">sdf_solve</text>
+</g>
+<g><title>initialize_sdf
+script[0].sequence[0].before[1].before[0]</title>
+<rect x="392.0" y="210.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="400.0" y="227.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">initialize_sdf</text>
+</g>
+<g><title>correct_sdf_sign
+script[0].sequence[0].before[1].before[1]</title>
+<rect x="392.0" y="248.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="400.0" y="265.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">correct_sdf_sign</text>
+</g>
+<g><title>sdf_fast_marching_method
+script[0].sequence[0].before[1].after[0]</title>
+<rect x="392.0" y="286.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="400.0" y="303.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">sdf_fast_marching_method</text>
+</g>
+<g><title>grid_gradient
+script[0].sequence[0].before[1].after[1]</title>
+<rect x="392.0" y="324.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="400.0" y="341.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">grid_gradient</text>
+</g>
+<g><title>size_function_from_sdf
+script[0].sequence[0].before[2]</title>
+<rect x="216.0" y="362.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="379.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">size_function_from_sdf</text>
+</g>
+<g><title>sdf_point_injection
+script[0].sequence[0].before[3]</title>
+<rect x="216.0" y="400.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="417.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">sdf_point_injection</text>
+</g>
+<g><title>constrain_with_domain
+script[0].sequence[0].before[4]</title>
+<rect x="216.0" y="438.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="455.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">constrain_with_domain</text>
+</g>
+<g><title>constrain_with_sdf
+script[0].sequence[0].before[5]</title>
+<rect x="216.0" y="476.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="493.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">constrain_with_sdf</text>
+</g>
+<g><title>remove_duplicate_nodes
+script[0].sequence[0].before[6]</title>
+<rect x="216.0" y="514.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="531.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">remove_duplicate_nodes</text>
+</g>
+<g><title>equalization_loop
+script[0].sequence[0].after[0]
+61 nested instruction(s) folded</title>
+<rect x="216.0" y="552.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="569.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="bold" font-family="ui-monospace,Menlo,Consolas,monospace">equalization_loop  (+61 nes…</text>
+</g>
+<g><title>clean_cells_by_sdf
+script[0].sequence[0].after[1]</title>
+<rect x="216.0" y="590.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="607.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">clean_cells_by_sdf</text>
+</g>
+<g><title>remove_nonmanifold_cells
+script[0].sequence[0].after[2]</title>
+<rect x="216.0" y="628.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="645.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">remove_nonmanifold_cells</text>
+</g>
+<g><title>clean_cells_by_quality
+script[0].sequence[0].after[3]</title>
+<rect x="216.0" y="666.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="683.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">clean_cells_by_quality</text>
+</g>
+<g><title>remove_nonmanifold_cells
+script[0].sequence[0].after[4]</title>
+<rect x="216.0" y="704.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="721.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">remove_nonmanifold_cells</text>
+</g>
+<g><title>fix_collapsed_cells
+script[0].sequence[0].after[5]</title>
+<rect x="216.0" y="742.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="759.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">fix_collapsed_cells</text>
+</g>
+<g><title>find_and_close_voids
+script[0].sequence[0].after[6]</title>
+<rect x="216.0" y="780.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="797.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">find_and_close_voids</text>
+</g>
+<g><title>fix_collapsed_cells
+script[0].sequence[0].after[7]</title>
+<rect x="216.0" y="818.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="835.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">fix_collapsed_cells</text>
+</g>
+<g><title>build_exposed_faces
+script[0].sequence[0].after[8]</title>
+<rect x="216.0" y="856.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="873.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">build_exposed_faces</text>
+</g>
+<g><title>project_boundary_nodes_sdf
+script[0].sequence[0].after[9]</title>
+<rect x="216.0" y="894.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="911.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">project_boundary_nodes_sdf</text>
+</g>
+<g><title>clean_cells_by_quality
+script[0].sequence[0].after[10]</title>
+<rect x="216.0" y="932.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="949.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">clean_cells_by_quality</text>
+</g>
+<g><title>remove_nonmanifold_cells
+script[0].sequence[0].after[11]</title>
+<rect x="216.0" y="970.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="987.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">remove_nonmanifold_cells</text>
+</g>
+<g><title>fix_collapsed_cells
+script[0].sequence[0].after[12]</title>
+<rect x="216.0" y="1008.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1025.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">fix_collapsed_cells</text>
+</g>
+<g><title>find_and_close_voids
+script[0].sequence[0].after[13]</title>
+<rect x="216.0" y="1046.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1063.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">find_and_close_voids</text>
+</g>
+<g><title>build_exposed_faces
+script[0].sequence[0].after[14]</title>
+<rect x="216.0" y="1084.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1101.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">build_exposed_faces</text>
+</g>
+<g><title>project_boundary_nodes_sdf
+script[0].sequence[0].after[15]</title>
+<rect x="216.0" y="1122.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="1139.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">project_boundary_nodes_sdf</text>
+</g>
+<g><title>reset_element_ids
+script[0].sequence[0].after[16]</title>
+<rect x="216.0" y="1160.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1177.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">reset_element_ids</text>
+</g>
+<g><title>remove_orphaned_nodes
+script[0].sequence[0].after[17]</title>
+<rect x="216.0" y="1198.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1215.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">remove_orphaned_nodes</text>
+</g>
+<g><title>sample_from_background
+script[0].sequence[0].after[18]</title>
+<rect x="216.0" y="1236.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="1253.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">sample_from_background</text>
+</g>
+<g><title>make_element_quality_histogram
+script[0].sequence[0].after[19]</title>
+<rect x="216.0" y="1274.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="1291.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">make_element_quality_histog…</text>
+</g>
+<g><title>extract_volume_manifolds
+script[0].sequence[0].after[20]</title>
+<rect x="216.0" y="1312.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1329.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">extract_volume_manifolds</text>
+</g>
+<g><title>map_surfaces_to_mesh
+script[0].sequence[0].after[21]</title>
+<rect x="216.0" y="1350.0" width="158" height="28" rx="5" fill="#1b1f27" stroke="#39414f" stroke-width="1.2"/>
+<text x="224.0" y="1367.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">map_surfaces_to_mesh</text>
+</g>
+<g><title>check_mesh
+script[0].sequence[0].after[22]</title>
+<rect x="216.0" y="1388.0" width="158" height="28" rx="5" fill="#5a4a1e" stroke="#f0b429" stroke-width="1.2"/>
+<text x="224.0" y="1405.5" font-size="9.5" fill="#e6e8ee" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">check_mesh</text>
+</g>
+<line x1="40" y1="1472" x2="62" y2="1472" stroke="#3d4557" stroke-width="1.6"/>
+<text x="68.0" y="1476.0" font-size="9" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">containment (stored)</text>
+<line x1="180" y1="1472" x2="202" y2="1472" stroke="#6b7488" stroke-width="1.6"/>
+<text x="208.0" y="1476.0" font-size="9" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">sequence order (stored, dotted)</text>
+<line x1="378" y1="1472" x2="400" y2="1472" stroke="#4aa3ff" stroke-width="1.6"/>
+<text x="406.0" y="1476.0" font-size="9" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">property-key flow (derived, arrowed)</text>
+<rect x="603" y="1464" width="12" height="12" rx="3" fill="#5c2230" stroke="#e5484d"/>
+<text x="620.0" y="1474.0" font-size="9" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">error</text>
+<rect x="659" y="1464" width="12" height="12" rx="3" fill="#5a4a1e" stroke="#f0b429"/>
+<text x="676.0" y="1474.0" font-size="9" fill="#8b93a7" text-anchor="start" font-weight="normal" font-family="ui-monospace,Menlo,Consolas,monospace">warning</text>
+</svg>

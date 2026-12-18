@@ -60,16 +60,19 @@
 
   <button id="export">Export session (.xcs)</button>
   <button id="reset">Reset test article</button>
+  <button id="view">Reset view</button>
   <div id="status"></div>
 
   <div class="keys">
-    <kbd>&larr;</kbd><kbd>&rarr;</kbd> lateral thrust &nbsp; <kbd>Space</kbd> deploy brake<br>
-    <kbd>G</kbd> gust (wind event) &nbsp; <kbd>R</kbd> reset<br>
+    <kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd> thrust in x / y &nbsp; <kbd>Space</kbd> deploy brake<br>
+    <kbd>G</kbd> gust (wind event) &nbsp; <kbd>R</kbd> reset session<br>
+    Camera (xc-viz scheme): wheel zoom &middot; middle-drag rotate &middot; right-drag pan.<br>
     Physics runs at a fixed 240 Hz step, decoupled from the render rate.
   </div>
 </aside>
 
-<script src="physics.js"></script>
+<!-- ?v= build query: a stale cache must never masquerade as current code -->
+<script src="physics.js?v=13"></script>
 <script>
 "use strict";
 const { World, DT } = XCTBPhysics;
@@ -84,10 +87,9 @@ const SHAPE = { SPHERE: 60, TETRA: 30, HEXA: 45 };   // SPHERE2, TET4, HEX8
 let bodyKind;
 
 let world, events, brakeDeployed, gustImpulse, rngState;
-// Body slots start inactive. Parking a body below the ground does NOT hide it: the contact
-// solver snaps any penetrating body back to y = radius, so unused slots would pop onto the
-// surface. An explicit active mask is the honest way to keep them out of both draw and events.
-let bodyActive;
+let nanReported = false;                     // watchdog latch: re-armed by reset()
+// Activity is kernel-owned (world.active): inactive slots are frozen -- no integration, no ground
+// snap, no element-element contacts -- and excluded from draw and events. One mask, one truth.
 
 function mulberry32(a) {              // seeded PRNG: replay depends only on input history
     return function () {
@@ -105,14 +107,15 @@ function reset() {
     gustImpulse = 0.0;                // [m/s] lateral wind offset applied this step
     rngState = mulberry32(20261215);  // fixed seed -> deterministic sessions
 
-    bodyActive = new Array(MAX_BODIES).fill(false);
-    bodyKind   = new Array(MAX_BODIES).fill(SHAPE.SPHERE);
+    bodyKind = new Array(MAX_BODIES).fill(SHAPE.SPHERE);
     impactArmed    = new Array(MAX_BODIES).fill(true);
     lastVy         = new Float64Array(MAX_BODIES);
     debrisSpawned  = false;
+    nanReported    = false;                  // fresh session: watchdog re-armed
     for (let i = 0; i < MAX_BODIES; i++) {          // initialise every slot to a known state
         world.setBody(i, { x: 0.0, y: -50.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
                            mass: 1.0, area: 0.0, cd: 0.0, cl: 0.0, rad: 0.05 });
+        world.setActive(i, false);                  // frozen until a specimen or debris claims it
     }
 
     // Three test articles, one per element type, released together from the same altitude.
@@ -122,16 +125,11 @@ function reset() {
         { x:  4.0, kind: SHAPE.HEXA,   mass: 12.0, area: 0.55, cd: 0.55, rad: 0.6 }
     ];
     specimens.forEach((s, i) => {
-        bodyActive[i] = true;
+        world.setActive(i, true);
         bodyKind[i]   = s.kind;
         world.setBody(i, { x: s.x, y: 28.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
                            mass: s.mass, area: s.area, cd: s.cd, cl: 0.05, rad: s.rad });
     });
-    world.setBody(0, { x: 0.0, y: 28.0, z: 0.0,     // [m] release altitude
-                       vx: 0.0, vy: 0.0, vz: 0.0,   // [m/s]
-                       mass: 12.0,                  // [kg]
-                       area: 0.45, cd: 0.35, cl: 0.05,
-                       rad: 0.6 });                 // [m] contact radius
     document.getElementById("events").innerHTML =
         '<div class="ev" style="opacity:.55">none yet -- fly into something</div>';
 }
@@ -161,7 +159,7 @@ addEventListener("keydown", (e) => {
         }
     }
     if (e.code === "KeyG") {
-        const gust = (rngState() * 2.0 - 1.0) * 9.0;      // [m/s] seeded, so replayable
+        const gust = (rngState() * 2.0 - 1.0) * 1.8;     // [m/s] seeded, so replayable (playtest: ±9 was ~5x too strong)
         world.vel[0] += gust;
         recordEvent("gust", 3, gust, "m/s");
     }
@@ -169,11 +167,11 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => { keys[e.code] = false; });
 
 function applyControls() {
-    const thrust = 14.0;                             // [N] lateral control authority
-    if (keys["ArrowLeft"] || keys["ArrowRight"]) {
-        const dir = (keys["ArrowLeft"] ? -1.0 : 0.0) + (keys["ArrowRight"] ? 1.0 : 0.0);
-        world.vel[0] += (dir * thrust / world.mass[0]) * DT;      // [m/s] impulse this step
-    }
+    const thrust = 140.0;                            // [N] control authority, both axes (playtest: 14 N was 10x too weak)
+    const dirX = (keys["ArrowLeft"] ? -1.0 : 0.0) + (keys["ArrowRight"] ? 1.0 : 0.0);
+    const dirY = (keys["ArrowUp"] ? 1.0 : 0.0) + (keys["ArrowDown"] ? -1.0 : 0.0);
+    if (dirX !== 0.0) { world.vel[0] += (dirX * thrust / world.mass[0]) * DT; }   // [m/s] impulse this step
+    if (dirY !== 0.0) { world.vel[1] += (dirY * thrust / world.mass[0]) * DT; }   // up must beat weight: 140 N > 12 kg * g = 118 N
 }
 
 // Each article arms its own impact event; slots 0-2 are the specimens, 4-6 hold debris.
@@ -184,7 +182,7 @@ const DEBRIS_SLOT = 4;                            // first slot not used by a sp
 
 function detectEvents() {
     for (let i = 0; i < MAX_BODIES; i++) {
-        if (!bodyActive[i]) { continue; }
+        if (!world.active[i]) { continue; }
         const k = i * 3;
         if (impactArmed[i] && lastVy[i] < 0.0 && world.vel[k + 1] >= 0.0) {  // normal reversed
             recordEvent("impact", ZONE_ID, -Math.abs(lastVy[i]), "m/s");
@@ -197,7 +195,7 @@ function detectEvents() {
 
 function spawnDebris() {
     for (let i = DEBRIS_SLOT; i < DEBRIS_SLOT + 3; i++) {   // fragments share the same kernel
-        bodyActive[i] = true;
+        world.setActive(i, true);
         bodyKind[i]   = SHAPE.SPHERE;
         world.setBody(i, {
             x: world.pos[0] + (rngState() - 0.5) * 2.0,   // [m]
@@ -208,6 +206,25 @@ function spawnDebris() {
             vz: (rngState() - 0.5) * 9.0,
             mass: 0.4 + rngState(), area: 0.02, cd: 0.8, cl: 0.0, rad: 0.12
         });
+    }
+}
+
+// Numerical watchdog: one non-finite kernel value poisons every uniform downstream and
+// blacks out the canvas with no clue. Surface the first violation once, loudly.
+function auditState() {
+    if (nanReported) { return; }
+    const named = [["pos", world.pos], ["vel", world.vel], ["mass", world.mass],
+                   ["area", world.area], ["cd", world.cd], ["cl", world.cl], ["rad", world.rad]];
+    for (const [name, arr] of named) {
+        for (let i = 0; i < arr.length; i++) {
+            if (!Number.isFinite(arr[i])) {
+                nanReported = true;
+                const msg = `kernel state non-finite: ${name}[${i}] at step ${world.steps}`;
+                console.error("xc-testbed:", msg);
+                document.getElementById("status").textContent = `${msg} -- see console`;
+                return;
+            }
+        }
     }
 }
 
@@ -228,7 +245,8 @@ const FRAG = `
 precision highp float;
 uniform vec2  u_res;          // [px]
 uniform float u_time;         // [s] wall clock, camera easing only (never physics)
-uniform vec3  u_cam;          // [m] eye position
+uniform vec3  u_cam;          // [m] eye position (CPU orbit camera)
+uniform vec3  u_ta;           // [m] look-at point, pan-aware
 uniform int   u_count;        // [-] active bodies
 uniform float u_kind[${MAX_BODIES}];      // element type code per body (60/30/45)
 uniform vec4  u_bodies[${MAX_BODIES}];   // xyz centre [m], w radius [m]
@@ -280,9 +298,8 @@ vec3 normalAt(vec3 p) {
 
 void main() {
     vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
-    vec3 ro = u_cam;
-    vec3 ta = vec3(0.0, 1.0, 0.0);                            // look at the test deck [m]
-    vec3 fw = normalize(ta - ro);
+    vec3 ro = u_cam;                                          // eye position (orbit camera on CPU)
+    vec3 fw = normalize(u_ta - ro);                           // toward the look-at point [-]
     vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
     vec3 up = cross(fw, rt);
     vec3 rd = normalize(fw * 1.6 + rt * uv.x + up * uv.y);    // [-] ray direction
@@ -356,7 +373,7 @@ if (gl) {
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-        for (const n of ["u_res", "u_time", "u_cam", "u_count", "u_kind", "u_bodies"]) {
+        for (const n of ["u_res", "u_time", "u_cam", "u_ta", "u_count", "u_kind", "u_bodies"]) {
             uLoc[n] = gl.getUniformLocation(prog, n);
         }
     } catch (err) {
@@ -367,6 +384,13 @@ if (gl) {
 const bodyUniform = new Float32Array(MAX_BODIES * 4);   // xyz [m], w radius [m]
 const kindUniform = new Float32Array(MAX_BODIES);       // element type codes [-]
 let camY = 12.0;                                        // [m] eased camera height
+// Orbit-camera offsets layered on the auto-follow base view. Bindings follow xc-viz's established
+// scheme (apps/visualization/xc-viz README): wheel zooms, middle-button drag rotates, right-button
+// drag pans; "reset view" restores the default orbit at zoom 1 with pan cleared. State persists.
+let camYaw = 0.0, camPitch = 0.0;      // [rad] user orbit offsets from the base direction
+let camZoom = 1.0;                     // [-] wheel-zoom factor on the base eye-target distance
+let panU = 0.0, panV = 0.0;            // [m] pan offset along camera right/up axes
+let camDistNow = 20.0;                 // [m] last frame's orbit radius (pan-scale reference)
 
 function draw() {
     if (!gl || !prog) { return; }
@@ -380,7 +404,7 @@ function draw() {
     let active = 0;
     for (let i = 0; i < MAX_BODIES; i++) {
         const y = world.pos[i * 3 + 1];
-        if (!bodyActive[i]) { continue; }                 // unused slot, never rendered
+        if (!world.active[i]) { continue; }               // frozen slot, never rendered
         bodyUniform[active * 4]     = world.pos[i * 3];      // [m]
         bodyUniform[active * 4 + 1] = y;
         bodyUniform[active * 4 + 2] = world.pos[i * 3 + 2];
@@ -392,15 +416,81 @@ function draw() {
     const targetY = Math.max(2.0, world.pos[1] * 0.6 + 3.0);          // [m]
     camY += (targetY - camY) * 0.05;                                   // easing only
 
+    // Base auto-follow framing (unchanged since v12), then xc-viz mouse gestures as offsets:
+    // wheel scales the eye-target distance, middle-drag orbits it, right-drag pans along the
+    // camera's right/up axes. With all offsets at zero this reproduces the v12 view exactly.
+    let tx = 0.0, ty = 1.0, tz = 0.0;                                  // [m] look-at point before pan
+    const ox = world.pos[0] * 0.5 - tx,                                // [m] base eye offset from target
+          oy = camY + 4.0 - ty, oz = -16.0 - tz;
+    const dist0 = Math.sqrt(ox * ox + oy * oy + oz * oz);              // [m] base orbit radius
+    const invD = 1.0 / Math.max(dist0, 1e-9);
+    const fx = -ox * invD, fy = -oy * invD, fz = -oz * invD;           // [-] forward (target from eye)
+    let rx = fz, rz = -fx;                                             // cross((0,1,0), fw): right axis
+    const rl = Math.max(Math.sqrt(rx * rx + rz * rz), 1e-9);          // degenerate only looking straight up/down
+    rx /= rl; rz /= rl;                                                // [-] unit right (horizontal)
+    const cx = fy * rz, cy = fz * rx - fx * rz, cz = -fy * rx;        // up_cam = fw x rt (orthonormal: unit)
+
+    tx += rx * panU + cx * panV;                                       // [m] panned look-at point
+    ty += cy * panV;
+    tz += rz * panU + cz * panV;
+    const dist = dist0 * camZoom;                                      // [m] orbit radius after wheel zoom
+    camDistNow = dist;
+
+    let yaw = Math.atan2(ox, -oz) + camYaw;                            // [rad] azimuth from base direction
+    let pitch = Math.asin(Math.min(1.0, Math.max(-1.0, oy * invD))) + camPitch;   // [rad] elevation
+    const pMin = Math.asin(Math.min(1.0, Math.max(-1.0, (0.4 - ty) / Math.max(dist, 1e-9))));
+    pitch = Math.min(Math.max(pitch, pMin), 1.45);                     // keep the eye above the deck [-]
+    const cp = Math.cos(pitch);                                        // [-]
+    const exx = tx + dist * cp * Math.sin(yaw);                        // [m] final eye position
+    const eyy = ty + dist * Math.sin(pitch);
+    const ezz = tz - dist * cp * Math.cos(yaw);
+
     gl.useProgram(prog);
     gl.uniform2f(uLoc.u_res, canvas.width, canvas.height);
     gl.uniform1f(uLoc.u_time, performance.now() * 0.001);
-    gl.uniform3f(uLoc.u_cam, world.pos[0] * 0.5, camY + 4.0, -16.0);   // [m] eye
+    gl.uniform3f(uLoc.u_cam, exx, eyy, ezz);                           // [m] eye (orbit camera)
+    gl.uniform3f(uLoc.u_ta, tx, ty, tz);                               // [m] look-at point
     gl.uniform1i(uLoc.u_count, active);
     gl.uniform1fv(uLoc.u_kind, kindUniform);
     gl.uniform4fv(uLoc.u_bodies, bodyUniform);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
+
+// ------------------------------------------------------- camera gestures ----
+// xc-viz established scheme (apps/visualization/xc-viz README): wheel zooms, middle-button
+// hold-and-drag rotates, right-button drag pans; "reset view" returns to the default orbit at
+// zoom 1 with pan cleared. Camera state persists across redraws.
+let dragMode = 0, lastMX = 0, lastMY = 0;              // 0 idle, 1 rotate (middle), 2 pan (right)
+
+canvas.addEventListener("mousedown", (e) => {
+    if (e.button === 1 || e.button === 2) {            // middle rotates, right pans -- left stays free
+        dragMode = (e.button === 1) ? 1 : 2;
+        lastMX = e.clientX; lastMY = e.clientY;
+        e.preventDefault();                            // no middle-click paste / context menu
+    }
+});
+addEventListener("mousemove", (e) => {                 // window-level: drags continue off-canvas
+    if (!dragMode) { return; }
+    const dx = e.clientX - lastMX, dy = e.clientY - lastMY;      // [px]
+    lastMX = e.clientX; lastMY = e.clientY;
+    if (dragMode === 1) {                              // rotate: turntable offsets around the base view
+        camYaw += dx * 0.005;                          // [rad/px]
+        camPitch = Math.min(Math.max(camPitch + dy * 0.005, -1.4), 1.4);   // [-] clamp near zenith/nadir
+    } else {                                           // pan in metres, scaled by the current orbit radius
+        const s = camDistNow * 0.0016;                 // [m/px] grab-the-world feel: scene follows cursor
+        panU -= dx * s; panV += dy * s;                // [m] along camera right/up axes
+    }
+});
+addEventListener("mouseup", () => { dragMode = 0; });
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());   // right-drag must not pop the menu
+canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();                                // the page must not scroll while zooming the cell
+    camZoom = Math.min(Math.max(camZoom * Math.exp(e.deltaY * 0.0012), 0.3), 6.0);   // [-] clamped wheel zoom
+}, { passive: false });
+
+document.getElementById("view").addEventListener("click", () => {
+    camYaw = 0.0; camPitch = 0.0; camZoom = 1.0; panU = 0.0; panV = 0.0;   // xc-viz "reset view"
+});
 
 // ------------------------------------------------------------------ HUD ----
 function updateHud() {
@@ -431,6 +521,7 @@ function frame(now) {
         accumulator -= DT;
     }
 
+    auditState();                             // finite state or a visible diagnosis, never silent black
     draw();
     updateHud();
     requestAnimationFrame(frame);
@@ -458,6 +549,11 @@ document.getElementById("export").addEventListener("click", () => {
     document.getElementById("status").textContent =
         `exported ${events.length} condition(s) as JSON`;
 });
+
+// Build stamp: visible proof of which kernel build this page is actually running.
+const BUILD = "v13";
+console.info(`xc-testbed web cell ${BUILD}`);
+document.getElementById("status").textContent = `build ${BUILD} · element-element contacts + xc-viz camera`;
 
 reset();
 requestAnimationFrame(frame);

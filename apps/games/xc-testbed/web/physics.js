@@ -37,13 +37,27 @@
             this.cd   = f64(this.n);       // [-] drag coefficient
             this.cl   = f64(this.n);       // [-] lift coefficient
             this.rad  = f64(this.n);       // [m] contact radius
+            // Activity mask: every body participates by default (parity with the numpy kernel,
+            // which only ever allocates bodies it intends to simulate). Inactive slots are frozen:
+            // no integration, no ground snap, no element-element contacts.
+            this.active = new Uint8Array(this.n).fill(1);
+        }
+
+        setActive(i, on) {
+            this.active[i] = on ? 1 : 0;                            // [-] freeze/thaw one slot
         }
 
         setBody(i, p) {
             const k = i * 3;
             this.pos[k] = p.x; this.pos[k + 1] = p.y; this.pos[k + 2] = p.z;   // [m]
             this.vel[k] = p.vx; this.vel[k + 1] = p.vy; this.vel[k + 2] = p.vz; // [m/s]
-            this.mass[i] = (p.mass !== undefined) ? p.mass : 1.0;              // [kg]
+            // [kg] mass divides the force sum in step(): require finite and strictly positive.
+            let m = (p.mass === undefined) ? 1.0 : Number(p.mass);             // [-] "12" -> 12, junk -> NaN
+            if (!Number.isFinite(m) || m <= 0.0) {
+                console.warn(`setBody(${i}): invalid mass ${p.mass}, using 1 kg`);
+                m = 1.0;
+            }
+            this.mass[i] = m;
             this.area[i] = (p.area !== undefined) ? p.area : 0.0;              // [m^2]
             this.cd[i]   = (p.cd !== undefined) ? p.cd : 0.0;                  // [-]
             this.cl[i]   = (p.cl !== undefined) ? p.cl : 0.0;                  // [-]
@@ -53,13 +67,14 @@
         step() {
             const dt = this.dt, rho = this.rho, g = this.g;
             for (let i = 0; i < this.n; i++) {
+                if (!this.active[i]) { continue; }                  // frozen slot: skip integration
                 const k = i * 3;
                 const vx = this.vel[k], vy = this.vel[k + 1], vz = this.vel[k + 2];
 
                 const speed = Math.sqrt(vx * vx + vy * vy + vz * vz);          // [m/s]
                 const q     = 0.5 * rho * speed * speed;                       // [Pa]
-                const drag  = q * this.area[i] * this.cd;                      // [N]
-                const lift  = q * this.area[i] * this.cl;                      // [N]
+                const drag  = q * this.area[i] * this.cd[i];                      // [N]
+                const lift  = q * this.area[i] * this.cl[i];                      // [N]
 
                 const inv   = 1.0 / Math.max(speed, EPS);
                 const hx = vx * inv, hy = vy * inv, hz = vz * inv;             // [-] unit velocity
@@ -99,8 +114,86 @@
                 this.vel[k] = nvx; this.vel[k + 1] = nvy; this.vel[k + 2] = nvz;
                 this.pos[k] = px;  this.pos[k + 1] = py;  this.pos[k + 2] = pz;
             }
+            this._bodyContacts();                          // element-element contacts, after integration
             this.time  += dt;                                                  // [s]
             this.steps += 1;                                                   // [-]
+        }
+
+        /** Pairwise sphere-sphere contacts among active bodies.
+         *
+         * The kernel already approximates every body as a contact sphere of radius rad[i] against the
+         * ground, so pairs use the same approximation -- TET4/HEX8 are represented by their contact
+         * radius here exactly as they are at ground impact. Solver vocabulary follows the vehicle
+         * module (CHANGES-v11): normal impulse with restitution suppressed below 0.5 m/s, Coulomb-capped
+         * tangential friction, and a bounded position-only de-penetration pass (slop 0.01 m, Baumgarte
+         * 0.2) that cannot add energy. NOTE: the numpy kernel has no pair contacts yet; single-body
+         * parity is unaffected, multi-body sessions with contact diverge until it mirrors this.
+         */
+        _bodyContacts() {
+            const REST_CUTOFF = 0.5;      // [m/s] slower closing speed: no restitution (jitter guard)
+            const SLOP_M      = 0.01;     // [m]   allowed overlap before correction acts
+            const BETA        = 0.2;      // [-]   position-correction rate per step
+
+            for (let i = 0; i < this.n; i++) {
+                if (!this.active[i]) { continue; }
+                const ki = i * 3, mi = this.mass[i], ri = this.rad[i];
+                const wi = 1.0 / mi;                                     // [1/kg] inverse mass
+                for (let j = i + 1; j < this.n; j++) {
+                    if (!this.active[j]) { continue; }
+                    const kj = j * 3, mj = this.mass[j], rj = this.rad[j];
+                    const wj = 1.0 / mj;                                 // [1/kg]
+
+                    let dx = this.pos[ki]     - this.pos[kj];            // [m] center offset i from j
+                    let dy = this.pos[ki + 1] - this.pos[kj + 1];
+                    let dz = this.pos[ki + 2] - this.pos[kj + 2];
+                    const d2   = dx * dx + dy * dy + dz * dz;            // [m^2]
+                    const rsum = ri + rj;                                 // [m] contact distance
+                    if (d2 >= rsum * rsum) { continue; }                 // disjoint: nothing to solve
+
+                    let d = Math.sqrt(d2);                               // [m] center distance
+                    let nx, ny, nz;                                      // [-] unit normal, i from j
+                    if (d < 1e-9) {                                      // coincident centers:
+                        const onX = ((i + j) & 1) === 0;                 // deterministic axis so the
+                        nx = onX ? 1.0 : 0.0; ny = 0.0;                  // solver never sees a 0/0 normal;
+                        nz = onX ? 0.0 : 1.0; d = 0.0;                   // alternating x/z parts stacks sideways
+                    } else { nx = dx / d; ny = dy / d; nz = dz / d; }
+
+                    // Relative velocity of i with respect to j, before any impulse this pair.
+                    const rvx = this.vel[ki]     - this.vel[kj];         // [m/s]
+                    const rvy = this.vel[ki + 1] - this.vel[kj + 1];
+                    const rvz = this.vel[ki + 2] - this.vel[kj + 2];
+                    const vn  = rvx * nx + rvy * ny + rvz * nz;          // [m/s] normal component
+
+                    if (vn < 0.0) {                                      // approaching: solve the pair
+                        const e  = (-vn > REST_CUTOFF) ? this.restitution : 0.0;   // [-]
+                        const jn = -(1.0 + e) * vn / (wi + wj);          // [kg*m/s] normal impulse
+
+                        this.vel[ki]     += jn * nx * wi; this.vel[kj] -= jn * nx * wj;
+                        this.vel[ki + 1] += jn * ny * wi; this.vel[kj + 1] -= jn * ny * wj;
+                        this.vel[ki + 2] += jn * nz * wi; this.vel[kj + 2] -= jn * nz * wj;
+
+                        // Coulomb friction: oppose sliding, capped by mu times the normal impulse.
+                        const tx = rvx - vn * nx, ty = rvy - vn * ny, tz = rvz - vn * nz;  // [m/s] tangential rel. vel
+                        const tl = Math.sqrt(tx * tx + ty * ty + tz * tz);
+                        if (tl > 0.0) {
+                            const jt = Math.min(tl / (wi + wj), this.friction * jn);       // [kg*m/s]
+                            const s  = jt / tl;                                             // [-] per-(m/s) scale
+                            this.vel[ki]     -= tx * s * wi; this.vel[kj] += tx * s * wj;
+                            this.vel[ki + 1] -= ty * s * wi; this.vel[kj + 1] += ty * s * wj;
+                            this.vel[ki + 2] -= tz * s * wi; this.vel[kj + 2] += tz * s * wj;
+                        }
+                    }
+
+                    // Position-only de-penetration split by inverse mass: bounded, never adds velocity.
+                    const corr = Math.max(rsum - d - SLOP_M, 0.0) * BETA;                  // [m]
+                    if (corr > 0.0) {
+                        const si = corr * wi / (wi + wj), sj = corr * wj / (wi + wj);      // [m]
+                        this.pos[ki]     += nx * si; this.pos[kj] -= nx * sj;
+                        this.pos[ki + 1] += ny * si; this.pos[kj + 1] -= ny * sj;
+                        this.pos[ki + 2] += nz * si; this.pos[kj + 2] -= nz * sj;
+                    }
+                }
+            }
         }
 
         snapshot() {

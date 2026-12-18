@@ -1,0 +1,112 @@
+{
+  "tool": "xc-ledger",
+  "version": "0.1.0",
+  "status": {
+    "code": 21,
+    "name": "Complete"
+  },
+  "timestamp": "2026-12-17T13:55:59",
+  "inputs": [
+    {
+      "path": "/home/graham/Desktop/AHI/messages/apps/evidence/xc-ledger/data/aero_bench.xcs",
+      "kind": "System",
+      "size_bytes": 246,
+      "sha256": "b349be7a94615c7f9391593e41f20a7ec740908726c61239f6089e972c615d19",
+      "semantic_sha256": "7da7e046b601513882312af5ba406ad39b7e2eead94a15458b704e615eeb5ac6"
+    },
+    {
+      "path": "/home/graham/Desktop/AHI/messages/apps/evidence/xc-ledger/data/cube_hex.xcg",
+      "kind": "Topology",
+      "size_bytes": 248,
+      "sha256": "4984d98d60654dacdf870935d6971b211d701f2c7b74de3666a4ee582b97eec0",
+      "semantic_sha256": "898594c9a31619e0700189a66b39535d3d1865cf2112f457b1cf7d2cbc9afb77"
+    }
+  ],
+  "systems": [
+    {
+      "qualified_name": "data/aero_bench",
+      "name": "aero_bench",
+      "uid_session_handle": "-",
+      "series": "evidence-demo",
+      "owner": "xc-ledger demo",
+      "revision": {
+        "major_rev": "2",
+        "minor_rev": "1"
+      },
+      "version": {},
+      "length_units": 0,
+      "geometric_length_units": 0,
+      "properties_staged_for_client": [],
+      "children": [
+        "wing_panel"
+      ],
+      "couplings": [
+        [
+          "aero_bench",
+          "wing_panel",
+          2,
+          true,
+          false
+        ]
+      ],
+      "length_units_source": "default_SI"
+    }
+  ],
+  "qois": [
+    {
+      "pk": "rho",
+      "op": 4,
+      "value": 1.3,
+      "algorithms": [],
+      "origin": "physical_constants.requirements",
+      "system": "data/aero_bench"
+    },
+    {
+      "pk": "Cp|Value",
+      "op": 2,
+      "value": 0.0,
+      "algorithms": [
+        "surface_pressure"
+      ],
+      "origin": "model:incompressible_flow.rules",
+      "system": "data/aero_bench"
+    }
+  ],
+  "findings": [
+    {
+      "code": "L201",
+      "level": "note",
+      "subject": "data/aero_bench",
+      "message": "Meta.length_units absent; assumed metres (SI) and recorded as an assumption"
+    }
+  ],
+  "gates": [
+    {
+      "tool": "xc-meshqa",
+      "version": "0.1.0",
+      "timestamp": "2026-12-17T13:55:59",
+      "status": {
+        "code": 21,
+        "name": "Complete"
+      },
+      "matched": [
+        "/home/graham/Desktop/AHI/messages/apps/evidence/xc-ledger/data/cube_hex.xcg"
+      ],
+      "metrics": {
+        "nodes": 8,
+        "length_units_source": "default_SI",
+        "m_per_unit": 1.0,
+        "components": {
+          "count": 1,
+          "sizes": [
+            8
+          ]
+        },
+        "nonmanifold_edges": [],
+        "duplicate_elements": [],
+        "criteria_violations": 0,
+        "defects": 0
+      }
+    }
+  ]
+}

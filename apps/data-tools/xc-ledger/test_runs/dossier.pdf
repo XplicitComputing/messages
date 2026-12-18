@@ -1,0 +1,103 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Length 4359 >>
+stream
+BT /F2 20 Tf 1 0 0 1 54.00 770.00 Tm (Evidence Dossier) Tj ET
+BT /F1 10 Tf 1 0 0 1 54.00 758.00 Tm (xc-ledger 0.1.1 -- recorded 2026-12-17T17:44:19 -- status Complete) Tj ET
+0.6 w 54.00 740.50 m 541.00 740.50 l S
+BT /F2 14 Tf 1 0 0 1 54.00 713.60 Tm (Credibility evidence matrix) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 705.20 Tm (Verification asks whether the equations are solved right; validation asks whether the right equations are solved. Rows) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 693.05 Tm (below state what this record actually evidences, and where it does not.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 54.00 673.90 Tm (activity) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 219.58 673.90 Tm (status) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 278.02 673.90 Tm (evidence / gap) Tj ET
+0.8 w 54.00 665.43 m 541.00 665.43 l S
+BT /F1 8.5 Tf 1 0 0 1 54.00 659.43 Tm (Context of use) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 659.43 Tm (gap) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 659.43 Tm (no question recorded in Meta.comments -- supply before review) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 54.00 644.95 Tm (Model formulation verification) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 644.95 Tm (gap) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 644.95 Tm (no xc-modelqa report attached to this record) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 54.00 630.48 Tm (Discretisation verification) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 630.48 Tm (evidenced) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 630.48 Tm (xc-meshqa status=Complete; nodes=8 violations=0 defects=0) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 54.00 604.52 Tm (Solution verification) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 604.52 Tm (gap) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 604.52 Tm (XC-Messages records iteration counters, not convergence history;) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 593.05 Tm (attach solver residuals or a grid study) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 54.00 578.57 Tm (Validation evidence) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 578.57 Tm (partial) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 578.57 Tm (2 acceptance criterion/criteria defined \(rho op=4 1.3; Cp|Value) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 567.10 Tm (op=2 0.0\); no experimental comparison linked) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 54.00 552.62 Tm (Provenance and traceability) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 219.58 552.62 Tm (evidenced) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 552.62 Tm (2 artifact\(s\) identified by SHA-256 and semantic digest; 0 drift) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 278.02 541.15 Tm (note\(s\)) Tj ET
+BT /F2 14 Tf 1 0 0 1 54.00 522.25 Tm (Systems of record) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 513.85 Tm (data/aero_bench -- uid handle \(none\), series evidence-demo, revision 2.1) Tj ET
+BT /F2 14 Tf 1 0 0 1 54.00 482.80 Tm (Quantities of interest) Tj ET
+BT /F3 8.5 Tf 1 0 0 1 62.00 474.40 Tm (rho op=4 value=1.3 physical_constants.requirements) Tj ET
+BT /F3 8.5 Tf 1 0 0 1 62.00 462.92 Tm (Cp|Value op=2 value=0 model:incompressible_flow.rules) Tj ET
+BT /F2 14 Tf 1 0 0 1 54.00 432.55 Tm (Gate evidence) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 424.15 Tm (xc-meshqa 0.1.0: Complete \(21\) at 2026-12-17T13:55:59; describes cube_hex.xcg) Tj ET
+BT /F2 14 Tf 1 0 0 1 54.00 393.10 Tm (Artifact inventory) Tj ET
+BT /F2 9 Tf 1 0 0 1 54.00 381.70 Tm (kind) Tj ET
+BT /F2 9 Tf 1 0 0 1 131.92 381.70 Tm (artifact) Tj ET
+BT /F2 9 Tf 1 0 0 1 297.50 381.70 Tm (bytes) Tj ET
+BT /F2 9 Tf 1 0 0 1 355.94 381.70 Tm (sha256) Tj ET
+0.8 w 54.00 372.55 m 541.00 372.55 l S
+BT /F1 9 Tf 1 0 0 1 54.00 366.55 Tm (System) Tj ET
+BT /F1 9 Tf 1 0 0 1 131.92 366.55 Tm (aero_bench.xcs) Tj ET
+BT /F1 9 Tf 1 0 0 1 297.50 366.55 Tm (246) Tj ET
+BT /F1 9 Tf 1 0 0 1 355.94 366.55 Tm (b349be7a94615c7f) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 351.40 Tm (Topology) Tj ET
+BT /F1 9 Tf 1 0 0 1 131.92 351.40 Tm (cube_hex.xcg) Tj ET
+BT /F1 9 Tf 1 0 0 1 297.50 351.40 Tm (248) Tj ET
+BT /F1 9 Tf 1 0 0 1 355.94 351.40 Tm (4984d98d60654dac) Tj ET
+BT /F2 14 Tf 1 0 0 1 54.00 320.35 Tm (Findings) Tj ET
+BT /F3 8.5 Tf 1 0 0 1 62.00 311.95 Tm ([L201] note aero_bench: Meta.length_units absent; assumed metres \(SI\) and recorded as an) Tj ET
+BT /F3 8.5 Tf 1 0 0 1 68.00 300.48 Tm (assumption) Tj ET
+0.6 w 54.00 275.00 m 541.00 275.00 l S
+BT /F1 8 Tf 1 0 0 1 54.00 267.00 Tm (Credibility is a judgement for the responsible engineer; this document assembles evidence and names gaps. It asserts no conformance) Tj ET
+BT /F1 8 Tf 1 0 0 1 54.00 256.20 Tm (to any standard.) Tj ET
+BT /F1 8 Tf 1 0 0 1 54.00 36.00 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.00 842.00] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 1 0 R >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+8 0 obj
+<< /Title <FEFF00450076006900640065006e0063006500200064006f007300730069006500720020002d002d002000780063002d006c006500640067006500720020007200650063006f00720064> /Author <FEFF00780063002d006c00650064006700650072> /Creator <FEFF78632d6c6564676572> /CreationDate (D:20261217174419) /ModDate (D:20261217174419) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000004426 00000 n 
+0000004496 00000 n 
+0000004571 00000 n 
+0000004639 00000 n 
+0000004696 00000 n 
+0000004848 00000 n 
+0000004897 00000 n 
+trailer
+<< /Size 9 /Root 7 0 R /Info 8 0 R /ID [<9d1f588d14f673b47e5f002c5ba5030b> <9d1f588d14f673b47e5f002c5ba5030b>] >>
+startxref
+5222
+%%EOF

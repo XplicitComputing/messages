@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/graham/Desktop/xcmessages",
+  "command": "/usr/bin/c++ -I/home/graham/Desktop/xcmessages  -std=c++20 -fPIC -Wno-ignored-attributes -Wall -Wextra  -pedantic-errors -Werror -Wno-unknown-pragmas -Wno-pragmas -Wno-unknown-warning-option -Wno-unused-parameter -Wno-deprecated-declarations -std=gnu++20 -fPIC -fdiagnostics-color=always -o CMakeFiles/message-objs.dir/concept.pb.cc.o -c /home/graham/Desktop/xcmessages/concept.pb.cc",
+  "file": "/home/graham/Desktop/xcmessages/concept.pb.cc",
+  "output": "/home/graham/Desktop/xcmessages/CMakeFiles/message-objs.dir/concept.pb.cc.o"
+},
+{
+  "directory": "/home/graham/Desktop/xcmessages",
+  "command": "/usr/bin/c++ -I/home/graham/Desktop/xcmessages  -std=c++20 -fPIC -Wno-ignored-attributes -Wall -Wextra  -pedantic-errors -Werror -Wno-unknown-pragmas -Wno-pragmas -Wno-unknown-warning-option -Wno-unused-parameter -Wno-deprecated-declarations -std=gnu++20 -fPIC -fdiagnostics-color=always -o CMakeFiles/message-objs.dir/meta.pb.cc.o -c /home/graham/Desktop/xcmessages/meta.pb.cc",
+  "file": "/home/graham/Desktop/xcmessages/meta.pb.cc",
+  "output": "/home/graham/Desktop/xcmessages/CMakeFiles/message-objs.dir/meta.pb.cc.o"
+},
+{
+  "directory": "/home/graham/Desktop/xcmessages",
+  "command": "/usr/bin/c++ -I/home/graham/Desktop/xcmessages  -std=c++20 -fPIC -Wno-ignored-attributes -Wall -Wextra  -pedantic-errors -Werror -Wno-unknown-pragmas -Wno-pragmas -Wno-unknown-warning-option -Wno-unused-parameter -Wno-deprecated-declarations -std=gnu++20 -fPIC -fdiagnostics-color=always -o CMakeFiles/message-objs.dir/spatial.pb.cc.o -c /home/graham/Desktop/xcmessages/spatial.pb.cc",
+  "file": "/home/graham/Desktop/xcmessages/spatial.pb.cc",
+  "output": "/home/graham/Desktop/xcmessages/CMakeFiles/message-objs.dir/spatial.pb.cc.o"
+},
+{
+  "directory": "/home/graham/Desktop/xcmessages",
+  "command": "/usr/bin/c++ -I/home/graham/Desktop/xcmessages  -std=c++20 -fPIC -Wno-ignored-attributes -Wall -Wextra  -pedantic-errors -Werror -Wno-unknown-pragmas -Wno-pragmas -Wno-unknown-warning-option -Wno-unused-parameter -Wno-deprecated-declarations -std=gnu++20 -fPIC -fdiagnostics-color=always -o CMakeFiles/message-objs.dir/vector.pb.cc.o -c /home/graham/Desktop/xcmessages/vector.pb.cc",
+  "file": "/home/graham/Desktop/xcmessages/vector.pb.cc",
+  "output": "/home/graham/Desktop/xcmessages/CMakeFiles/message-objs.dir/vector.pb.cc.o"
+}
+]

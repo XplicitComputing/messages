@@ -1,0 +1,151 @@
+{
+  "tool": "xc-meshqa",
+  "version": "0.1.0",
+  "status": {
+    "code": 21,
+    "name": "Complete"
+  },
+  "timestamp": "2026-12-17T13:51:33",
+  "inputs": [
+    {
+      "path": "/home/graham/Desktop/AHI/messages/apps/mesh-check/xc-meshqa/data/grid_hex.xcg",
+      "size_bytes": 4163,
+      "sha1": "2f16ece79f2007261201cc2d86fe21eef1e9c260"
+    }
+  ],
+  "mesh": {
+    "name": "grid_hex",
+    "ndim": 3,
+    "basis": 0,
+    "length_units_enum": 0,
+    "length_units": "m",
+    "m_per_unit": 1.0,
+    "length_units_source": "default_SI",
+    "nodes": 125,
+    "cells": 64,
+    "cell_types": {
+      "HEX8": 64
+    },
+    "explicit_faces": 0,
+    "face_types": {},
+    "explicit_edges": 0,
+    "edge_types": {},
+    "bounds_local": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bounds_si_m": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "notes": []
+  },
+  "topology_audit": {
+    "out_of_range": [],
+    "duplicate_nodes": [],
+    "orphan_nodes": [],
+    "nonmanifold_edges": [],
+    "components": {
+      "count": 1,
+      "sizes": [
+        125
+      ]
+    },
+    "duplicate_elements": [],
+    "notes": []
+  },
+  "quality": {
+    "statistics": {
+      "volume": {
+        "min": 0.015624999999999988,
+        "max": 0.015625,
+        "mean": 0.015624999999999993,
+        "n": 64
+      },
+      "jacobian_ratio": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "n": 64
+      },
+      "skewness": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 64
+      },
+      "aspect_ratio": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "n": 64
+      },
+      "warp": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 64
+      },
+      "warp_deg": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "n": 64
+      },
+      "min_angle": {
+        "min": 90.0,
+        "max": 90.0,
+        "mean": 90.0,
+        "n": 64
+      },
+      "max_angle": {
+        "min": 90.0,
+        "max": 90.0,
+        "mean": 90.0,
+        "n": 64
+      }
+    },
+    "defects": []
+  },
+  "criteria": {
+    "limits": {
+      "jacobian_ratio": {
+        "min": null
+      },
+      "skewness": {
+        "max": null
+      },
+      "warp_deg": {
+        "max": null
+      },
+      "aspect_ratio": {
+        "max": null
+      },
+      "min_angle": {
+        "min": null
+      },
+      "max_angle": {
+        "max": null
+      }
+    },
+    "violations": [],
+    "counts": {},
+    "n_flagged": 0
+  }
+}

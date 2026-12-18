@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 failed=0
 # Every module carrying self-checks must be listed. xctb_vehicle was absent from this list, which is how
 # a failing check inside it went unnoticed while the suite still printed ALL TESTS PASSED.
-for mod in xctb_physics xctb_events xctb_session xctb_scene xctb_vehicle; do
+for mod in xctb_physics xctb_events xctb_session xctb_scene xctb_bundle xctb_vehicle; do
     echo "--- $mod ---"
     if python3 "$mod.py"; then
         :                                   # module exits non-zero on failure
@@ -31,6 +31,9 @@ fi
 
 echo "--- web kernel parity (python vs javascript) ---"
 if python3 web/tests/parity_test.py; then :; else echo "FAILED: kernel parity" >&2; failed=1; fi
+
+echo "--- web contact solver (multi-body physics assertions) ---"
+if node web/tests/contact_test.js; then :; else echo "FAILED: contact solver" >&2; failed=1; fi
 
 echo "--- implicit shape geometry vs brute force ---"
 if python3 web/tests/sdf_test.py; then :
