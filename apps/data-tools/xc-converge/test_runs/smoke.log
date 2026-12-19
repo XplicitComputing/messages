@@ -1,0 +1,77 @@
+== bindings import
+== unit + mathematics tests
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 0.076s
+
+OK
+== build demo family
+wrote 3 refinement levels under data/smoke_family
+  data/smoke_family/level_8
+  data/smoke_family/level_16
+  data/smoke_family/level_32
+exact integral of the fixture field = 1.333333333333
+== inspect
+system                                nodes    faces   cells     area [u^2]      h [u]  h-source
+--------------------------------------------------------------------------------------------------------------------
+smoke_family                              -        -       -  (no topology)
+== study (analytic fixture)
+quantity of interest : Temperature  (domain=surface)
+
+level                           h [unit]           value   h-source
+level_8                         0.134321      +1.3359375   median triangle area -> equilateral equivalent
+level_16                       0.0671606     +1.33398438   median triangle area -> equilateral equivalent
+level_32                       0.0335803     +1.33349609   median triangle area -> equilateral equivalent
+
+refinement ratios  : r(coarse->mid) = 2, r(mid->fine) = 2
+observed order p : 2
+extrapolated     : +1.33333333
+
+standard                                    Fs   GCI_fine [%]
+ASME V&V 20-2009 (R2018)                  1.25       0.015257
+AIAA G-077-1998 (R2002)                   1.25       0.015257
+NASA GRC V&V Resource (spatial convergence)  1.25       0.015257
+Celik et al. (2008) GCI procedure         1.25       0.015257
+
+asymptotic ratio  : 0.999634  (unity = all levels asymptotic)
+[INFO   ] T201  level_16                 element measures absent; areas recomputed from coordinates
+[INFO   ] T201  level_32                 element measures absent; areas recomputed from coordinates
+[INFO   ] T201  level_8                  element measures absent; areas recomputed from coordinates
+== study + evidence + annotate
+quantity of interest : Temperature  (domain=surface)
+
+level                           h [unit]           value   h-source
+level_8                         0.134321      +1.3359375   median triangle area -> equilateral equivalent
+level_16                       0.0671606     +1.33398438   median triangle area -> equilateral equivalent
+level_32                       0.0335803     +1.33349609   median triangle area -> equilateral equivalent
+
+refinement ratios  : r(coarse->mid) = 2, r(mid->fine) = 2
+observed order p : 2
+extrapolated     : +1.33333333
+
+standard                                    Fs   GCI_fine [%]
+ASME V&V 20-2009 (R2018)                  1.25       0.015257
+
+asymptotic ratio  : 0.999634  (unity = all levels asymptotic)
+[INFO   ] T201  level_16                 element measures absent; areas recomputed from coordinates
+[INFO   ] T201  level_32                 element measures absent; areas recomputed from coordinates
+[INFO   ] T201  level_8                  element measures absent; areas recomputed from coordinates
+
+annotation chain (each stop contributes its own hash):
+
+  updated   1b4fda27a0..31d9bd5e7f  data/smoke_family/level_8/_geometry_data/0/Temperature.xco
+  updated   4ac5aad33f..d47ee9510f  data/smoke_family/level_8/level_8.xcs
+  updated   48848b65cf..535b7e5737  data/smoke_family/level_16/_geometry_data/0/Temperature.xco
+  updated   458decb9cb..2c096311df  data/smoke_family/level_16/level_16.xcs
+  updated   ef92c3e10d..6b3de4368b  data/smoke_family/level_32/_geometry_data/0/Temperature.xco
+  updated   db934a0f3d..54fe8a92a7  data/smoke_family/level_32/level_32.xcs
+
+evidence written inside the XC tree (study Temperature_219d1ad21e08):
+  csv                /home/graham/Desktop/AHI/messages/apps/verification/xc-converge/data/smoke_family/_converge_data/Temperature_219d1ad21e08/study.csv
+  json               /home/graham/Desktop/AHI/messages/apps/verification/xc-converge/data/smoke_family/_converge_data/Temperature_219d1ad21e08/study.json
+  level:level_16     data/smoke_family/level_16/_converge_data/Temperature_219d1ad21e08/qoi.json
+  level:level_32     data/smoke_family/level_32/_converge_data/Temperature_219d1ad21e08/qoi.json
+  level:level_8      data/smoke_family/level_8/_converge_data/Temperature_219d1ad21e08/qoi.json
+  markdown           /home/graham/Desktop/AHI/messages/apps/verification/xc-converge/data/smoke_family/_converge_data/Temperature_219d1ad21e08/study.md
+== evidence verify
+[INFO   ] E606  Temperature_219d1ad21e08 all 9 recorded inputs verified

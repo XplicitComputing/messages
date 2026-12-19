@@ -1,0 +1,4 @@
+label,path,h,length_unit,qoi,units,h_source
+level_8,data/smoke_family/level_8,0.13432124147794278,m,1.3359375,K,median triangle area -> equilateral equivalent
+level_16,data/smoke_family/level_16,0.06716062073897139,m,1.333984375,K,median triangle area -> equilateral equivalent
+level_32,data/smoke_family/level_32,0.033580310369485694,m,1.33349609375,K,median triangle area -> equilateral equivalent

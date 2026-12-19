@@ -1,0 +1,94 @@
+{
+  "asymptotic_ratio": 0.9996339677891656,
+  "domain": "surface",
+  "exit_code": 0,
+  "extrapolated": 1.3333333333333333,
+  "findings": [
+    {
+      "code": "T201",
+      "detail": {
+        "faces": 128
+      },
+      "message": "element measures absent; areas recomputed from coordinates",
+      "severity": 0,
+      "subject": "level_8"
+    },
+    {
+      "code": "T201",
+      "detail": {
+        "faces": 512
+      },
+      "message": "element measures absent; areas recomputed from coordinates",
+      "severity": 0,
+      "subject": "level_16"
+    },
+    {
+      "code": "T201",
+      "detail": {
+        "faces": 2048
+      },
+      "message": "element measures absent; areas recomputed from coordinates",
+      "severity": 0,
+      "subject": "level_32"
+    }
+  ],
+  "gci_percent": {
+    "asme-vv20": 0.01525692664469669
+  },
+  "generated_utc": "2026-12-19T01:00:46+00:00",
+  "inputs": {
+    "data/smoke_family/level_16/_geometry_data/0/Temperature.xco": "535b7e573792be8f40b0b4da22ceb52e217e51d7495d78319357ef46b7e7cb3b",
+    "data/smoke_family/level_16/level_16.xcg": "742eff61862d31f014092c4430e8a68150c485933cdb3c59a841b23c84dc77e4",
+    "data/smoke_family/level_16/level_16.xcs": "2c096311df2bdb383fa6b3a2c0f03abacd4e32fe272545c809c2f870c9faaf8c",
+    "data/smoke_family/level_32/_geometry_data/0/Temperature.xco": "6b3de4368baaa834017c46db06e2b53cc208f2c334aa8463bde844306800316d",
+    "data/smoke_family/level_32/level_32.xcg": "b61e0d8cf6e9eb7659be524ac647394717c9925ae97f9fef847829919dbe8a54",
+    "data/smoke_family/level_32/level_32.xcs": "54fe8a92a74b76d54d3223fcbb394324aa3600001e4eda1d2df3c035556a6b4b",
+    "data/smoke_family/level_8/_geometry_data/0/Temperature.xco": "31d9bd5e7f2bb66ea148b0632e6850e224081cc6ef7dce72cd639c2960959b45",
+    "data/smoke_family/level_8/level_8.xcg": "bd4b32e72601e0ad51e6f2cf8e499c3f30b790cd8db81d94f36f0a6bc1015dff",
+    "data/smoke_family/level_8/level_8.xcs": "d47ee9510f2d6b8a396877c4247037bbae09c5d62d87219ccee1c97c75234d23"
+  },
+  "levels": [
+    {
+      "h": 0.13432124147794278,
+      "h_source": "median triangle area -> equilateral equivalent",
+      "label": "level_8",
+      "length_unit": "m",
+      "path": "data/smoke_family/level_8",
+      "qoi": 1.3359375,
+      "units": "K"
+    },
+    {
+      "h": 0.06716062073897139,
+      "h_source": "median triangle area -> equilateral equivalent",
+      "label": "level_16",
+      "length_unit": "m",
+      "path": "data/smoke_family/level_16",
+      "qoi": 1.333984375,
+      "units": "K"
+    },
+    {
+      "h": 0.033580310369485694,
+      "h_source": "median triangle area -> equilateral equivalent",
+      "label": "level_32",
+      "length_unit": "m",
+      "path": "data/smoke_family/level_32",
+      "qoi": 1.33349609375,
+      "units": "K"
+    }
+  ],
+  "observed_order": 2.0,
+  "quantity_of_interest": "Temperature",
+  "ratios": {
+    "r21": 2.0,
+    "r32": 2.0,
+    "uniform": true
+  },
+  "status": {
+    "code": 21,
+    "exit_code": 0,
+    "name": "Complete"
+  },
+  "study_id": "Temperature_219d1ad21e08",
+  "tool": "xc-converge",
+  "tool_version": "0.5.0"
+}

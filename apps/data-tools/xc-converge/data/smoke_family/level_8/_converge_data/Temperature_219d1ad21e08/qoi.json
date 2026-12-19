@@ -1,0 +1,12 @@
+{
+  "level": {
+    "h": 0.13432124147794278,
+    "h_source": "median triangle area -> equilateral equivalent",
+    "label": "level_8",
+    "length_unit": "m",
+    "qoi": 1.3359375,
+    "units": "K"
+  },
+  "quantity_of_interest": "Temperature",
+  "study_id": "Temperature_219d1ad21e08"
+}

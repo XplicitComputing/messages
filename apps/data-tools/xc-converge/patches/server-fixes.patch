@@ -1,0 +1,46 @@
+--- a/xcompute-server/constants.hpp
++++ b/xcompute-server/constants.hpp
+@@ -17,7 +17,7 @@
+     const double BoltzmannConstant = 1.380649e-23;
+     const double GasConstant = 8.31446261815324;                                        // J/mol-K
+     const double AvogadroConstant = 6.02214076e23;                                      // AMU/mole
+-    const double StefanBoltzmannConstant = 5.570374419e-8;                              // W/(m2*K4)
++    const double StefanBoltzmannConstant = 5.670374419e-8;                              // W/(m2*K4) = 2*pi^5*k^4/(15*h^3*c^2)
+     const double GravitationalConstant = 6.67430e-11;                                   // m3/(kg-s2)
+     const double AccelerationStandard = 9.80665;
+     const double EarthMass = 5.9722e24;// kg
+--- a/xcompute-server/data.cpp
++++ b/xcompute-server/data.cpp
+@@ -754,6 +754,7 @@
+     auto pbvals = msg.mutable_values();
+     msg.set_name(pk.serialize());
+     msg.set_components(vec.cols());
++    msg.set_interleaved(true);                                                             // values below are row-major: [c0,c1,..] per record
+     msg.set_units(pk.unitsInSI());
+     pbvals->Resize(N, 0.);
+     std::memcpy(const_cast<double*>(msg.mutable_values()->data()), vec.data(), N * sizeof(double));
+--- a/xcompute-server/property.cpp
++++ b/xcompute-server/property.cpp
+@@ -46,7 +46,7 @@
+     const PROPERTY Element("Element");
+     const PROPERTY Feature("Feature");
+     const PROPERTY Quality("Quality");
+-    const PROPERTY Topology("Topology", Units{ 1 });
++    const PROPERTY Topology("Topology");                                                     // unitless
+ 
+ 
+     // kinematic
+@@ -104,10 +104,10 @@
+     const PROPERTY KinematicViscosity("KinematicViscosity", Units{ 0, 2, -1 });
+     const PROPERTY SutherlandTemperature("SutherlandTemperature", Units{ 0, 0, 0, 0, 1 });
+     const PROPERTY TimeConstant("TimeConstant");
+-    const PROPERTY TurbulentFrequency("TurbulentFrequency", Units{ 1, 0, 1 });
++    const PROPERTY TurbulentFrequency("TurbulentFrequency", Units{ 0, 0, -1 });           //[1/s]
+     const PROPERTY TurbulentFrequencyNC("TurbulentFrequency(NC)", Units{ 0, 0, 1 });
+-    const PROPERTY TurbulentKineticEnergy("TurbulentKineticEnergy", Units{ 2, -1, -2 });
+-    const PROPERTY TurbulentKineticEnergyDissipation("TurbulentKineticEnergyDissipation", Units{ 2, -1, -3 });
++    const PROPERTY TurbulentKineticEnergy("TurbulentKineticEnergy", Units{ 0, 2, -2 });    //[m2/s2]
++    const PROPERTY TurbulentKineticEnergyDissipation("TurbulentKineticEnergyDissipation", Units{ 0, 2, -3 }); //[m2/s3]
+     const PROPERTY TurbulentKineticEnergyDissipationNC("TurbulentKineticEnergyDissipation(NC)", Units{ 1, -1, -3 });
+     const PROPERTY TurbulentKineticEnergyNC("TurbulentKineticEnergy(NC)", Units{ 1, -1, -2 });
+     const PROPERTY TurbulentViscosity("TurbulentViscosity", Units{ 1, -1, -1 });
