@@ -23,11 +23,15 @@ import numpy as np
 import spatial_pb2
 import vector_pb2
 
-from .core import (XferError, field_values, gmsht_to_xc, topo_elements,
-                   xc_to_gmsh)
+from .core import (GMSH_TCODES, XC_DIMENSIONS, XC_NODE_COUNTS, XferError, field_values,
+                   gmsht_to_xc, topo_elements, xc_name, xc_to_gmsh)
 
-# node count per Gmsh t-code (Gmsh manual, "Element types")
-_GMSH_NODE_COUNTS = {0: 1, 1: 2, 2: 3, 3: 4, 8: 4, 9: 8}
+
+# Node count per Gmsh t-code -- DERIVED, never duplicated. This used to be a private
+# literal ({0:1, 1:2, 2:3, 3:4, 8:4, 9:8}) keyed by the old t-codes, which is how the
+# reader came to reject the very codes core.py now writes: two copies of one fact, and
+# only one of them got fixed. Deriving it makes drift impossible.
+_GMSH_NODE_COUNTS = {tcode: XC_NODE_COUNTS[xc] for xc, tcode in GMSH_TCODES.items()}
 
 
 def _fmt(x: float) -> str:
@@ -262,4 +266,13 @@ def write_msh(path: str, topo: spatial_pb2.Topology,
 
 
 def _dim_of(xc_code: int) -> int:
-    return {1: 0, 2: 1, 20: 2, 24: 2, 30: 3, 45: 3}[xc_code]
+    """Topological dimension of an element type, from core.XC_DIMENSIONS.
+
+    This was a private literal here ({1:0, 2:1, 20:2, 24:2, 30:3, 45:3}) and raised a bare
+    KeyError the moment PYRAMID5 or PRISM6 entered the interchange set -- one fact stored in
+    two places, only one of them updated. Deriving it makes that class of drift impossible.
+    """
+    try:
+        return XC_DIMENSIONS[int(xc_code)]
+    except KeyError:
+        raise XferError(f"element {xc_name(int(xc_code))} has no known dimensionality") from None

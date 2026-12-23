@@ -7,6 +7,12 @@ echo "== unit + round-trip + golden-file tests"
 python tests/test_xfer.py || exit 1
 
 echo
+echo "== element-type tables pinned to their authorities (vtkCellType.h, export_msh.cpp)"
+# a round trip cannot catch a wrong mapping table, because writer and reader share it;
+# this suite pins the values to the external authority instead
+python3 tests/test_element_type_tables.py || exit 1
+
+echo
 echo "== CLI smoke: native files + exports to every format"
 mkdir -p data
 python make_sample_data.py data >/dev/null

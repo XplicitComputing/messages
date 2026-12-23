@@ -50,19 +50,46 @@ class ElementMapError(XferError):
 XC_ELEMENT_NAMES = {
     1: "NODE1", 2: "LINE2",
     20: "TRI3", 24: "QUAD4",
-    30: "TET4", 45: "HEX8",
+    30: "TET4", 35: "PYRAMID5", 40: "PRISM6", 45: "HEX8",
 }
 
-# node count per supported XC element type (connectivity stride)
-XC_NODE_COUNTS = {1: 1, 2: 2, 20: 3, 24: 4, 30: 4, 45: 8}
+# node count per supported XC element type (connectivity stride). PYRAMID5 and PRISM6
+# were added once Element::decomposePYRAMID5/decomposePRISM6 confirmed their face orderings.
+XC_NODE_COUNTS = {1: 1, 2: 2, 20: 3, 24: 4, 30: 4, 35: 5, 40: 6, 45: 8}
 
-# VTK cell type ids (vtkCellType.h): VTK_VERTEX, VTK_LINE, VTK_TRIANGLE,
-# VTK_QUAD, VTK_TETRA, VTK_HEXAHEDRON
-VTK_TYPE_IDS = {1: 10, 2: 3, 20: 5, 24: 8, 30: 9, 45: 13}
+# Topological dimension of each supported type, from the "Dimensionality = N" section
+# comments in xcompute-server's common/element_types.h. This lives here rather than in a
+# reader because it is an intrinsic property of the element: msh.py used to keep its own
+# copy, and that copy silently lacked PYRAMID5/PRISM6 -- the third instance of one fact
+# stored in several places, which is how these tables drift apart.
+XC_DIMENSIONS = {1: 0, 2: 1, 20: 2, 24: 2, 30: 3, 35: 3, 40: 3, 45: 3}
 
-# Gmsh element t-codes (Gmsh manual, "Element types"): point, line,
-# triangle, quadrangle, tetrahedron, hexahedron
-GMSH_TCODES = {1: 0, 2: 1, 20: 2, 24: 3, 30: 8, 45: 9}
+# VTK cell type ids, pinned to vtkCellType.h (Kitware/VTK master):
+#
+#   VTK_VERTEX=1  VTK_LINE=3  VTK_TRIANGLE=5  VTK_PIXEL=8  VTK_QUAD=9
+#   VTK_TETRA=10  VTK_VOXEL=11  VTK_HEXAHEDRON=12  VTK_WEDGE=13  VTK_PYRAMID=14
+#
+# Note VTK_PIXEL: it sits between triangle and quad, so a table written from memory
+# tends to omit it and shift every later id down by one. That is not cosmetic --
+# emitting 13 for a hexahedron tells ParaView it received a wedge, and 9 for a tet
+# tells it a quad. The values below are the ones VTK actually defines.
+#   PYRAMID5=14 (VTK_PYRAMID) and PRISM6=13 (VTK_WEDGE) are confirmed by
+#   export_vtk.cpp :: to_vtk_element.
+VTK_TYPE_IDS = {1: 1, 2: 3, 20: 5, 24: 9, 30: 10, 35: 14, 40: 13, 45: 12}
+
+# Gmsh element t-codes, pinned to xcompute-server's own writer
+# (Geometry/export_msh.cpp :: ElementType_to_gmsh), which is stronger evidence than the
+# manual because it is what the platform emits *and* reads back:
+#
+#   NODE1=15  LINE2=1  LINE3=8  LINE4=26  TRI3=2  TRI6=9  TRI10=21
+#   QUAD4=3   QUAD8=16 QUAD9=10 TET4=4    TET10=11 HEX8=5 HEX20=17 HEX27=12
+#   PRISM6=6  PYRAMID5=7
+#
+# The values previously here (TET4->8, HEX8->9, NODE1->0) were wrong in a way that is
+# easy to miss: 8 is LINE3 and 9 is TRI6, so a hexahedron was being written as a
+# mid-side-node triangle. Only LINE2/TRI3/QUAD4 happened to be right.
+#   PYRAMID5=7 and PRISM6=6 likewise come from that same function.
+GMSH_TCODES = {1: 15, 2: 1, 20: 2, 24: 3, 30: 4, 35: 7, 40: 6, 45: 5}
 
 _VTK_TO_XC = {v: k for k, v in VTK_TYPE_IDS.items()}
 _GMSH_TO_XC = {v: k for k, v in GMSH_TCODES.items()}
@@ -200,7 +227,12 @@ def topo_elements(topo: "spatial_pb2.Topology", what: str = "cells",
     return types, ids, conn
 
 
-_STRIDE_TO_XC = {1: 1, 2: 2, 3: 20, 4: 24, 8: 45}
+# A bare stride names the canonical type with that node count. Stride 4 is genuinely
+# ambiguous -- QUAD4 and TET4 both carry four nodes -- and this table has always resolved
+# it to QUAD4; that behaviour is preserved here rather than changed as a side effect of
+# adding PYRAMID5/PRISM6, but it remains a guess and element_types should be written.
+# Strides 5 and 6 are unambiguous now that those two types are in the set.
+_STRIDE_TO_XC = {1: 1, 2: 2, 3: 20, 4: 24, 5: 35, 6: 40, 8: 45}
 
 
 def _stride_to_xc(stride: int) -> int:

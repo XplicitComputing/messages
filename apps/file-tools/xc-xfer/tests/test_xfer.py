@@ -159,6 +159,10 @@ def test_cross_format():
 # golden files -- hand-written below, NOT produced by our own writers,
 # so reader bugs cannot be masked by matching writer bugs
 # --------------------------------------------------------------------------- #
+# Cell-type ids below are transcribed from Kitware/VTK's vtkCellType.h, not from
+# this repository: VTK_VERTEX=1 VTK_LINE=3 VTK_TRIANGLE=5 VTK_PIXEL=8 VTK_QUAD=9
+# VTK_TETRA=10 VTK_VOXEL=11 VTK_HEXAHEDRON=12 VTK_WEDGE=13 VTK_PYRAMID=14.
+# (A tet is 10 and a hex is 12; 9 is QUAD and 13 is WEDGE. See tests/test_vtk_ids.py.)
 GOLDEN_VTK = """# vtk DataFile Version 3.0
 golden tet+hex
 ASCII
@@ -180,8 +184,8 @@ CELLS 2
 4 0 1 2 3
 8 4 5 6 7 8 9 10 11
 CELL_TYPES 2
-9
-13
+10
+12
 POINT_DATA 12
 SCALARS T double 1
 LOOKUP_TABLE default
@@ -195,6 +199,11 @@ LOOKUP_TABLE default
 8
 """
 
+# Gmsh t-codes below are transcribed from xcompute-server's export_msh.cpp
+# (ElementType_to_gmsh): NODE1=15 LINE2=1 TRI3=2 QUAD4=3 TET4=4 HEX8=5 PRISM6=6
+# PYRAMID5=7. Note the element record is <id> <tcode> <ntags> <tags...> <nodes...>,
+# and that physical-group ids in $PhysicalNames are a different namespace entirely --
+# a region id of 8 says nothing about t-code 8 (which was wrongly TET4 before).
 GOLDEN_MSH = """$MeshFormat
 2.2 0 8
 $EndMeshFormat
@@ -212,7 +221,7 @@ $Nodes
 $EndNodes
 $Elements
 1
-1 8 1 7 1 2 3 4
+1 4 1 7 1 2 3 4
 $EndElements
 """
 
@@ -231,7 +240,7 @@ GOLDEN_VTU = """<?xml version="1.0"?>
       <Cells>
         <DataArray type="Int32" Name="connectivity" format="ascii">0 1 2 3</DataArray>
         <DataArray type="Int32" Name="offsets" format="ascii">4</DataArray>
-        <DataArray type="Int32" Name="types" format="ascii">8</DataArray>
+        <DataArray type="Int32" Name="types" format="ascii">9</DataArray>
       </Cells>
       <PointData>
         <DataArray type="Float64" Name="P" NumberOfComponents="1" format="ascii">
