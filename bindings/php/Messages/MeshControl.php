@@ -54,7 +54,7 @@ class MeshControl extends \Google\Protobuf\Internal\Message
      */
     protected $bounds = null;
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 11;</code>
      */
@@ -127,7 +127,7 @@ class MeshControl extends \Google\Protobuf\Internal\Message
      *     @type float $node_radius
      *     @type \Messages\Extrema $bounds
      *     @type int $length_units
-     *           0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     *           0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *     @type bool $interior
      *     @type bool $exterior
      *     @type bool $shell
@@ -380,7 +380,7 @@ class MeshControl extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 11;</code>
      * @return int
@@ -391,7 +391,7 @@ class MeshControl extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 11;</code>
      * @param int $var

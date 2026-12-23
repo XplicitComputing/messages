@@ -1040,7 +1040,7 @@ namespace Messages {
     public const int LengthUnitsFieldNumber = 8;
     private uint lengthUnits_;
     /// <summary>
-    /// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    /// 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1661,7 +1661,7 @@ namespace Messages {
     public const int LengthUnitsFieldNumber = 11;
     private uint lengthUnits_;
     /// <summary>
-    /// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    /// 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2554,7 +2554,7 @@ namespace Messages {
     public const int LengthUnitsFieldNumber = 8;
     private uint lengthUnits_;
     /// <summary>
-    /// 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+    /// 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2981,7 +2981,7 @@ namespace Messages {
     public const int InfoFieldNumber = 7;
     private string info_ = "";
     /// <summary>
-    /// as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+    /// 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]

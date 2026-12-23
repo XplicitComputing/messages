@@ -186,7 +186,7 @@ class Meta extends \Google\Protobuf\Internal\Message
      */
     protected $length_units = 0;
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)     // as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 geometric_length_units = 41;</code>
      */
@@ -249,7 +249,7 @@ class Meta extends \Google\Protobuf\Internal\Message
      *     @type int $length_units
      *          reserved
      *     @type int $geometric_length_units
-     *           0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)     // as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7
+     *           0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * }
      */
     public function __construct($data = NULL) {
@@ -1146,7 +1146,7 @@ class Meta extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)     // as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 geometric_length_units = 41;</code>
      * @return int
@@ -1157,7 +1157,7 @@ class Meta extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)     // as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 geometric_length_units = 41;</code>
      * @param int $var

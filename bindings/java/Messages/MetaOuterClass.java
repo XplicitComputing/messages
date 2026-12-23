@@ -24,6 +24,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 mode = 1;</code>
+     * @return The mode.
      */
     int getMode();
 
@@ -33,6 +34,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 style = 2;</code>
+     * @return The style.
      */
     int getStyle();
 
@@ -42,6 +44,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @return A list containing the color.
      */
     java.util.List<java.lang.Float> getColorList();
     /**
@@ -50,6 +53,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @return The count of color.
      */
     int getColorCount();
     /**
@@ -58,21 +62,26 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @param index The index of the element to return.
+     * @return The color at the given index.
      */
     float getColor(int index);
 
     /**
      * <code>float alpha = 5;</code>
+     * @return The alpha.
      */
     float getAlpha();
 
     /**
      * <code>float point_width = 6;</code>
+     * @return The pointWidth.
      */
     float getPointWidth();
 
     /**
      * <code>float line_width = 7;</code>
+     * @return The lineWidth.
      */
     float getLineWidth();
 
@@ -82,13 +91,14 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>bool visible = 10;</code>
+     * @return The visible.
      */
     boolean getVisible();
   }
   /**
    * Protobuf type {@code Messages.GraphicsControl}
    */
-  public  static final class GraphicsControl extends
+  public static final class GraphicsControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.GraphicsControl)
       GraphicsControlOrBuilder {
@@ -113,98 +123,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private GraphicsControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              mode_ = input.readUInt32();
-              break;
-            }
-            case 16: {
-
-              style_ = input.readUInt32();
-              break;
-            }
-            case 37: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                color_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              color_.addFloat(input.readFloat());
-              break;
-            }
-            case 34: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                color_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                color_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 45: {
-
-              alpha_ = input.readFloat();
-              break;
-            }
-            case 53: {
-
-              pointWidth_ = input.readFloat();
-              break;
-            }
-            case 61: {
-
-              lineWidth_ = input.readFloat();
-              break;
-            }
-            case 80: {
-
-              visible_ = input.readBool();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          color_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_GraphicsControl_descriptor;
@@ -226,7 +144,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 mode = 1;</code>
+     * @return The mode.
      */
+    @java.lang.Override
     public int getMode() {
       return mode_;
     }
@@ -239,7 +159,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 style = 2;</code>
+     * @return The style.
      */
+    @java.lang.Override
     public int getStyle() {
       return style_;
     }
@@ -252,7 +174,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @return A list containing the color.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getColorList() {
       return color_;
@@ -263,6 +187,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @return The count of color.
      */
     public int getColorCount() {
       return color_.size();
@@ -273,6 +198,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float color = 4;</code>
+     * @param index The index of the element to return.
+     * @return The color at the given index.
      */
     public float getColor(int index) {
       return color_.getFloat(index);
@@ -283,7 +210,9 @@ public final class MetaOuterClass {
     private float alpha_;
     /**
      * <code>float alpha = 5;</code>
+     * @return The alpha.
      */
+    @java.lang.Override
     public float getAlpha() {
       return alpha_;
     }
@@ -292,7 +221,9 @@ public final class MetaOuterClass {
     private float pointWidth_;
     /**
      * <code>float point_width = 6;</code>
+     * @return The pointWidth.
      */
+    @java.lang.Override
     public float getPointWidth() {
       return pointWidth_;
     }
@@ -301,7 +232,9 @@ public final class MetaOuterClass {
     private float lineWidth_;
     /**
      * <code>float line_width = 7;</code>
+     * @return The lineWidth.
      */
+    @java.lang.Override
     public float getLineWidth() {
       return lineWidth_;
     }
@@ -314,7 +247,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>bool visible = 10;</code>
+     * @return The visible.
      */
+    @java.lang.Override
     public boolean getVisible() {
       return visible_;
     }
@@ -347,19 +282,19 @@ public final class MetaOuterClass {
       for (int i = 0; i < color_.size(); i++) {
         output.writeFloatNoTag(color_.getFloat(i));
       }
-      if (alpha_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(alpha_) != 0) {
         output.writeFloat(5, alpha_);
       }
-      if (pointWidth_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(pointWidth_) != 0) {
         output.writeFloat(6, pointWidth_);
       }
-      if (lineWidth_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(lineWidth_) != 0) {
         output.writeFloat(7, lineWidth_);
       }
       if (visible_ != false) {
         output.writeBool(10, visible_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -387,15 +322,15 @@ public final class MetaOuterClass {
         }
         colorMemoizedSerializedSize = dataSize;
       }
-      if (alpha_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(alpha_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(5, alpha_);
       }
-      if (pointWidth_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(pointWidth_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(6, pointWidth_);
       }
-      if (lineWidth_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(lineWidth_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(7, lineWidth_);
       }
@@ -403,7 +338,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(10, visible_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -435,7 +370,7 @@ public final class MetaOuterClass {
               other.getLineWidth())) return false;
       if (getVisible()
           != other.getVisible()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -466,7 +401,7 @@ public final class MetaOuterClass {
       hash = (37 * hash) + VISIBLE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getVisible());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -583,18 +518,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.GraphicsControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -727,7 +657,7 @@ public final class MetaOuterClass {
         if (other.getVisible() != false) {
           setVisible(other.getVisible());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -742,17 +672,76 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.GraphicsControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                mode_ = input.readUInt32();
+
+                break;
+              } // case 8
+              case 16: {
+                style_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 37: {
+                float v = input.readFloat();
+                ensureColorIsMutable();
+                color_.addFloat(v);
+                break;
+              } // case 37
+              case 34: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureColorIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  color_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 34
+              case 45: {
+                alpha_ = input.readFloat();
+
+                break;
+              } // case 45
+              case 53: {
+                pointWidth_ = input.readFloat();
+
+                break;
+              } // case 53
+              case 61: {
+                lineWidth_ = input.readFloat();
+
+                break;
+              } // case 61
+              case 80: {
+                visible_ = input.readBool();
+
+                break;
+              } // case 80
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.GraphicsControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -764,7 +753,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 mode = 1;</code>
+       * @return The mode.
        */
+      @java.lang.Override
       public int getMode() {
         return mode_;
       }
@@ -774,6 +765,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 mode = 1;</code>
+       * @param value The mode to set.
+       * @return This builder for chaining.
        */
       public Builder setMode(int value) {
         
@@ -787,6 +780,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 mode = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMode() {
         
@@ -802,7 +796,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 style = 2;</code>
+       * @return The style.
        */
+      @java.lang.Override
       public int getStyle() {
         return style_;
       }
@@ -812,6 +808,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 style = 2;</code>
+       * @param value The style to set.
+       * @return This builder for chaining.
        */
       public Builder setStyle(int value) {
         
@@ -825,6 +823,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 style = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearStyle() {
         
@@ -846,6 +845,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @return A list containing the color.
        */
       public java.util.List<java.lang.Float>
           getColorList() {
@@ -858,6 +858,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @return The count of color.
        */
       public int getColorCount() {
         return color_.size();
@@ -868,6 +869,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @param index The index of the element to return.
+       * @return The color at the given index.
        */
       public float getColor(int index) {
         return color_.getFloat(index);
@@ -878,6 +881,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @param index The index to set the value at.
+       * @param value The color to set.
+       * @return This builder for chaining.
        */
       public Builder setColor(
           int index, float value) {
@@ -892,6 +898,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @param value The color to add.
+       * @return This builder for chaining.
        */
       public Builder addColor(float value) {
         ensureColorIsMutable();
@@ -905,6 +913,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @param values The color to add.
+       * @return This builder for chaining.
        */
       public Builder addAllColor(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -920,6 +930,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float color = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearColor() {
         color_ = emptyFloatList();
@@ -931,12 +942,16 @@ public final class MetaOuterClass {
       private float alpha_ ;
       /**
        * <code>float alpha = 5;</code>
+       * @return The alpha.
        */
+      @java.lang.Override
       public float getAlpha() {
         return alpha_;
       }
       /**
        * <code>float alpha = 5;</code>
+       * @param value The alpha to set.
+       * @return This builder for chaining.
        */
       public Builder setAlpha(float value) {
         
@@ -946,6 +961,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float alpha = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAlpha() {
         
@@ -957,12 +973,16 @@ public final class MetaOuterClass {
       private float pointWidth_ ;
       /**
        * <code>float point_width = 6;</code>
+       * @return The pointWidth.
        */
+      @java.lang.Override
       public float getPointWidth() {
         return pointWidth_;
       }
       /**
        * <code>float point_width = 6;</code>
+       * @param value The pointWidth to set.
+       * @return This builder for chaining.
        */
       public Builder setPointWidth(float value) {
         
@@ -972,6 +992,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float point_width = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPointWidth() {
         
@@ -983,12 +1004,16 @@ public final class MetaOuterClass {
       private float lineWidth_ ;
       /**
        * <code>float line_width = 7;</code>
+       * @return The lineWidth.
        */
+      @java.lang.Override
       public float getLineWidth() {
         return lineWidth_;
       }
       /**
        * <code>float line_width = 7;</code>
+       * @param value The lineWidth to set.
+       * @return This builder for chaining.
        */
       public Builder setLineWidth(float value) {
         
@@ -998,6 +1023,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float line_width = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLineWidth() {
         
@@ -1013,7 +1039,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool visible = 10;</code>
+       * @return The visible.
        */
+      @java.lang.Override
       public boolean getVisible() {
         return visible_;
       }
@@ -1023,6 +1051,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool visible = 10;</code>
+       * @param value The visible to set.
+       * @return This builder for chaining.
        */
       public Builder setVisible(boolean value) {
         
@@ -1036,6 +1066,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool visible = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearVisible() {
         
@@ -1076,7 +1107,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GraphicsControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -1102,41 +1144,49 @@ public final class MetaOuterClass {
 
     /**
      * <code>string property_key = 1;</code>
+     * @return The propertyKey.
      */
     java.lang.String getPropertyKey();
     /**
      * <code>string property_key = 1;</code>
+     * @return The bytes for propertyKey.
      */
     com.google.protobuf.ByteString
         getPropertyKeyBytes();
 
     /**
      * <code>uint32 color_map = 2;</code>
+     * @return The colorMap.
      */
     int getColorMap();
 
     /**
      * <code>uint32 component = 3;</code>
+     * @return The component.
      */
     int getComponent();
 
     /**
      * <code>bool auto_range = 4;</code>
+     * @return The autoRange.
      */
     boolean getAutoRange();
 
     /**
      * <code>bool use_default_key = 5;</code>
+     * @return The useDefaultKey.
      */
     boolean getUseDefaultKey();
 
     /**
      * <code>bool color_out_of_range = 6;</code>
+     * @return The colorOutOfRange.
      */
     boolean getColorOutOfRange();
 
     /**
      * <code>bool use_magnitude = 7;</code>
+     * @return The useMagnitude.
      */
     boolean getUseMagnitude();
 
@@ -1145,6 +1195,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>float displacement_multiplier = 9;</code>
+     * @return The displacementMultiplier.
      */
     float getDisplacementMultiplier();
 
@@ -1154,6 +1205,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @return A list containing the range.
      */
     java.util.List<java.lang.Float> getRangeList();
     /**
@@ -1162,6 +1214,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @return The count of range.
      */
     int getRangeCount();
     /**
@@ -1170,13 +1223,15 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @param index The index of the element to return.
+     * @return The range at the given index.
      */
     float getRange(int index);
   }
   /**
    * Protobuf type {@code Messages.Representation}
    */
-  public  static final class Representation extends
+  public static final class Representation extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Representation)
       RepresentationOrBuilder {
@@ -1202,109 +1257,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Representation(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              propertyKey_ = s;
-              break;
-            }
-            case 16: {
-
-              colorMap_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              component_ = input.readUInt32();
-              break;
-            }
-            case 32: {
-
-              autoRange_ = input.readBool();
-              break;
-            }
-            case 40: {
-
-              useDefaultKey_ = input.readBool();
-              break;
-            }
-            case 48: {
-
-              colorOutOfRange_ = input.readBool();
-              break;
-            }
-            case 56: {
-
-              useMagnitude_ = input.readBool();
-              break;
-            }
-            case 77: {
-
-              displacementMultiplier_ = input.readFloat();
-              break;
-            }
-            case 85: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                range_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              range_.addFloat(input.readFloat());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                range_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                range_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          range_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_Representation_descriptor;
@@ -1322,7 +1274,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object propertyKey_;
     /**
      * <code>string property_key = 1;</code>
+     * @return The propertyKey.
      */
+    @java.lang.Override
     public java.lang.String getPropertyKey() {
       java.lang.Object ref = propertyKey_;
       if (ref instanceof java.lang.String) {
@@ -1337,7 +1291,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string property_key = 1;</code>
+     * @return The bytes for propertyKey.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getPropertyKeyBytes() {
       java.lang.Object ref = propertyKey_;
@@ -1356,7 +1312,9 @@ public final class MetaOuterClass {
     private int colorMap_;
     /**
      * <code>uint32 color_map = 2;</code>
+     * @return The colorMap.
      */
+    @java.lang.Override
     public int getColorMap() {
       return colorMap_;
     }
@@ -1365,7 +1323,9 @@ public final class MetaOuterClass {
     private int component_;
     /**
      * <code>uint32 component = 3;</code>
+     * @return The component.
      */
+    @java.lang.Override
     public int getComponent() {
       return component_;
     }
@@ -1374,7 +1334,9 @@ public final class MetaOuterClass {
     private boolean autoRange_;
     /**
      * <code>bool auto_range = 4;</code>
+     * @return The autoRange.
      */
+    @java.lang.Override
     public boolean getAutoRange() {
       return autoRange_;
     }
@@ -1383,7 +1345,9 @@ public final class MetaOuterClass {
     private boolean useDefaultKey_;
     /**
      * <code>bool use_default_key = 5;</code>
+     * @return The useDefaultKey.
      */
+    @java.lang.Override
     public boolean getUseDefaultKey() {
       return useDefaultKey_;
     }
@@ -1392,7 +1356,9 @@ public final class MetaOuterClass {
     private boolean colorOutOfRange_;
     /**
      * <code>bool color_out_of_range = 6;</code>
+     * @return The colorOutOfRange.
      */
+    @java.lang.Override
     public boolean getColorOutOfRange() {
       return colorOutOfRange_;
     }
@@ -1401,7 +1367,9 @@ public final class MetaOuterClass {
     private boolean useMagnitude_;
     /**
      * <code>bool use_magnitude = 7;</code>
+     * @return The useMagnitude.
      */
+    @java.lang.Override
     public boolean getUseMagnitude() {
       return useMagnitude_;
     }
@@ -1413,7 +1381,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>float displacement_multiplier = 9;</code>
+     * @return The displacementMultiplier.
      */
+    @java.lang.Override
     public float getDisplacementMultiplier() {
       return displacementMultiplier_;
     }
@@ -1426,7 +1396,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @return A list containing the range.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getRangeList() {
       return range_;
@@ -1437,6 +1409,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @return The count of range.
      */
     public int getRangeCount() {
       return range_.size();
@@ -1447,6 +1420,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float range = 10;</code>
+     * @param index The index of the element to return.
+     * @return The range at the given index.
      */
     public float getRange(int index) {
       return range_.getFloat(index);
@@ -1468,7 +1443,7 @@ public final class MetaOuterClass {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getPropertyKeyBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(propertyKey_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, propertyKey_);
       }
       if (colorMap_ != 0) {
@@ -1489,7 +1464,7 @@ public final class MetaOuterClass {
       if (useMagnitude_ != false) {
         output.writeBool(7, useMagnitude_);
       }
-      if (displacementMultiplier_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(displacementMultiplier_) != 0) {
         output.writeFloat(9, displacementMultiplier_);
       }
       if (getRangeList().size() > 0) {
@@ -1499,7 +1474,7 @@ public final class MetaOuterClass {
       for (int i = 0; i < range_.size(); i++) {
         output.writeFloatNoTag(range_.getFloat(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -1508,7 +1483,7 @@ public final class MetaOuterClass {
       if (size != -1) return size;
 
       size = 0;
-      if (!getPropertyKeyBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(propertyKey_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, propertyKey_);
       }
       if (colorMap_ != 0) {
@@ -1535,7 +1510,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(7, useMagnitude_);
       }
-      if (displacementMultiplier_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(displacementMultiplier_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(9, displacementMultiplier_);
       }
@@ -1550,7 +1525,7 @@ public final class MetaOuterClass {
         }
         rangeMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -1584,7 +1559,7 @@ public final class MetaOuterClass {
               other.getDisplacementMultiplier())) return false;
       if (!getRangeList()
           .equals(other.getRangeList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -1620,7 +1595,7 @@ public final class MetaOuterClass {
         hash = (37 * hash) + RANGE_FIELD_NUMBER;
         hash = (53 * hash) + getRangeList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1737,18 +1712,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.Representation.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -1894,7 +1864,7 @@ public final class MetaOuterClass {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -1909,17 +1879,86 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.Representation parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                propertyKey_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                colorMap_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                component_ = input.readUInt32();
+
+                break;
+              } // case 24
+              case 32: {
+                autoRange_ = input.readBool();
+
+                break;
+              } // case 32
+              case 40: {
+                useDefaultKey_ = input.readBool();
+
+                break;
+              } // case 40
+              case 48: {
+                colorOutOfRange_ = input.readBool();
+
+                break;
+              } // case 48
+              case 56: {
+                useMagnitude_ = input.readBool();
+
+                break;
+              } // case 56
+              case 77: {
+                displacementMultiplier_ = input.readFloat();
+
+                break;
+              } // case 77
+              case 85: {
+                float v = input.readFloat();
+                ensureRangeIsMutable();
+                range_.addFloat(v);
+                break;
+              } // case 85
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureRangeIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  range_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.Representation) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -1927,6 +1966,7 @@ public final class MetaOuterClass {
       private java.lang.Object propertyKey_ = "";
       /**
        * <code>string property_key = 1;</code>
+       * @return The propertyKey.
        */
       public java.lang.String getPropertyKey() {
         java.lang.Object ref = propertyKey_;
@@ -1942,6 +1982,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string property_key = 1;</code>
+       * @return The bytes for propertyKey.
        */
       public com.google.protobuf.ByteString
           getPropertyKeyBytes() {
@@ -1958,6 +1999,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string property_key = 1;</code>
+       * @param value The propertyKey to set.
+       * @return This builder for chaining.
        */
       public Builder setPropertyKey(
           java.lang.String value) {
@@ -1971,6 +2014,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string property_key = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPropertyKey() {
         
@@ -1980,6 +2024,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string property_key = 1;</code>
+       * @param value The bytes for propertyKey to set.
+       * @return This builder for chaining.
        */
       public Builder setPropertyKeyBytes(
           com.google.protobuf.ByteString value) {
@@ -1996,12 +2042,16 @@ public final class MetaOuterClass {
       private int colorMap_ ;
       /**
        * <code>uint32 color_map = 2;</code>
+       * @return The colorMap.
        */
+      @java.lang.Override
       public int getColorMap() {
         return colorMap_;
       }
       /**
        * <code>uint32 color_map = 2;</code>
+       * @param value The colorMap to set.
+       * @return This builder for chaining.
        */
       public Builder setColorMap(int value) {
         
@@ -2011,6 +2061,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>uint32 color_map = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearColorMap() {
         
@@ -2022,12 +2073,16 @@ public final class MetaOuterClass {
       private int component_ ;
       /**
        * <code>uint32 component = 3;</code>
+       * @return The component.
        */
+      @java.lang.Override
       public int getComponent() {
         return component_;
       }
       /**
        * <code>uint32 component = 3;</code>
+       * @param value The component to set.
+       * @return This builder for chaining.
        */
       public Builder setComponent(int value) {
         
@@ -2037,6 +2092,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>uint32 component = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComponent() {
         
@@ -2048,12 +2104,16 @@ public final class MetaOuterClass {
       private boolean autoRange_ ;
       /**
        * <code>bool auto_range = 4;</code>
+       * @return The autoRange.
        */
+      @java.lang.Override
       public boolean getAutoRange() {
         return autoRange_;
       }
       /**
        * <code>bool auto_range = 4;</code>
+       * @param value The autoRange to set.
+       * @return This builder for chaining.
        */
       public Builder setAutoRange(boolean value) {
         
@@ -2063,6 +2123,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool auto_range = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAutoRange() {
         
@@ -2074,12 +2135,16 @@ public final class MetaOuterClass {
       private boolean useDefaultKey_ ;
       /**
        * <code>bool use_default_key = 5;</code>
+       * @return The useDefaultKey.
        */
+      @java.lang.Override
       public boolean getUseDefaultKey() {
         return useDefaultKey_;
       }
       /**
        * <code>bool use_default_key = 5;</code>
+       * @param value The useDefaultKey to set.
+       * @return This builder for chaining.
        */
       public Builder setUseDefaultKey(boolean value) {
         
@@ -2089,6 +2154,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool use_default_key = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUseDefaultKey() {
         
@@ -2100,12 +2166,16 @@ public final class MetaOuterClass {
       private boolean colorOutOfRange_ ;
       /**
        * <code>bool color_out_of_range = 6;</code>
+       * @return The colorOutOfRange.
        */
+      @java.lang.Override
       public boolean getColorOutOfRange() {
         return colorOutOfRange_;
       }
       /**
        * <code>bool color_out_of_range = 6;</code>
+       * @param value The colorOutOfRange to set.
+       * @return This builder for chaining.
        */
       public Builder setColorOutOfRange(boolean value) {
         
@@ -2115,6 +2185,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool color_out_of_range = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearColorOutOfRange() {
         
@@ -2126,12 +2197,16 @@ public final class MetaOuterClass {
       private boolean useMagnitude_ ;
       /**
        * <code>bool use_magnitude = 7;</code>
+       * @return The useMagnitude.
        */
+      @java.lang.Override
       public boolean getUseMagnitude() {
         return useMagnitude_;
       }
       /**
        * <code>bool use_magnitude = 7;</code>
+       * @param value The useMagnitude to set.
+       * @return This builder for chaining.
        */
       public Builder setUseMagnitude(boolean value) {
         
@@ -2141,6 +2216,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool use_magnitude = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUseMagnitude() {
         
@@ -2155,7 +2231,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float displacement_multiplier = 9;</code>
+       * @return The displacementMultiplier.
        */
+      @java.lang.Override
       public float getDisplacementMultiplier() {
         return displacementMultiplier_;
       }
@@ -2164,6 +2242,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float displacement_multiplier = 9;</code>
+       * @param value The displacementMultiplier to set.
+       * @return This builder for chaining.
        */
       public Builder setDisplacementMultiplier(float value) {
         
@@ -2176,6 +2256,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float displacement_multiplier = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDisplacementMultiplier() {
         
@@ -2197,6 +2278,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @return A list containing the range.
        */
       public java.util.List<java.lang.Float>
           getRangeList() {
@@ -2209,6 +2291,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @return The count of range.
        */
       public int getRangeCount() {
         return range_.size();
@@ -2219,6 +2302,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @param index The index of the element to return.
+       * @return The range at the given index.
        */
       public float getRange(int index) {
         return range_.getFloat(index);
@@ -2229,6 +2314,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @param index The index to set the value at.
+       * @param value The range to set.
+       * @return This builder for chaining.
        */
       public Builder setRange(
           int index, float value) {
@@ -2243,6 +2331,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @param value The range to add.
+       * @return This builder for chaining.
        */
       public Builder addRange(float value) {
         ensureRangeIsMutable();
@@ -2256,6 +2346,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @param values The range to add.
+       * @return This builder for chaining.
        */
       public Builder addAllRange(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -2271,6 +2363,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float range = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearRange() {
         range_ = emptyFloatList();
@@ -2311,7 +2404,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Representation(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -2337,10 +2441,12 @@ public final class MetaOuterClass {
 
     /**
      * <code>.Messages.Zone region = 1;</code>
+     * @return Whether the region field is set.
      */
     boolean hasRegion();
     /**
      * <code>.Messages.Zone region = 1;</code>
+     * @return The region.
      */
     Messages.Spatial.Zone getRegion();
     /**
@@ -2350,10 +2456,12 @@ public final class MetaOuterClass {
 
     /**
      * <code>.Messages.GraphicsControl control = 2;</code>
+     * @return Whether the control field is set.
      */
     boolean hasControl();
     /**
      * <code>.Messages.GraphicsControl control = 2;</code>
+     * @return The control.
      */
     Messages.MetaOuterClass.GraphicsControl getControl();
     /**
@@ -2363,10 +2471,12 @@ public final class MetaOuterClass {
 
     /**
      * <code>.Messages.Representation representation = 3;</code>
+     * @return Whether the representation field is set.
      */
     boolean hasRepresentation();
     /**
      * <code>.Messages.Representation representation = 3;</code>
+     * @return The representation.
      */
     Messages.MetaOuterClass.Representation getRepresentation();
     /**
@@ -2380,6 +2490,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @return A list containing the points.
      */
     java.util.List<java.lang.Integer> getPointsList();
     /**
@@ -2388,6 +2499,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @return The count of points.
      */
     int getPointsCount();
     /**
@@ -2396,32 +2508,42 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @param index The index of the element to return.
+     * @return The points at the given index.
      */
     int getPoints(int index);
 
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @return A list containing the lines.
      */
     java.util.List<java.lang.Integer> getLinesList();
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @return The count of lines.
      */
     int getLinesCount();
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @param index The index of the element to return.
+     * @return The lines at the given index.
      */
     int getLines(int index);
 
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @return A list containing the triangles.
      */
     java.util.List<java.lang.Integer> getTrianglesList();
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @return The count of triangles.
      */
     int getTrianglesCount();
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @param index The index of the element to return.
+     * @return The triangles at the given index.
      */
     int getTriangles(int index);
 
@@ -2431,6 +2553,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @return A list containing the indicesPerElement.
      */
     java.util.List<java.lang.Integer> getIndicesPerElementList();
     /**
@@ -2439,6 +2562,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @return The count of indicesPerElement.
      */
     int getIndicesPerElementCount();
     /**
@@ -2447,6 +2571,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @param index The index of the element to return.
+     * @return The indicesPerElement at the given index.
      */
     int getIndicesPerElement(int index);
 
@@ -2456,6 +2582,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @return A list containing the elementsToIndices.
      */
     java.util.List<java.lang.Integer> getElementsToIndicesList();
     /**
@@ -2464,6 +2591,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @return The count of elementsToIndices.
      */
     int getElementsToIndicesCount();
     /**
@@ -2472,6 +2600,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @param index The index of the element to return.
+     * @return The elementsToIndices at the given index.
      */
     int getElementsToIndices(int index);
 
@@ -2481,6 +2611,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @return A list containing the indicesToElements.
      */
     java.util.List<java.lang.Integer> getIndicesToElementsList();
     /**
@@ -2489,6 +2620,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @return The count of indicesToElements.
      */
     int getIndicesToElementsCount();
     /**
@@ -2497,6 +2629,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @param index The index of the element to return.
+     * @return The indicesToElements at the given index.
      */
     int getIndicesToElements(int index);
 
@@ -2547,7 +2681,7 @@ public final class MetaOuterClass {
   /**
    * Protobuf type {@code Messages.Visual}
    */
-  public  static final class Visual extends
+  public static final class Visual extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Visual)
       VisualOrBuilder {
@@ -2578,239 +2712,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Visual(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              Messages.Spatial.Zone.Builder subBuilder = null;
-              if (region_ != null) {
-                subBuilder = region_.toBuilder();
-              }
-              region_ = input.readMessage(Messages.Spatial.Zone.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(region_);
-                region_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 18: {
-              Messages.MetaOuterClass.GraphicsControl.Builder subBuilder = null;
-              if (control_ != null) {
-                subBuilder = control_.toBuilder();
-              }
-              control_ = input.readMessage(Messages.MetaOuterClass.GraphicsControl.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(control_);
-                control_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 26: {
-              Messages.MetaOuterClass.Representation.Builder subBuilder = null;
-              if (representation_ != null) {
-                subBuilder = representation_.toBuilder();
-              }
-              representation_ = input.readMessage(Messages.MetaOuterClass.Representation.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(representation_);
-                representation_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 40: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                points_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              points_.addInt(input.readUInt32());
-              break;
-            }
-            case 42: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                points_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                points_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 48: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                lines_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              lines_.addInt(input.readUInt32());
-              break;
-            }
-            case 50: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                lines_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                lines_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 56: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                triangles_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              triangles_.addInt(input.readUInt32());
-              break;
-            }
-            case 58: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                triangles_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                triangles_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 64: {
-              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
-                indicesPerElement_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              indicesPerElement_.addInt(input.readUInt32());
-              break;
-            }
-            case 66: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000008) != 0) && input.getBytesUntilLimit() > 0) {
-                indicesPerElement_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                indicesPerElement_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 72: {
-              if (!((mutable_bitField0_ & 0x00000010) != 0)) {
-                elementsToIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              elementsToIndices_.addInt(input.readUInt32());
-              break;
-            }
-            case 74: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000010) != 0) && input.getBytesUntilLimit() > 0) {
-                elementsToIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementsToIndices_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 80: {
-              if (!((mutable_bitField0_ & 0x00000020) != 0)) {
-                indicesToElements_ = newIntList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              indicesToElements_.addInt(input.readUInt32());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000020) != 0) && input.getBytesUntilLimit() > 0) {
-                indicesToElements_ = newIntList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                indicesToElements_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 122: {
-              if (!((mutable_bitField0_ & 0x00000040) != 0)) {
-                extras_ = new java.util.ArrayList<Messages.Vector.Vector32>();
-                mutable_bitField0_ |= 0x00000040;
-              }
-              extras_.add(
-                  input.readMessage(Messages.Vector.Vector32.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          points_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          lines_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          triangles_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000008) != 0)) {
-          indicesPerElement_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000010) != 0)) {
-          elementsToIndices_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000020) != 0)) {
-          indicesToElements_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000040) != 0)) {
-          extras_ = java.util.Collections.unmodifiableList(extras_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_Visual_descriptor;
@@ -2828,19 +2729,24 @@ public final class MetaOuterClass {
     private Messages.Spatial.Zone region_;
     /**
      * <code>.Messages.Zone region = 1;</code>
+     * @return Whether the region field is set.
      */
+    @java.lang.Override
     public boolean hasRegion() {
       return region_ != null;
     }
     /**
      * <code>.Messages.Zone region = 1;</code>
+     * @return The region.
      */
+    @java.lang.Override
     public Messages.Spatial.Zone getRegion() {
       return region_ == null ? Messages.Spatial.Zone.getDefaultInstance() : region_;
     }
     /**
      * <code>.Messages.Zone region = 1;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.ZoneOrBuilder getRegionOrBuilder() {
       return getRegion();
     }
@@ -2849,19 +2755,24 @@ public final class MetaOuterClass {
     private Messages.MetaOuterClass.GraphicsControl control_;
     /**
      * <code>.Messages.GraphicsControl control = 2;</code>
+     * @return Whether the control field is set.
      */
+    @java.lang.Override
     public boolean hasControl() {
       return control_ != null;
     }
     /**
      * <code>.Messages.GraphicsControl control = 2;</code>
+     * @return The control.
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.GraphicsControl getControl() {
       return control_ == null ? Messages.MetaOuterClass.GraphicsControl.getDefaultInstance() : control_;
     }
     /**
      * <code>.Messages.GraphicsControl control = 2;</code>
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.GraphicsControlOrBuilder getControlOrBuilder() {
       return getControl();
     }
@@ -2870,19 +2781,24 @@ public final class MetaOuterClass {
     private Messages.MetaOuterClass.Representation representation_;
     /**
      * <code>.Messages.Representation representation = 3;</code>
+     * @return Whether the representation field is set.
      */
+    @java.lang.Override
     public boolean hasRepresentation() {
       return representation_ != null;
     }
     /**
      * <code>.Messages.Representation representation = 3;</code>
+     * @return The representation.
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.Representation getRepresentation() {
       return representation_ == null ? Messages.MetaOuterClass.Representation.getDefaultInstance() : representation_;
     }
     /**
      * <code>.Messages.Representation representation = 3;</code>
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.RepresentationOrBuilder getRepresentationOrBuilder() {
       return getRepresentation();
     }
@@ -2895,7 +2811,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @return A list containing the points.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getPointsList() {
       return points_;
@@ -2906,6 +2824,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @return The count of points.
      */
     public int getPointsCount() {
       return points_.size();
@@ -2916,6 +2835,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 points = 5;</code>
+     * @param index The index of the element to return.
+     * @return The points at the given index.
      */
     public int getPoints(int index) {
       return points_.getInt(index);
@@ -2926,19 +2847,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.IntList lines_;
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @return A list containing the lines.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getLinesList() {
       return lines_;
     }
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @return The count of lines.
      */
     public int getLinesCount() {
       return lines_.size();
     }
     /**
      * <code>repeated uint32 lines = 6;</code>
+     * @param index The index of the element to return.
+     * @return The lines at the given index.
      */
     public int getLines(int index) {
       return lines_.getInt(index);
@@ -2949,19 +2875,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.IntList triangles_;
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @return A list containing the triangles.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getTrianglesList() {
       return triangles_;
     }
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @return The count of triangles.
      */
     public int getTrianglesCount() {
       return triangles_.size();
     }
     /**
      * <code>repeated uint32 triangles = 7;</code>
+     * @param index The index of the element to return.
+     * @return The triangles at the given index.
      */
     public int getTriangles(int index) {
       return triangles_.getInt(index);
@@ -2976,7 +2907,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @return A list containing the indicesPerElement.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getIndicesPerElementList() {
       return indicesPerElement_;
@@ -2987,6 +2920,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @return The count of indicesPerElement.
      */
     public int getIndicesPerElementCount() {
       return indicesPerElement_.size();
@@ -2997,6 +2931,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_per_element = 8;</code>
+     * @param index The index of the element to return.
+     * @return The indicesPerElement at the given index.
      */
     public int getIndicesPerElement(int index) {
       return indicesPerElement_.getInt(index);
@@ -3011,7 +2947,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @return A list containing the elementsToIndices.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getElementsToIndicesList() {
       return elementsToIndices_;
@@ -3022,6 +2960,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @return The count of elementsToIndices.
      */
     public int getElementsToIndicesCount() {
       return elementsToIndices_.size();
@@ -3032,6 +2971,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 elements_to_indices = 9;</code>
+     * @param index The index of the element to return.
+     * @return The elementsToIndices at the given index.
      */
     public int getElementsToIndices(int index) {
       return elementsToIndices_.getInt(index);
@@ -3046,7 +2987,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @return A list containing the indicesToElements.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getIndicesToElementsList() {
       return indicesToElements_;
@@ -3057,6 +3000,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @return The count of indicesToElements.
      */
     public int getIndicesToElementsCount() {
       return indicesToElements_.size();
@@ -3067,6 +3011,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated uint32 indices_to_elements = 10;</code>
+     * @param index The index of the element to return.
+     * @return The indicesToElements at the given index.
      */
     public int getIndicesToElements(int index) {
       return indicesToElements_.getInt(index);
@@ -3082,6 +3028,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Vector32 extras = 15;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.Vector32> getExtrasList() {
       return extras_;
     }
@@ -3092,6 +3039,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Vector32 extras = 15;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.Vector32OrBuilder> 
         getExtrasOrBuilderList() {
       return extras_;
@@ -3103,6 +3051,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Vector32 extras = 15;</code>
      */
+    @java.lang.Override
     public int getExtrasCount() {
       return extras_.size();
     }
@@ -3113,6 +3062,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Vector32 extras = 15;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Vector32 getExtras(int index) {
       return extras_.get(index);
     }
@@ -3123,6 +3073,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Vector32 extras = 15;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Vector32OrBuilder getExtrasOrBuilder(
         int index) {
       return extras_.get(index);
@@ -3197,7 +3148,7 @@ public final class MetaOuterClass {
       for (int i = 0; i < extras_.size(); i++) {
         output.writeMessage(15, extras_.get(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -3306,7 +3257,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(15, extras_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -3350,7 +3301,7 @@ public final class MetaOuterClass {
           .equals(other.getIndicesToElementsList())) return false;
       if (!getExtrasList()
           .equals(other.getExtrasList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -3401,7 +3352,7 @@ public final class MetaOuterClass {
         hash = (37 * hash) + EXTRAS_FIELD_NUMBER;
         hash = (53 * hash) + getExtrasList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -3518,19 +3469,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.Visual.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getExtrasFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -3567,10 +3512,11 @@ public final class MetaOuterClass {
         bitField0_ = (bitField0_ & ~0x00000020);
         if (extrasBuilder_ == null) {
           extras_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000040);
         } else {
+          extras_ = null;
           extrasBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -3795,7 +3741,7 @@ public final class MetaOuterClass {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -3810,17 +3756,160 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.Visual parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getRegionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 10
+              case 18: {
+                input.readMessage(
+                    getControlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 18
+              case 26: {
+                input.readMessage(
+                    getRepresentationFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 26
+              case 40: {
+                int v = input.readUInt32();
+                ensurePointsIsMutable();
+                points_.addInt(v);
+                break;
+              } // case 40
+              case 42: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensurePointsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  points_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 42
+              case 48: {
+                int v = input.readUInt32();
+                ensureLinesIsMutable();
+                lines_.addInt(v);
+                break;
+              } // case 48
+              case 50: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureLinesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  lines_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 50
+              case 56: {
+                int v = input.readUInt32();
+                ensureTrianglesIsMutable();
+                triangles_.addInt(v);
+                break;
+              } // case 56
+              case 58: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureTrianglesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  triangles_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 58
+              case 64: {
+                int v = input.readUInt32();
+                ensureIndicesPerElementIsMutable();
+                indicesPerElement_.addInt(v);
+                break;
+              } // case 64
+              case 66: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureIndicesPerElementIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  indicesPerElement_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 66
+              case 72: {
+                int v = input.readUInt32();
+                ensureElementsToIndicesIsMutable();
+                elementsToIndices_.addInt(v);
+                break;
+              } // case 72
+              case 74: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementsToIndicesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementsToIndices_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 74
+              case 80: {
+                int v = input.readUInt32();
+                ensureIndicesToElementsIsMutable();
+                indicesToElements_.addInt(v);
+                break;
+              } // case 80
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureIndicesToElementsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  indicesToElements_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              case 122: {
+                Messages.Vector.Vector32 m =
+                    input.readMessage(
+                        Messages.Vector.Vector32.parser(),
+                        extensionRegistry);
+                if (extrasBuilder_ == null) {
+                  ensureExtrasIsMutable();
+                  extras_.add(m);
+                } else {
+                  extrasBuilder_.addMessage(m);
+                }
+                break;
+              } // case 122
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.Visual) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -3830,12 +3919,14 @@ public final class MetaOuterClass {
           Messages.Spatial.Zone, Messages.Spatial.Zone.Builder, Messages.Spatial.ZoneOrBuilder> regionBuilder_;
       /**
        * <code>.Messages.Zone region = 1;</code>
+       * @return Whether the region field is set.
        */
       public boolean hasRegion() {
         return regionBuilder_ != null || region_ != null;
       }
       /**
        * <code>.Messages.Zone region = 1;</code>
+       * @return The region.
        */
       public Messages.Spatial.Zone getRegion() {
         if (regionBuilder_ == null) {
@@ -3947,12 +4038,14 @@ public final class MetaOuterClass {
           Messages.MetaOuterClass.GraphicsControl, Messages.MetaOuterClass.GraphicsControl.Builder, Messages.MetaOuterClass.GraphicsControlOrBuilder> controlBuilder_;
       /**
        * <code>.Messages.GraphicsControl control = 2;</code>
+       * @return Whether the control field is set.
        */
       public boolean hasControl() {
         return controlBuilder_ != null || control_ != null;
       }
       /**
        * <code>.Messages.GraphicsControl control = 2;</code>
+       * @return The control.
        */
       public Messages.MetaOuterClass.GraphicsControl getControl() {
         if (controlBuilder_ == null) {
@@ -4064,12 +4157,14 @@ public final class MetaOuterClass {
           Messages.MetaOuterClass.Representation, Messages.MetaOuterClass.Representation.Builder, Messages.MetaOuterClass.RepresentationOrBuilder> representationBuilder_;
       /**
        * <code>.Messages.Representation representation = 3;</code>
+       * @return Whether the representation field is set.
        */
       public boolean hasRepresentation() {
         return representationBuilder_ != null || representation_ != null;
       }
       /**
        * <code>.Messages.Representation representation = 3;</code>
+       * @return The representation.
        */
       public Messages.MetaOuterClass.Representation getRepresentation() {
         if (representationBuilder_ == null) {
@@ -4189,6 +4284,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @return A list containing the points.
        */
       public java.util.List<java.lang.Integer>
           getPointsList() {
@@ -4201,6 +4297,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @return The count of points.
        */
       public int getPointsCount() {
         return points_.size();
@@ -4211,6 +4308,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @param index The index of the element to return.
+       * @return The points at the given index.
        */
       public int getPoints(int index) {
         return points_.getInt(index);
@@ -4221,6 +4320,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @param index The index to set the value at.
+       * @param value The points to set.
+       * @return This builder for chaining.
        */
       public Builder setPoints(
           int index, int value) {
@@ -4235,6 +4337,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @param value The points to add.
+       * @return This builder for chaining.
        */
       public Builder addPoints(int value) {
         ensurePointsIsMutable();
@@ -4248,6 +4352,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @param values The points to add.
+       * @return This builder for chaining.
        */
       public Builder addAllPoints(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4263,6 +4369,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 points = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPoints() {
         points_ = emptyIntList();
@@ -4280,6 +4387,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @return A list containing the lines.
        */
       public java.util.List<java.lang.Integer>
           getLinesList() {
@@ -4288,18 +4396,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @return The count of lines.
        */
       public int getLinesCount() {
         return lines_.size();
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @param index The index of the element to return.
+       * @return The lines at the given index.
        */
       public int getLines(int index) {
         return lines_.getInt(index);
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @param index The index to set the value at.
+       * @param value The lines to set.
+       * @return This builder for chaining.
        */
       public Builder setLines(
           int index, int value) {
@@ -4310,6 +4424,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @param value The lines to add.
+       * @return This builder for chaining.
        */
       public Builder addLines(int value) {
         ensureLinesIsMutable();
@@ -4319,6 +4435,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @param values The lines to add.
+       * @return This builder for chaining.
        */
       public Builder addAllLines(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4330,6 +4448,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 lines = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLines() {
         lines_ = emptyIntList();
@@ -4347,6 +4466,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @return A list containing the triangles.
        */
       public java.util.List<java.lang.Integer>
           getTrianglesList() {
@@ -4355,18 +4475,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @return The count of triangles.
        */
       public int getTrianglesCount() {
         return triangles_.size();
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @param index The index of the element to return.
+       * @return The triangles at the given index.
        */
       public int getTriangles(int index) {
         return triangles_.getInt(index);
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @param index The index to set the value at.
+       * @param value The triangles to set.
+       * @return This builder for chaining.
        */
       public Builder setTriangles(
           int index, int value) {
@@ -4377,6 +4503,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @param value The triangles to add.
+       * @return This builder for chaining.
        */
       public Builder addTriangles(int value) {
         ensureTrianglesIsMutable();
@@ -4386,6 +4514,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @param values The triangles to add.
+       * @return This builder for chaining.
        */
       public Builder addAllTriangles(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4397,6 +4527,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 triangles = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTriangles() {
         triangles_ = emptyIntList();
@@ -4418,6 +4549,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @return A list containing the indicesPerElement.
        */
       public java.util.List<java.lang.Integer>
           getIndicesPerElementList() {
@@ -4430,6 +4562,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @return The count of indicesPerElement.
        */
       public int getIndicesPerElementCount() {
         return indicesPerElement_.size();
@@ -4440,6 +4573,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @param index The index of the element to return.
+       * @return The indicesPerElement at the given index.
        */
       public int getIndicesPerElement(int index) {
         return indicesPerElement_.getInt(index);
@@ -4450,6 +4585,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @param index The index to set the value at.
+       * @param value The indicesPerElement to set.
+       * @return This builder for chaining.
        */
       public Builder setIndicesPerElement(
           int index, int value) {
@@ -4464,6 +4602,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @param value The indicesPerElement to add.
+       * @return This builder for chaining.
        */
       public Builder addIndicesPerElement(int value) {
         ensureIndicesPerElementIsMutable();
@@ -4477,6 +4617,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @param values The indicesPerElement to add.
+       * @return This builder for chaining.
        */
       public Builder addAllIndicesPerElement(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4492,6 +4634,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_per_element = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIndicesPerElement() {
         indicesPerElement_ = emptyIntList();
@@ -4513,6 +4656,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @return A list containing the elementsToIndices.
        */
       public java.util.List<java.lang.Integer>
           getElementsToIndicesList() {
@@ -4525,6 +4669,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @return The count of elementsToIndices.
        */
       public int getElementsToIndicesCount() {
         return elementsToIndices_.size();
@@ -4535,6 +4680,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @param index The index of the element to return.
+       * @return The elementsToIndices at the given index.
        */
       public int getElementsToIndices(int index) {
         return elementsToIndices_.getInt(index);
@@ -4545,6 +4692,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @param index The index to set the value at.
+       * @param value The elementsToIndices to set.
+       * @return This builder for chaining.
        */
       public Builder setElementsToIndices(
           int index, int value) {
@@ -4559,6 +4709,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @param value The elementsToIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addElementsToIndices(int value) {
         ensureElementsToIndicesIsMutable();
@@ -4572,6 +4724,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @param values The elementsToIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementsToIndices(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4587,6 +4741,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 elements_to_indices = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementsToIndices() {
         elementsToIndices_ = emptyIntList();
@@ -4608,6 +4763,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @return A list containing the indicesToElements.
        */
       public java.util.List<java.lang.Integer>
           getIndicesToElementsList() {
@@ -4620,6 +4776,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @return The count of indicesToElements.
        */
       public int getIndicesToElementsCount() {
         return indicesToElements_.size();
@@ -4630,6 +4787,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @param index The index of the element to return.
+       * @return The indicesToElements at the given index.
        */
       public int getIndicesToElements(int index) {
         return indicesToElements_.getInt(index);
@@ -4640,6 +4799,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @param index The index to set the value at.
+       * @param value The indicesToElements to set.
+       * @return This builder for chaining.
        */
       public Builder setIndicesToElements(
           int index, int value) {
@@ -4654,6 +4816,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @param value The indicesToElements to add.
+       * @return This builder for chaining.
        */
       public Builder addIndicesToElements(int value) {
         ensureIndicesToElementsIsMutable();
@@ -4667,6 +4831,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @param values The indicesToElements to add.
+       * @return This builder for chaining.
        */
       public Builder addAllIndicesToElements(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4682,6 +4848,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated uint32 indices_to_elements = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIndicesToElements() {
         indicesToElements_ = emptyIntList();
@@ -5034,7 +5201,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Visual(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -5064,6 +5242,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
@@ -5072,6 +5251,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
@@ -5082,81 +5262,97 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>int64 uid = 2;</code>
+     * @return The uid.
      */
     long getUid();
 
     /**
      * <code>string directory = 3;</code>
+     * @return The directory.
      */
     java.lang.String getDirectory();
     /**
      * <code>string directory = 3;</code>
+     * @return The bytes for directory.
      */
     com.google.protobuf.ByteString
         getDirectoryBytes();
 
     /**
      * <code>string symbol = 4;</code>
+     * @return The symbol.
      */
     java.lang.String getSymbol();
     /**
      * <code>string symbol = 4;</code>
+     * @return The bytes for symbol.
      */
     com.google.protobuf.ByteString
         getSymbolBytes();
 
     /**
      * <code>string owner = 5;</code>
+     * @return The owner.
      */
     java.lang.String getOwner();
     /**
      * <code>string owner = 5;</code>
+     * @return The bytes for owner.
      */
     com.google.protobuf.ByteString
         getOwnerBytes();
 
     /**
      * <code>string comments = 6;</code>
+     * @return The comments.
      */
     java.lang.String getComments();
     /**
      * <code>string comments = 6;</code>
+     * @return The bytes for comments.
      */
     com.google.protobuf.ByteString
         getCommentsBytes();
 
     /**
      * <code>string series = 7;</code>
+     * @return The series.
      */
     java.lang.String getSeries();
     /**
      * <code>string series = 7;</code>
+     * @return The bytes for series.
      */
     com.google.protobuf.ByteString
         getSeriesBytes();
 
     /**
      * <code>string sys_info = 8;</code>
+     * @return The sysInfo.
      */
     java.lang.String getSysInfo();
     /**
      * <code>string sys_info = 8;</code>
+     * @return The bytes for sysInfo.
      */
     com.google.protobuf.ByteString
         getSysInfoBytes();
 
     /**
      * <code>string geom_info = 9;</code>
+     * @return The geomInfo.
      */
     java.lang.String getGeomInfo();
     /**
      * <code>string geom_info = 9;</code>
+     * @return The bytes for geomInfo.
      */
     com.google.protobuf.ByteString
         getGeomInfoBytes();
 
     /**
      * <code>int64 parent = 10;</code>
+     * @return The parent.
      */
     long getParent();
 
@@ -5166,55 +5362,66 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>int64 created = 11;</code>
+     * @return The created.
      */
     long getCreated();
 
     /**
      * <code>int64 saved = 12;</code>
+     * @return The saved.
      */
     long getSaved();
 
     /**
      * <code>int64 modified = 13;</code>
+     * @return The modified.
      */
     long getModified();
 
     /**
      * <code>uint64 iteration = 14;</code>
+     * @return The iteration.
      */
     long getIteration();
 
     /**
      * <code>uint64 save_interval = 15;</code>
+     * @return The saveInterval.
      */
     long getSaveInterval();
 
     /**
      * <code>bool enabled = 16;</code>
+     * @return The enabled.
      */
     boolean getEnabled();
 
     /**
      * <code>bool locked = 17;</code>
+     * @return The locked.
      */
     boolean getLocked();
 
     /**
      * <code>bool auto_save = 18;</code>
+     * @return The autoSave.
      */
     boolean getAutoSave();
 
     /**
      * <code>bool lightweight = 19;</code>
+     * @return The lightweight.
      */
     boolean getLightweight();
 
     /**
      * <code>.Messages.Revision revision = 20;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 20;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -5224,10 +5431,12 @@ public final class MetaOuterClass {
 
     /**
      * <code>.Messages.Revision version = 21;</code>
+     * @return Whether the version field is set.
      */
     boolean hasVersion();
     /**
      * <code>.Messages.Revision version = 21;</code>
+     * @return The version.
      */
     Messages.Vector.Revision getVersion();
     /**
@@ -5237,10 +5446,12 @@ public final class MetaOuterClass {
 
     /**
      * <code>.Messages.Extrema bounds = 22;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
      * <code>.Messages.Extrema bounds = 22;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -5250,20 +5461,24 @@ public final class MetaOuterClass {
 
     /**
      * <code>string url = 23;</code>
+     * @return The url.
      */
     java.lang.String getUrl();
     /**
      * <code>string url = 23;</code>
+     * @return The bytes for url.
      */
     com.google.protobuf.ByteString
         getUrlBytes();
 
     /**
      * <code>.Messages.GraphicsControl appearance = 24;</code>
+     * @return Whether the appearance field is set.
      */
     boolean hasAppearance();
     /**
      * <code>.Messages.GraphicsControl appearance = 24;</code>
+     * @return The appearance.
      */
     Messages.MetaOuterClass.GraphicsControl getAppearance();
     /**
@@ -5277,6 +5492,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @return A list containing the children.
      */
     java.util.List<java.lang.Long> getChildrenList();
     /**
@@ -5285,6 +5501,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @return The count of children.
      */
     int getChildrenCount();
     /**
@@ -5293,6 +5510,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @param index The index of the element to return.
+     * @return The children at the given index.
      */
     long getChildren(int index);
 
@@ -5302,6 +5521,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @return A list containing the groups.
      */
     java.util.List<java.lang.Integer> getGroupsList();
     /**
@@ -5310,6 +5530,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @return The count of groups.
      */
     int getGroupsCount();
     /**
@@ -5318,6 +5539,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @param index The index of the element to return.
+     * @return The groups at the given index.
      */
     int getGroups(int index);
 
@@ -5327,6 +5550,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @return A list containing the loops.
      */
     java.util.List<java.lang.Integer> getLoopsList();
     /**
@@ -5335,6 +5559,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @return The count of loops.
      */
     int getLoopsCount();
     /**
@@ -5343,6 +5568,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @param index The index of the element to return.
+     * @return The loops at the given index.
      */
     int getLoops(int index);
 
@@ -5352,6 +5579,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @return A list containing the surfaces.
      */
     java.util.List<java.lang.Integer> getSurfacesList();
     /**
@@ -5360,6 +5588,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @return The count of surfaces.
      */
     int getSurfacesCount();
     /**
@@ -5368,6 +5597,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @param index The index of the element to return.
+     * @return The surfaces at the given index.
      */
     int getSurfaces(int index);
 
@@ -5377,6 +5608,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @return A list containing the volumes.
      */
     java.util.List<java.lang.Integer> getVolumesList();
     /**
@@ -5385,6 +5617,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @return The count of volumes.
      */
     int getVolumesCount();
     /**
@@ -5393,6 +5626,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @param index The index of the element to return.
+     * @return The volumes at the given index.
      */
     int getVolumes(int index);
 
@@ -5402,6 +5637,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @return A list containing the globalTransform.
      */
     java.util.List<java.lang.Double> getGlobalTransformList();
     /**
@@ -5410,6 +5646,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @return The count of globalTransform.
      */
     int getGlobalTransformCount();
     /**
@@ -5418,6 +5655,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @param index The index of the element to return.
+     * @return The globalTransform at the given index.
      */
     double getGlobalTransform(int index);
 
@@ -5427,6 +5666,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @return A list containing the globalRate.
      */
     java.util.List<java.lang.Double> getGlobalRateList();
     /**
@@ -5435,6 +5675,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @return The count of globalRate.
      */
     int getGlobalRateCount();
     /**
@@ -5443,6 +5684,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @param index The index of the element to return.
+     * @return The globalRate at the given index.
      */
     double getGlobalRate(int index);
 
@@ -5452,6 +5695,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @return A list containing the globalAccel.
      */
     java.util.List<java.lang.Double> getGlobalAccelList();
     /**
@@ -5460,6 +5704,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @return The count of globalAccel.
      */
     int getGlobalAccelCount();
     /**
@@ -5468,6 +5713,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @param index The index of the element to return.
+     * @return The globalAccel at the given index.
      */
     double getGlobalAccel(int index);
 
@@ -5477,6 +5724,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @return A list containing the properties.
      */
     java.util.List<java.lang.String>
         getPropertiesList();
@@ -5486,6 +5734,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @return The count of properties.
      */
     int getPropertiesCount();
     /**
@@ -5494,6 +5743,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @param index The index of the element to return.
+     * @return The properties at the given index.
      */
     java.lang.String getProperties(int index);
     /**
@@ -5502,6 +5753,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the properties at the given index.
      */
     com.google.protobuf.ByteString
         getPropertiesBytes(int index);
@@ -5552,14 +5805,18 @@ public final class MetaOuterClass {
 
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @return A list containing the symbolTransform.
      */
     java.util.List<java.lang.Float> getSymbolTransformList();
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @return The count of symbolTransform.
      */
     int getSymbolTransformCount();
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @param index The index of the element to return.
+     * @return The symbolTransform at the given index.
      */
     float getSymbolTransform(int index);
 
@@ -5569,22 +5826,24 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 length_units = 40;</code>
+     * @return The lengthUnits.
      */
     int getLengthUnits();
 
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 geometric_length_units = 41;</code>
+     * @return The geometricLengthUnits.
      */
     int getGeometricLengthUnits();
   }
   /**
    * Protobuf type {@code Messages.Meta}
    */
-  public  static final class Meta extends
+  public static final class Meta extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Meta)
       MetaOrBuilder {
@@ -5628,455 +5887,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Meta(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              uid_ = input.readInt64();
-              break;
-            }
-            case 26: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              directory_ = s;
-              break;
-            }
-            case 34: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              symbol_ = s;
-              break;
-            }
-            case 42: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              owner_ = s;
-              break;
-            }
-            case 50: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              comments_ = s;
-              break;
-            }
-            case 58: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              series_ = s;
-              break;
-            }
-            case 66: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              sysInfo_ = s;
-              break;
-            }
-            case 74: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              geomInfo_ = s;
-              break;
-            }
-            case 80: {
-
-              parent_ = input.readInt64();
-              break;
-            }
-            case 88: {
-
-              created_ = input.readInt64();
-              break;
-            }
-            case 96: {
-
-              saved_ = input.readInt64();
-              break;
-            }
-            case 104: {
-
-              modified_ = input.readInt64();
-              break;
-            }
-            case 112: {
-
-              iteration_ = input.readUInt64();
-              break;
-            }
-            case 120: {
-
-              saveInterval_ = input.readUInt64();
-              break;
-            }
-            case 128: {
-
-              enabled_ = input.readBool();
-              break;
-            }
-            case 136: {
-
-              locked_ = input.readBool();
-              break;
-            }
-            case 144: {
-
-              autoSave_ = input.readBool();
-              break;
-            }
-            case 152: {
-
-              lightweight_ = input.readBool();
-              break;
-            }
-            case 162: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 170: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (version_ != null) {
-                subBuilder = version_.toBuilder();
-              }
-              version_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(version_);
-                version_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 178: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 186: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              url_ = s;
-              break;
-            }
-            case 194: {
-              Messages.MetaOuterClass.GraphicsControl.Builder subBuilder = null;
-              if (appearance_ != null) {
-                subBuilder = appearance_.toBuilder();
-              }
-              appearance_ = input.readMessage(Messages.MetaOuterClass.GraphicsControl.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(appearance_);
-                appearance_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 200: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                children_ = newLongList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              children_.addLong(input.readInt64());
-              break;
-            }
-            case 202: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                children_ = newLongList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                children_.addLong(input.readInt64());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 208: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                groups_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              groups_.addInt(input.readInt32());
-              break;
-            }
-            case 210: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                groups_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                groups_.addInt(input.readInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 216: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                loops_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              loops_.addInt(input.readInt32());
-              break;
-            }
-            case 218: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                loops_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                loops_.addInt(input.readInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 224: {
-              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
-                surfaces_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              surfaces_.addInt(input.readInt32());
-              break;
-            }
-            case 226: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000008) != 0) && input.getBytesUntilLimit() > 0) {
-                surfaces_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                surfaces_.addInt(input.readInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 232: {
-              if (!((mutable_bitField0_ & 0x00000010) != 0)) {
-                volumes_ = newIntList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              volumes_.addInt(input.readInt32());
-              break;
-            }
-            case 234: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000010) != 0) && input.getBytesUntilLimit() > 0) {
-                volumes_ = newIntList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                volumes_.addInt(input.readInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 241: {
-              if (!((mutable_bitField0_ & 0x00000020) != 0)) {
-                globalTransform_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              globalTransform_.addDouble(input.readDouble());
-              break;
-            }
-            case 242: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000020) != 0) && input.getBytesUntilLimit() > 0) {
-                globalTransform_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                globalTransform_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 249: {
-              if (!((mutable_bitField0_ & 0x00000040) != 0)) {
-                globalRate_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000040;
-              }
-              globalRate_.addDouble(input.readDouble());
-              break;
-            }
-            case 250: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000040) != 0) && input.getBytesUntilLimit() > 0) {
-                globalRate_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000040;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                globalRate_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 257: {
-              if (!((mutable_bitField0_ & 0x00000080) != 0)) {
-                globalAccel_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000080;
-              }
-              globalAccel_.addDouble(input.readDouble());
-              break;
-            }
-            case 258: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000080) != 0) && input.getBytesUntilLimit() > 0) {
-                globalAccel_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000080;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                globalAccel_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 266: {
-              java.lang.String s = input.readStringRequireUtf8();
-              if (!((mutable_bitField0_ & 0x00000100) != 0)) {
-                properties_ = new com.google.protobuf.LazyStringArrayList();
-                mutable_bitField0_ |= 0x00000100;
-              }
-              properties_.add(s);
-              break;
-            }
-            case 274: {
-              if (!((mutable_bitField0_ & 0x00000200) != 0)) {
-                media_ = new java.util.ArrayList<Messages.MetaOuterClass.Visual>();
-                mutable_bitField0_ |= 0x00000200;
-              }
-              media_.add(
-                  input.readMessage(Messages.MetaOuterClass.Visual.parser(), extensionRegistry));
-              break;
-            }
-            case 285: {
-              if (!((mutable_bitField0_ & 0x00000400) != 0)) {
-                symbolTransform_ = newFloatList();
-                mutable_bitField0_ |= 0x00000400;
-              }
-              symbolTransform_.addFloat(input.readFloat());
-              break;
-            }
-            case 282: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000400) != 0) && input.getBytesUntilLimit() > 0) {
-                symbolTransform_ = newFloatList();
-                mutable_bitField0_ |= 0x00000400;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                symbolTransform_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 320: {
-
-              lengthUnits_ = input.readUInt32();
-              break;
-            }
-            case 328: {
-
-              geometricLengthUnits_ = input.readUInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          children_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          groups_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          loops_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000008) != 0)) {
-          surfaces_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000010) != 0)) {
-          volumes_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000020) != 0)) {
-          globalTransform_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000040) != 0)) {
-          globalRate_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000080) != 0)) {
-          globalAccel_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000100) != 0)) {
-          properties_ = properties_.getUnmodifiableView();
-        }
-        if (((mutable_bitField0_ & 0x00000200) != 0)) {
-          media_ = java.util.Collections.unmodifiableList(media_);
-        }
-        if (((mutable_bitField0_ & 0x00000400) != 0)) {
-          symbolTransform_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_Meta_descriptor;
@@ -6098,7 +5908,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -6117,7 +5929,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -6140,7 +5954,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>int64 uid = 2;</code>
+     * @return The uid.
      */
+    @java.lang.Override
     public long getUid() {
       return uid_;
     }
@@ -6149,7 +5965,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object directory_;
     /**
      * <code>string directory = 3;</code>
+     * @return The directory.
      */
+    @java.lang.Override
     public java.lang.String getDirectory() {
       java.lang.Object ref = directory_;
       if (ref instanceof java.lang.String) {
@@ -6164,7 +5982,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string directory = 3;</code>
+     * @return The bytes for directory.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getDirectoryBytes() {
       java.lang.Object ref = directory_;
@@ -6183,7 +6003,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object symbol_;
     /**
      * <code>string symbol = 4;</code>
+     * @return The symbol.
      */
+    @java.lang.Override
     public java.lang.String getSymbol() {
       java.lang.Object ref = symbol_;
       if (ref instanceof java.lang.String) {
@@ -6198,7 +6020,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string symbol = 4;</code>
+     * @return The bytes for symbol.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getSymbolBytes() {
       java.lang.Object ref = symbol_;
@@ -6217,7 +6041,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object owner_;
     /**
      * <code>string owner = 5;</code>
+     * @return The owner.
      */
+    @java.lang.Override
     public java.lang.String getOwner() {
       java.lang.Object ref = owner_;
       if (ref instanceof java.lang.String) {
@@ -6232,7 +6058,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string owner = 5;</code>
+     * @return The bytes for owner.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getOwnerBytes() {
       java.lang.Object ref = owner_;
@@ -6251,7 +6079,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object comments_;
     /**
      * <code>string comments = 6;</code>
+     * @return The comments.
      */
+    @java.lang.Override
     public java.lang.String getComments() {
       java.lang.Object ref = comments_;
       if (ref instanceof java.lang.String) {
@@ -6266,7 +6096,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string comments = 6;</code>
+     * @return The bytes for comments.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCommentsBytes() {
       java.lang.Object ref = comments_;
@@ -6285,7 +6117,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object series_;
     /**
      * <code>string series = 7;</code>
+     * @return The series.
      */
+    @java.lang.Override
     public java.lang.String getSeries() {
       java.lang.Object ref = series_;
       if (ref instanceof java.lang.String) {
@@ -6300,7 +6134,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string series = 7;</code>
+     * @return The bytes for series.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getSeriesBytes() {
       java.lang.Object ref = series_;
@@ -6319,7 +6155,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object sysInfo_;
     /**
      * <code>string sys_info = 8;</code>
+     * @return The sysInfo.
      */
+    @java.lang.Override
     public java.lang.String getSysInfo() {
       java.lang.Object ref = sysInfo_;
       if (ref instanceof java.lang.String) {
@@ -6334,7 +6172,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string sys_info = 8;</code>
+     * @return The bytes for sysInfo.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getSysInfoBytes() {
       java.lang.Object ref = sysInfo_;
@@ -6353,7 +6193,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object geomInfo_;
     /**
      * <code>string geom_info = 9;</code>
+     * @return The geomInfo.
      */
+    @java.lang.Override
     public java.lang.String getGeomInfo() {
       java.lang.Object ref = geomInfo_;
       if (ref instanceof java.lang.String) {
@@ -6368,7 +6210,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string geom_info = 9;</code>
+     * @return The bytes for geomInfo.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getGeomInfoBytes() {
       java.lang.Object ref = geomInfo_;
@@ -6387,7 +6231,9 @@ public final class MetaOuterClass {
     private long parent_;
     /**
      * <code>int64 parent = 10;</code>
+     * @return The parent.
      */
+    @java.lang.Override
     public long getParent() {
       return parent_;
     }
@@ -6400,7 +6246,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>int64 created = 11;</code>
+     * @return The created.
      */
+    @java.lang.Override
     public long getCreated() {
       return created_;
     }
@@ -6409,7 +6257,9 @@ public final class MetaOuterClass {
     private long saved_;
     /**
      * <code>int64 saved = 12;</code>
+     * @return The saved.
      */
+    @java.lang.Override
     public long getSaved() {
       return saved_;
     }
@@ -6418,7 +6268,9 @@ public final class MetaOuterClass {
     private long modified_;
     /**
      * <code>int64 modified = 13;</code>
+     * @return The modified.
      */
+    @java.lang.Override
     public long getModified() {
       return modified_;
     }
@@ -6427,7 +6279,9 @@ public final class MetaOuterClass {
     private long iteration_;
     /**
      * <code>uint64 iteration = 14;</code>
+     * @return The iteration.
      */
+    @java.lang.Override
     public long getIteration() {
       return iteration_;
     }
@@ -6436,7 +6290,9 @@ public final class MetaOuterClass {
     private long saveInterval_;
     /**
      * <code>uint64 save_interval = 15;</code>
+     * @return The saveInterval.
      */
+    @java.lang.Override
     public long getSaveInterval() {
       return saveInterval_;
     }
@@ -6445,7 +6301,9 @@ public final class MetaOuterClass {
     private boolean enabled_;
     /**
      * <code>bool enabled = 16;</code>
+     * @return The enabled.
      */
+    @java.lang.Override
     public boolean getEnabled() {
       return enabled_;
     }
@@ -6454,7 +6312,9 @@ public final class MetaOuterClass {
     private boolean locked_;
     /**
      * <code>bool locked = 17;</code>
+     * @return The locked.
      */
+    @java.lang.Override
     public boolean getLocked() {
       return locked_;
     }
@@ -6463,7 +6323,9 @@ public final class MetaOuterClass {
     private boolean autoSave_;
     /**
      * <code>bool auto_save = 18;</code>
+     * @return The autoSave.
      */
+    @java.lang.Override
     public boolean getAutoSave() {
       return autoSave_;
     }
@@ -6472,7 +6334,9 @@ public final class MetaOuterClass {
     private boolean lightweight_;
     /**
      * <code>bool lightweight = 19;</code>
+     * @return The lightweight.
      */
+    @java.lang.Override
     public boolean getLightweight() {
       return lightweight_;
     }
@@ -6481,19 +6345,24 @@ public final class MetaOuterClass {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 20;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 20;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 20;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -6502,19 +6371,24 @@ public final class MetaOuterClass {
     private Messages.Vector.Revision version_;
     /**
      * <code>.Messages.Revision version = 21;</code>
+     * @return Whether the version field is set.
      */
+    @java.lang.Override
     public boolean hasVersion() {
       return version_ != null;
     }
     /**
      * <code>.Messages.Revision version = 21;</code>
+     * @return The version.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getVersion() {
       return version_ == null ? Messages.Vector.Revision.getDefaultInstance() : version_;
     }
     /**
      * <code>.Messages.Revision version = 21;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getVersionOrBuilder() {
       return getVersion();
     }
@@ -6523,19 +6397,24 @@ public final class MetaOuterClass {
     private Messages.Vector.Extrema bounds_;
     /**
      * <code>.Messages.Extrema bounds = 22;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
     /**
      * <code>.Messages.Extrema bounds = 22;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
     /**
      * <code>.Messages.Extrema bounds = 22;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -6544,7 +6423,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object url_;
     /**
      * <code>string url = 23;</code>
+     * @return The url.
      */
+    @java.lang.Override
     public java.lang.String getUrl() {
       java.lang.Object ref = url_;
       if (ref instanceof java.lang.String) {
@@ -6559,7 +6440,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string url = 23;</code>
+     * @return The bytes for url.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getUrlBytes() {
       java.lang.Object ref = url_;
@@ -6578,19 +6461,24 @@ public final class MetaOuterClass {
     private Messages.MetaOuterClass.GraphicsControl appearance_;
     /**
      * <code>.Messages.GraphicsControl appearance = 24;</code>
+     * @return Whether the appearance field is set.
      */
+    @java.lang.Override
     public boolean hasAppearance() {
       return appearance_ != null;
     }
     /**
      * <code>.Messages.GraphicsControl appearance = 24;</code>
+     * @return The appearance.
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.GraphicsControl getAppearance() {
       return appearance_ == null ? Messages.MetaOuterClass.GraphicsControl.getDefaultInstance() : appearance_;
     }
     /**
      * <code>.Messages.GraphicsControl appearance = 24;</code>
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.GraphicsControlOrBuilder getAppearanceOrBuilder() {
       return getAppearance();
     }
@@ -6603,7 +6491,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @return A list containing the children.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Long>
         getChildrenList() {
       return children_;
@@ -6614,6 +6504,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @return The count of children.
      */
     public int getChildrenCount() {
       return children_.size();
@@ -6624,6 +6515,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int64 children = 25;</code>
+     * @param index The index of the element to return.
+     * @return The children at the given index.
      */
     public long getChildren(int index) {
       return children_.getLong(index);
@@ -6638,7 +6531,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @return A list containing the groups.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getGroupsList() {
       return groups_;
@@ -6649,6 +6544,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @return The count of groups.
      */
     public int getGroupsCount() {
       return groups_.size();
@@ -6659,6 +6555,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 groups = 26;</code>
+     * @param index The index of the element to return.
+     * @return The groups at the given index.
      */
     public int getGroups(int index) {
       return groups_.getInt(index);
@@ -6673,7 +6571,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @return A list containing the loops.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getLoopsList() {
       return loops_;
@@ -6684,6 +6584,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @return The count of loops.
      */
     public int getLoopsCount() {
       return loops_.size();
@@ -6694,6 +6595,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 loops = 27;</code>
+     * @param index The index of the element to return.
+     * @return The loops at the given index.
      */
     public int getLoops(int index) {
       return loops_.getInt(index);
@@ -6708,7 +6611,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @return A list containing the surfaces.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getSurfacesList() {
       return surfaces_;
@@ -6719,6 +6624,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @return The count of surfaces.
      */
     public int getSurfacesCount() {
       return surfaces_.size();
@@ -6729,6 +6635,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 surfaces = 28;</code>
+     * @param index The index of the element to return.
+     * @return The surfaces at the given index.
      */
     public int getSurfaces(int index) {
       return surfaces_.getInt(index);
@@ -6743,7 +6651,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @return A list containing the volumes.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getVolumesList() {
       return volumes_;
@@ -6754,6 +6664,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @return The count of volumes.
      */
     public int getVolumesCount() {
       return volumes_.size();
@@ -6764,6 +6675,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated int32 volumes = 29;</code>
+     * @param index The index of the element to return.
+     * @return The volumes at the given index.
      */
     public int getVolumes(int index) {
       return volumes_.getInt(index);
@@ -6778,7 +6691,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @return A list containing the globalTransform.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getGlobalTransformList() {
       return globalTransform_;
@@ -6789,6 +6704,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @return The count of globalTransform.
      */
     public int getGlobalTransformCount() {
       return globalTransform_.size();
@@ -6799,6 +6715,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_transform = 30;</code>
+     * @param index The index of the element to return.
+     * @return The globalTransform at the given index.
      */
     public double getGlobalTransform(int index) {
       return globalTransform_.getDouble(index);
@@ -6813,7 +6731,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @return A list containing the globalRate.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getGlobalRateList() {
       return globalRate_;
@@ -6824,6 +6744,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @return The count of globalRate.
      */
     public int getGlobalRateCount() {
       return globalRate_.size();
@@ -6834,6 +6755,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_rate = 31;</code>
+     * @param index The index of the element to return.
+     * @return The globalRate at the given index.
      */
     public double getGlobalRate(int index) {
       return globalRate_.getDouble(index);
@@ -6848,7 +6771,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @return A list containing the globalAccel.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getGlobalAccelList() {
       return globalAccel_;
@@ -6859,6 +6784,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @return The count of globalAccel.
      */
     public int getGlobalAccelCount() {
       return globalAccel_.size();
@@ -6869,6 +6795,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated double global_accel = 32;</code>
+     * @param index The index of the element to return.
+     * @return The globalAccel at the given index.
      */
     public double getGlobalAccel(int index) {
       return globalAccel_.getDouble(index);
@@ -6883,6 +6811,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @return A list containing the properties.
      */
     public com.google.protobuf.ProtocolStringList
         getPropertiesList() {
@@ -6894,6 +6823,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @return The count of properties.
      */
     public int getPropertiesCount() {
       return properties_.size();
@@ -6904,6 +6834,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @param index The index of the element to return.
+     * @return The properties at the given index.
      */
     public java.lang.String getProperties(int index) {
       return properties_.get(index);
@@ -6914,6 +6846,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated string properties = 33;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the properties at the given index.
      */
     public com.google.protobuf.ByteString
         getPropertiesBytes(int index) {
@@ -6929,6 +6863,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Visual media = 34;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.MetaOuterClass.Visual> getMediaList() {
       return media_;
     }
@@ -6939,6 +6874,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Visual media = 34;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.MetaOuterClass.VisualOrBuilder> 
         getMediaOrBuilderList() {
       return media_;
@@ -6950,6 +6886,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Visual media = 34;</code>
      */
+    @java.lang.Override
     public int getMediaCount() {
       return media_.size();
     }
@@ -6960,6 +6897,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Visual media = 34;</code>
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.Visual getMedia(int index) {
       return media_.get(index);
     }
@@ -6970,6 +6908,7 @@ public final class MetaOuterClass {
      *
      * <code>repeated .Messages.Visual media = 34;</code>
      */
+    @java.lang.Override
     public Messages.MetaOuterClass.VisualOrBuilder getMediaOrBuilder(
         int index) {
       return media_.get(index);
@@ -6979,19 +6918,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.FloatList symbolTransform_;
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @return A list containing the symbolTransform.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getSymbolTransformList() {
       return symbolTransform_;
     }
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @return The count of symbolTransform.
      */
     public int getSymbolTransformCount() {
       return symbolTransform_.size();
     }
     /**
      * <code>repeated float symbol_transform = 35;</code>
+     * @param index The index of the element to return.
+     * @return The symbolTransform at the given index.
      */
     public float getSymbolTransform(int index) {
       return symbolTransform_.getFloat(index);
@@ -7006,7 +6950,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>uint32 length_units = 40;</code>
+     * @return The lengthUnits.
      */
+    @java.lang.Override
     public int getLengthUnits() {
       return lengthUnits_;
     }
@@ -7015,11 +6961,13 @@ public final class MetaOuterClass {
     private int geometricLengthUnits_;
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 geometric_length_units = 41;</code>
+     * @return The geometricLengthUnits.
      */
+    @java.lang.Override
     public int getGeometricLengthUnits() {
       return geometricLengthUnits_;
     }
@@ -7039,31 +6987,31 @@ public final class MetaOuterClass {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (uid_ != 0L) {
         output.writeInt64(2, uid_);
       }
-      if (!getDirectoryBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(directory_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 3, directory_);
       }
-      if (!getSymbolBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(symbol_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 4, symbol_);
       }
-      if (!getOwnerBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(owner_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 5, owner_);
       }
-      if (!getCommentsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comments_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 6, comments_);
       }
-      if (!getSeriesBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(series_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 7, series_);
       }
-      if (!getSysInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sysInfo_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 8, sysInfo_);
       }
-      if (!getGeomInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(geomInfo_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 9, geomInfo_);
       }
       if (parent_ != 0L) {
@@ -7105,7 +7053,7 @@ public final class MetaOuterClass {
       if (bounds_ != null) {
         output.writeMessage(22, getBounds());
       }
-      if (!getUrlBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 23, url_);
       }
       if (appearance_ != null) {
@@ -7186,7 +7134,7 @@ public final class MetaOuterClass {
       if (geometricLengthUnits_ != 0) {
         output.writeUInt32(41, geometricLengthUnits_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -7195,32 +7143,32 @@ public final class MetaOuterClass {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (uid_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(2, uid_);
       }
-      if (!getDirectoryBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(directory_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, directory_);
       }
-      if (!getSymbolBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(symbol_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, symbol_);
       }
-      if (!getOwnerBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(owner_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, owner_);
       }
-      if (!getCommentsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comments_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, comments_);
       }
-      if (!getSeriesBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(series_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, series_);
       }
-      if (!getSysInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sysInfo_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, sysInfo_);
       }
-      if (!getGeomInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(geomInfo_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, geomInfo_);
       }
       if (parent_ != 0L) {
@@ -7275,7 +7223,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(22, getBounds());
       }
-      if (!getUrlBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(url_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(23, url_);
       }
       if (appearance_ != null) {
@@ -7416,7 +7364,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(41, geometricLengthUnits_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -7517,7 +7465,7 @@ public final class MetaOuterClass {
           != other.getLengthUnits()) return false;
       if (getGeometricLengthUnits()
           != other.getGeometricLengthUnits()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -7643,7 +7591,7 @@ public final class MetaOuterClass {
       hash = (53 * hash) + getLengthUnits();
       hash = (37 * hash) + GEOMETRIC_LENGTH_UNITS_FIELD_NUMBER;
       hash = (53 * hash) + getGeometricLengthUnits();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -7760,19 +7708,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.Meta.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getMediaFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -7861,10 +7803,11 @@ public final class MetaOuterClass {
         bitField0_ = (bitField0_ & ~0x00000100);
         if (mediaBuilder_ == null) {
           media_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000200);
         } else {
+          media_ = null;
           mediaBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000200);
         symbolTransform_ = emptyFloatList();
         bitField0_ = (bitField0_ & ~0x00000400);
         lengthUnits_ = 0;
@@ -8260,7 +8203,7 @@ public final class MetaOuterClass {
         if (other.getGeometricLengthUnits() != 0) {
           setGeometricLengthUnits(other.getGeometricLengthUnits());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -8275,17 +8218,331 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.Meta parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                uid_ = input.readInt64();
+
+                break;
+              } // case 16
+              case 26: {
+                directory_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 26
+              case 34: {
+                symbol_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 34
+              case 42: {
+                owner_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 42
+              case 50: {
+                comments_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 50
+              case 58: {
+                series_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 58
+              case 66: {
+                sysInfo_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 66
+              case 74: {
+                geomInfo_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 74
+              case 80: {
+                parent_ = input.readInt64();
+
+                break;
+              } // case 80
+              case 88: {
+                created_ = input.readInt64();
+
+                break;
+              } // case 88
+              case 96: {
+                saved_ = input.readInt64();
+
+                break;
+              } // case 96
+              case 104: {
+                modified_ = input.readInt64();
+
+                break;
+              } // case 104
+              case 112: {
+                iteration_ = input.readUInt64();
+
+                break;
+              } // case 112
+              case 120: {
+                saveInterval_ = input.readUInt64();
+
+                break;
+              } // case 120
+              case 128: {
+                enabled_ = input.readBool();
+
+                break;
+              } // case 128
+              case 136: {
+                locked_ = input.readBool();
+
+                break;
+              } // case 136
+              case 144: {
+                autoSave_ = input.readBool();
+
+                break;
+              } // case 144
+              case 152: {
+                lightweight_ = input.readBool();
+
+                break;
+              } // case 152
+              case 162: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 162
+              case 170: {
+                input.readMessage(
+                    getVersionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 170
+              case 178: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 178
+              case 186: {
+                url_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 186
+              case 194: {
+                input.readMessage(
+                    getAppearanceFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 194
+              case 200: {
+                long v = input.readInt64();
+                ensureChildrenIsMutable();
+                children_.addLong(v);
+                break;
+              } // case 200
+              case 202: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureChildrenIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  children_.addLong(input.readInt64());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 202
+              case 208: {
+                int v = input.readInt32();
+                ensureGroupsIsMutable();
+                groups_.addInt(v);
+                break;
+              } // case 208
+              case 210: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureGroupsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  groups_.addInt(input.readInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 210
+              case 216: {
+                int v = input.readInt32();
+                ensureLoopsIsMutable();
+                loops_.addInt(v);
+                break;
+              } // case 216
+              case 218: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureLoopsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  loops_.addInt(input.readInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 218
+              case 224: {
+                int v = input.readInt32();
+                ensureSurfacesIsMutable();
+                surfaces_.addInt(v);
+                break;
+              } // case 224
+              case 226: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSurfacesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  surfaces_.addInt(input.readInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 226
+              case 232: {
+                int v = input.readInt32();
+                ensureVolumesIsMutable();
+                volumes_.addInt(v);
+                break;
+              } // case 232
+              case 234: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureVolumesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  volumes_.addInt(input.readInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 234
+              case 241: {
+                double v = input.readDouble();
+                ensureGlobalTransformIsMutable();
+                globalTransform_.addDouble(v);
+                break;
+              } // case 241
+              case 242: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureGlobalTransformIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  globalTransform_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 242
+              case 249: {
+                double v = input.readDouble();
+                ensureGlobalRateIsMutable();
+                globalRate_.addDouble(v);
+                break;
+              } // case 249
+              case 250: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureGlobalRateIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  globalRate_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 250
+              case 257: {
+                double v = input.readDouble();
+                ensureGlobalAccelIsMutable();
+                globalAccel_.addDouble(v);
+                break;
+              } // case 257
+              case 258: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureGlobalAccelIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  globalAccel_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 258
+              case 266: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensurePropertiesIsMutable();
+                properties_.add(s);
+                break;
+              } // case 266
+              case 274: {
+                Messages.MetaOuterClass.Visual m =
+                    input.readMessage(
+                        Messages.MetaOuterClass.Visual.parser(),
+                        extensionRegistry);
+                if (mediaBuilder_ == null) {
+                  ensureMediaIsMutable();
+                  media_.add(m);
+                } else {
+                  mediaBuilder_.addMessage(m);
+                }
+                break;
+              } // case 274
+              case 285: {
+                float v = input.readFloat();
+                ensureSymbolTransformIsMutable();
+                symbolTransform_.addFloat(v);
+                break;
+              } // case 285
+              case 282: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSymbolTransformIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  symbolTransform_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 282
+              case 320: {
+                lengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 320
+              case 328: {
+                geometricLengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 328
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.Meta) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -8297,6 +8554,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -8316,6 +8574,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -8336,6 +8595,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -8353,6 +8614,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -8366,6 +8628,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -8386,7 +8650,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 uid = 2;</code>
+       * @return The uid.
        */
+      @java.lang.Override
       public long getUid() {
         return uid_;
       }
@@ -8396,6 +8662,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 uid = 2;</code>
+       * @param value The uid to set.
+       * @return This builder for chaining.
        */
       public Builder setUid(long value) {
         
@@ -8409,6 +8677,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 uid = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUid() {
         
@@ -8420,6 +8689,7 @@ public final class MetaOuterClass {
       private java.lang.Object directory_ = "";
       /**
        * <code>string directory = 3;</code>
+       * @return The directory.
        */
       public java.lang.String getDirectory() {
         java.lang.Object ref = directory_;
@@ -8435,6 +8705,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string directory = 3;</code>
+       * @return The bytes for directory.
        */
       public com.google.protobuf.ByteString
           getDirectoryBytes() {
@@ -8451,6 +8722,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string directory = 3;</code>
+       * @param value The directory to set.
+       * @return This builder for chaining.
        */
       public Builder setDirectory(
           java.lang.String value) {
@@ -8464,6 +8737,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string directory = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDirectory() {
         
@@ -8473,6 +8747,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string directory = 3;</code>
+       * @param value The bytes for directory to set.
+       * @return This builder for chaining.
        */
       public Builder setDirectoryBytes(
           com.google.protobuf.ByteString value) {
@@ -8489,6 +8765,7 @@ public final class MetaOuterClass {
       private java.lang.Object symbol_ = "";
       /**
        * <code>string symbol = 4;</code>
+       * @return The symbol.
        */
       public java.lang.String getSymbol() {
         java.lang.Object ref = symbol_;
@@ -8504,6 +8781,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string symbol = 4;</code>
+       * @return The bytes for symbol.
        */
       public com.google.protobuf.ByteString
           getSymbolBytes() {
@@ -8520,6 +8798,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string symbol = 4;</code>
+       * @param value The symbol to set.
+       * @return This builder for chaining.
        */
       public Builder setSymbol(
           java.lang.String value) {
@@ -8533,6 +8813,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string symbol = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSymbol() {
         
@@ -8542,6 +8823,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string symbol = 4;</code>
+       * @param value The bytes for symbol to set.
+       * @return This builder for chaining.
        */
       public Builder setSymbolBytes(
           com.google.protobuf.ByteString value) {
@@ -8558,6 +8841,7 @@ public final class MetaOuterClass {
       private java.lang.Object owner_ = "";
       /**
        * <code>string owner = 5;</code>
+       * @return The owner.
        */
       public java.lang.String getOwner() {
         java.lang.Object ref = owner_;
@@ -8573,6 +8857,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string owner = 5;</code>
+       * @return The bytes for owner.
        */
       public com.google.protobuf.ByteString
           getOwnerBytes() {
@@ -8589,6 +8874,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string owner = 5;</code>
+       * @param value The owner to set.
+       * @return This builder for chaining.
        */
       public Builder setOwner(
           java.lang.String value) {
@@ -8602,6 +8889,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string owner = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOwner() {
         
@@ -8611,6 +8899,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string owner = 5;</code>
+       * @param value The bytes for owner to set.
+       * @return This builder for chaining.
        */
       public Builder setOwnerBytes(
           com.google.protobuf.ByteString value) {
@@ -8627,6 +8917,7 @@ public final class MetaOuterClass {
       private java.lang.Object comments_ = "";
       /**
        * <code>string comments = 6;</code>
+       * @return The comments.
        */
       public java.lang.String getComments() {
         java.lang.Object ref = comments_;
@@ -8642,6 +8933,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string comments = 6;</code>
+       * @return The bytes for comments.
        */
       public com.google.protobuf.ByteString
           getCommentsBytes() {
@@ -8658,6 +8950,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string comments = 6;</code>
+       * @param value The comments to set.
+       * @return This builder for chaining.
        */
       public Builder setComments(
           java.lang.String value) {
@@ -8671,6 +8965,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string comments = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComments() {
         
@@ -8680,6 +8975,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string comments = 6;</code>
+       * @param value The bytes for comments to set.
+       * @return This builder for chaining.
        */
       public Builder setCommentsBytes(
           com.google.protobuf.ByteString value) {
@@ -8696,6 +8993,7 @@ public final class MetaOuterClass {
       private java.lang.Object series_ = "";
       /**
        * <code>string series = 7;</code>
+       * @return The series.
        */
       public java.lang.String getSeries() {
         java.lang.Object ref = series_;
@@ -8711,6 +9009,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string series = 7;</code>
+       * @return The bytes for series.
        */
       public com.google.protobuf.ByteString
           getSeriesBytes() {
@@ -8727,6 +9026,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string series = 7;</code>
+       * @param value The series to set.
+       * @return This builder for chaining.
        */
       public Builder setSeries(
           java.lang.String value) {
@@ -8740,6 +9041,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string series = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSeries() {
         
@@ -8749,6 +9051,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string series = 7;</code>
+       * @param value The bytes for series to set.
+       * @return This builder for chaining.
        */
       public Builder setSeriesBytes(
           com.google.protobuf.ByteString value) {
@@ -8765,6 +9069,7 @@ public final class MetaOuterClass {
       private java.lang.Object sysInfo_ = "";
       /**
        * <code>string sys_info = 8;</code>
+       * @return The sysInfo.
        */
       public java.lang.String getSysInfo() {
         java.lang.Object ref = sysInfo_;
@@ -8780,6 +9085,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string sys_info = 8;</code>
+       * @return The bytes for sysInfo.
        */
       public com.google.protobuf.ByteString
           getSysInfoBytes() {
@@ -8796,6 +9102,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string sys_info = 8;</code>
+       * @param value The sysInfo to set.
+       * @return This builder for chaining.
        */
       public Builder setSysInfo(
           java.lang.String value) {
@@ -8809,6 +9117,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string sys_info = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSysInfo() {
         
@@ -8818,6 +9127,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string sys_info = 8;</code>
+       * @param value The bytes for sysInfo to set.
+       * @return This builder for chaining.
        */
       public Builder setSysInfoBytes(
           com.google.protobuf.ByteString value) {
@@ -8834,6 +9145,7 @@ public final class MetaOuterClass {
       private java.lang.Object geomInfo_ = "";
       /**
        * <code>string geom_info = 9;</code>
+       * @return The geomInfo.
        */
       public java.lang.String getGeomInfo() {
         java.lang.Object ref = geomInfo_;
@@ -8849,6 +9161,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string geom_info = 9;</code>
+       * @return The bytes for geomInfo.
        */
       public com.google.protobuf.ByteString
           getGeomInfoBytes() {
@@ -8865,6 +9178,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string geom_info = 9;</code>
+       * @param value The geomInfo to set.
+       * @return This builder for chaining.
        */
       public Builder setGeomInfo(
           java.lang.String value) {
@@ -8878,6 +9193,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string geom_info = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGeomInfo() {
         
@@ -8887,6 +9203,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string geom_info = 9;</code>
+       * @param value The bytes for geomInfo to set.
+       * @return This builder for chaining.
        */
       public Builder setGeomInfoBytes(
           com.google.protobuf.ByteString value) {
@@ -8903,12 +9221,16 @@ public final class MetaOuterClass {
       private long parent_ ;
       /**
        * <code>int64 parent = 10;</code>
+       * @return The parent.
        */
+      @java.lang.Override
       public long getParent() {
         return parent_;
       }
       /**
        * <code>int64 parent = 10;</code>
+       * @param value The parent to set.
+       * @return This builder for chaining.
        */
       public Builder setParent(long value) {
         
@@ -8918,6 +9240,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>int64 parent = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearParent() {
         
@@ -8933,7 +9256,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 created = 11;</code>
+       * @return The created.
        */
+      @java.lang.Override
       public long getCreated() {
         return created_;
       }
@@ -8943,6 +9268,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 created = 11;</code>
+       * @param value The created to set.
+       * @return This builder for chaining.
        */
       public Builder setCreated(long value) {
         
@@ -8956,6 +9283,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>int64 created = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCreated() {
         
@@ -8967,12 +9295,16 @@ public final class MetaOuterClass {
       private long saved_ ;
       /**
        * <code>int64 saved = 12;</code>
+       * @return The saved.
        */
+      @java.lang.Override
       public long getSaved() {
         return saved_;
       }
       /**
        * <code>int64 saved = 12;</code>
+       * @param value The saved to set.
+       * @return This builder for chaining.
        */
       public Builder setSaved(long value) {
         
@@ -8982,6 +9314,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>int64 saved = 12;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSaved() {
         
@@ -8993,12 +9326,16 @@ public final class MetaOuterClass {
       private long modified_ ;
       /**
        * <code>int64 modified = 13;</code>
+       * @return The modified.
        */
+      @java.lang.Override
       public long getModified() {
         return modified_;
       }
       /**
        * <code>int64 modified = 13;</code>
+       * @param value The modified to set.
+       * @return This builder for chaining.
        */
       public Builder setModified(long value) {
         
@@ -9008,6 +9345,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>int64 modified = 13;</code>
+       * @return This builder for chaining.
        */
       public Builder clearModified() {
         
@@ -9019,12 +9357,16 @@ public final class MetaOuterClass {
       private long iteration_ ;
       /**
        * <code>uint64 iteration = 14;</code>
+       * @return The iteration.
        */
+      @java.lang.Override
       public long getIteration() {
         return iteration_;
       }
       /**
        * <code>uint64 iteration = 14;</code>
+       * @param value The iteration to set.
+       * @return This builder for chaining.
        */
       public Builder setIteration(long value) {
         
@@ -9034,6 +9376,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>uint64 iteration = 14;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIteration() {
         
@@ -9045,12 +9388,16 @@ public final class MetaOuterClass {
       private long saveInterval_ ;
       /**
        * <code>uint64 save_interval = 15;</code>
+       * @return The saveInterval.
        */
+      @java.lang.Override
       public long getSaveInterval() {
         return saveInterval_;
       }
       /**
        * <code>uint64 save_interval = 15;</code>
+       * @param value The saveInterval to set.
+       * @return This builder for chaining.
        */
       public Builder setSaveInterval(long value) {
         
@@ -9060,6 +9407,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>uint64 save_interval = 15;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSaveInterval() {
         
@@ -9071,12 +9419,16 @@ public final class MetaOuterClass {
       private boolean enabled_ ;
       /**
        * <code>bool enabled = 16;</code>
+       * @return The enabled.
        */
+      @java.lang.Override
       public boolean getEnabled() {
         return enabled_;
       }
       /**
        * <code>bool enabled = 16;</code>
+       * @param value The enabled to set.
+       * @return This builder for chaining.
        */
       public Builder setEnabled(boolean value) {
         
@@ -9086,6 +9438,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool enabled = 16;</code>
+       * @return This builder for chaining.
        */
       public Builder clearEnabled() {
         
@@ -9097,12 +9450,16 @@ public final class MetaOuterClass {
       private boolean locked_ ;
       /**
        * <code>bool locked = 17;</code>
+       * @return The locked.
        */
+      @java.lang.Override
       public boolean getLocked() {
         return locked_;
       }
       /**
        * <code>bool locked = 17;</code>
+       * @param value The locked to set.
+       * @return This builder for chaining.
        */
       public Builder setLocked(boolean value) {
         
@@ -9112,6 +9469,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool locked = 17;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLocked() {
         
@@ -9123,12 +9481,16 @@ public final class MetaOuterClass {
       private boolean autoSave_ ;
       /**
        * <code>bool auto_save = 18;</code>
+       * @return The autoSave.
        */
+      @java.lang.Override
       public boolean getAutoSave() {
         return autoSave_;
       }
       /**
        * <code>bool auto_save = 18;</code>
+       * @param value The autoSave to set.
+       * @return This builder for chaining.
        */
       public Builder setAutoSave(boolean value) {
         
@@ -9138,6 +9500,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool auto_save = 18;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAutoSave() {
         
@@ -9149,12 +9512,16 @@ public final class MetaOuterClass {
       private boolean lightweight_ ;
       /**
        * <code>bool lightweight = 19;</code>
+       * @return The lightweight.
        */
+      @java.lang.Override
       public boolean getLightweight() {
         return lightweight_;
       }
       /**
        * <code>bool lightweight = 19;</code>
+       * @param value The lightweight to set.
+       * @return This builder for chaining.
        */
       public Builder setLightweight(boolean value) {
         
@@ -9164,6 +9531,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool lightweight = 19;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLightweight() {
         
@@ -9177,12 +9545,14 @@ public final class MetaOuterClass {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 20;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 20;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -9294,12 +9664,14 @@ public final class MetaOuterClass {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> versionBuilder_;
       /**
        * <code>.Messages.Revision version = 21;</code>
+       * @return Whether the version field is set.
        */
       public boolean hasVersion() {
         return versionBuilder_ != null || version_ != null;
       }
       /**
        * <code>.Messages.Revision version = 21;</code>
+       * @return The version.
        */
       public Messages.Vector.Revision getVersion() {
         if (versionBuilder_ == null) {
@@ -9411,12 +9783,14 @@ public final class MetaOuterClass {
           Messages.Vector.Extrema, Messages.Vector.Extrema.Builder, Messages.Vector.ExtremaOrBuilder> boundsBuilder_;
       /**
        * <code>.Messages.Extrema bounds = 22;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
       }
       /**
        * <code>.Messages.Extrema bounds = 22;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -9526,6 +9900,7 @@ public final class MetaOuterClass {
       private java.lang.Object url_ = "";
       /**
        * <code>string url = 23;</code>
+       * @return The url.
        */
       public java.lang.String getUrl() {
         java.lang.Object ref = url_;
@@ -9541,6 +9916,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string url = 23;</code>
+       * @return The bytes for url.
        */
       public com.google.protobuf.ByteString
           getUrlBytes() {
@@ -9557,6 +9933,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string url = 23;</code>
+       * @param value The url to set.
+       * @return This builder for chaining.
        */
       public Builder setUrl(
           java.lang.String value) {
@@ -9570,6 +9948,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string url = 23;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUrl() {
         
@@ -9579,6 +9958,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string url = 23;</code>
+       * @param value The bytes for url to set.
+       * @return This builder for chaining.
        */
       public Builder setUrlBytes(
           com.google.protobuf.ByteString value) {
@@ -9597,12 +9978,14 @@ public final class MetaOuterClass {
           Messages.MetaOuterClass.GraphicsControl, Messages.MetaOuterClass.GraphicsControl.Builder, Messages.MetaOuterClass.GraphicsControlOrBuilder> appearanceBuilder_;
       /**
        * <code>.Messages.GraphicsControl appearance = 24;</code>
+       * @return Whether the appearance field is set.
        */
       public boolean hasAppearance() {
         return appearanceBuilder_ != null || appearance_ != null;
       }
       /**
        * <code>.Messages.GraphicsControl appearance = 24;</code>
+       * @return The appearance.
        */
       public Messages.MetaOuterClass.GraphicsControl getAppearance() {
         if (appearanceBuilder_ == null) {
@@ -9722,6 +10105,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @return A list containing the children.
        */
       public java.util.List<java.lang.Long>
           getChildrenList() {
@@ -9734,6 +10118,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @return The count of children.
        */
       public int getChildrenCount() {
         return children_.size();
@@ -9744,6 +10129,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @param index The index of the element to return.
+       * @return The children at the given index.
        */
       public long getChildren(int index) {
         return children_.getLong(index);
@@ -9754,6 +10141,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @param index The index to set the value at.
+       * @param value The children to set.
+       * @return This builder for chaining.
        */
       public Builder setChildren(
           int index, long value) {
@@ -9768,6 +10158,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @param value The children to add.
+       * @return This builder for chaining.
        */
       public Builder addChildren(long value) {
         ensureChildrenIsMutable();
@@ -9781,6 +10173,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @param values The children to add.
+       * @return This builder for chaining.
        */
       public Builder addAllChildren(
           java.lang.Iterable<? extends java.lang.Long> values) {
@@ -9796,6 +10190,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int64 children = 25;</code>
+       * @return This builder for chaining.
        */
       public Builder clearChildren() {
         children_ = emptyLongList();
@@ -9817,6 +10212,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @return A list containing the groups.
        */
       public java.util.List<java.lang.Integer>
           getGroupsList() {
@@ -9829,6 +10225,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @return The count of groups.
        */
       public int getGroupsCount() {
         return groups_.size();
@@ -9839,6 +10236,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @param index The index of the element to return.
+       * @return The groups at the given index.
        */
       public int getGroups(int index) {
         return groups_.getInt(index);
@@ -9849,6 +10248,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @param index The index to set the value at.
+       * @param value The groups to set.
+       * @return This builder for chaining.
        */
       public Builder setGroups(
           int index, int value) {
@@ -9863,6 +10265,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @param value The groups to add.
+       * @return This builder for chaining.
        */
       public Builder addGroups(int value) {
         ensureGroupsIsMutable();
@@ -9876,6 +10280,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @param values The groups to add.
+       * @return This builder for chaining.
        */
       public Builder addAllGroups(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -9891,6 +10297,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 groups = 26;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGroups() {
         groups_ = emptyIntList();
@@ -9912,6 +10319,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @return A list containing the loops.
        */
       public java.util.List<java.lang.Integer>
           getLoopsList() {
@@ -9924,6 +10332,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @return The count of loops.
        */
       public int getLoopsCount() {
         return loops_.size();
@@ -9934,6 +10343,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @param index The index of the element to return.
+       * @return The loops at the given index.
        */
       public int getLoops(int index) {
         return loops_.getInt(index);
@@ -9944,6 +10355,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @param index The index to set the value at.
+       * @param value The loops to set.
+       * @return This builder for chaining.
        */
       public Builder setLoops(
           int index, int value) {
@@ -9958,6 +10372,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @param value The loops to add.
+       * @return This builder for chaining.
        */
       public Builder addLoops(int value) {
         ensureLoopsIsMutable();
@@ -9971,6 +10387,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @param values The loops to add.
+       * @return This builder for chaining.
        */
       public Builder addAllLoops(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -9986,6 +10404,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 loops = 27;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLoops() {
         loops_ = emptyIntList();
@@ -10007,6 +10426,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @return A list containing the surfaces.
        */
       public java.util.List<java.lang.Integer>
           getSurfacesList() {
@@ -10019,6 +10439,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @return The count of surfaces.
        */
       public int getSurfacesCount() {
         return surfaces_.size();
@@ -10029,6 +10450,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @param index The index of the element to return.
+       * @return The surfaces at the given index.
        */
       public int getSurfaces(int index) {
         return surfaces_.getInt(index);
@@ -10039,6 +10462,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @param index The index to set the value at.
+       * @param value The surfaces to set.
+       * @return This builder for chaining.
        */
       public Builder setSurfaces(
           int index, int value) {
@@ -10053,6 +10479,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @param value The surfaces to add.
+       * @return This builder for chaining.
        */
       public Builder addSurfaces(int value) {
         ensureSurfacesIsMutable();
@@ -10066,6 +10494,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @param values The surfaces to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSurfaces(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -10081,6 +10511,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 surfaces = 28;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSurfaces() {
         surfaces_ = emptyIntList();
@@ -10102,6 +10533,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @return A list containing the volumes.
        */
       public java.util.List<java.lang.Integer>
           getVolumesList() {
@@ -10114,6 +10546,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @return The count of volumes.
        */
       public int getVolumesCount() {
         return volumes_.size();
@@ -10124,6 +10557,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @param index The index of the element to return.
+       * @return The volumes at the given index.
        */
       public int getVolumes(int index) {
         return volumes_.getInt(index);
@@ -10134,6 +10569,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @param index The index to set the value at.
+       * @param value The volumes to set.
+       * @return This builder for chaining.
        */
       public Builder setVolumes(
           int index, int value) {
@@ -10148,6 +10586,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @param value The volumes to add.
+       * @return This builder for chaining.
        */
       public Builder addVolumes(int value) {
         ensureVolumesIsMutable();
@@ -10161,6 +10601,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @param values The volumes to add.
+       * @return This builder for chaining.
        */
       public Builder addAllVolumes(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -10176,6 +10618,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated int32 volumes = 29;</code>
+       * @return This builder for chaining.
        */
       public Builder clearVolumes() {
         volumes_ = emptyIntList();
@@ -10197,6 +10640,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @return A list containing the globalTransform.
        */
       public java.util.List<java.lang.Double>
           getGlobalTransformList() {
@@ -10209,6 +10653,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @return The count of globalTransform.
        */
       public int getGlobalTransformCount() {
         return globalTransform_.size();
@@ -10219,6 +10664,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @param index The index of the element to return.
+       * @return The globalTransform at the given index.
        */
       public double getGlobalTransform(int index) {
         return globalTransform_.getDouble(index);
@@ -10229,6 +10676,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @param index The index to set the value at.
+       * @param value The globalTransform to set.
+       * @return This builder for chaining.
        */
       public Builder setGlobalTransform(
           int index, double value) {
@@ -10243,6 +10693,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @param value The globalTransform to add.
+       * @return This builder for chaining.
        */
       public Builder addGlobalTransform(double value) {
         ensureGlobalTransformIsMutable();
@@ -10256,6 +10708,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @param values The globalTransform to add.
+       * @return This builder for chaining.
        */
       public Builder addAllGlobalTransform(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -10271,6 +10725,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_transform = 30;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGlobalTransform() {
         globalTransform_ = emptyDoubleList();
@@ -10292,6 +10747,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @return A list containing the globalRate.
        */
       public java.util.List<java.lang.Double>
           getGlobalRateList() {
@@ -10304,6 +10760,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @return The count of globalRate.
        */
       public int getGlobalRateCount() {
         return globalRate_.size();
@@ -10314,6 +10771,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @param index The index of the element to return.
+       * @return The globalRate at the given index.
        */
       public double getGlobalRate(int index) {
         return globalRate_.getDouble(index);
@@ -10324,6 +10783,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @param index The index to set the value at.
+       * @param value The globalRate to set.
+       * @return This builder for chaining.
        */
       public Builder setGlobalRate(
           int index, double value) {
@@ -10338,6 +10800,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @param value The globalRate to add.
+       * @return This builder for chaining.
        */
       public Builder addGlobalRate(double value) {
         ensureGlobalRateIsMutable();
@@ -10351,6 +10815,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @param values The globalRate to add.
+       * @return This builder for chaining.
        */
       public Builder addAllGlobalRate(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -10366,6 +10832,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_rate = 31;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGlobalRate() {
         globalRate_ = emptyDoubleList();
@@ -10387,6 +10854,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @return A list containing the globalAccel.
        */
       public java.util.List<java.lang.Double>
           getGlobalAccelList() {
@@ -10399,6 +10867,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @return The count of globalAccel.
        */
       public int getGlobalAccelCount() {
         return globalAccel_.size();
@@ -10409,6 +10878,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @param index The index of the element to return.
+       * @return The globalAccel at the given index.
        */
       public double getGlobalAccel(int index) {
         return globalAccel_.getDouble(index);
@@ -10419,6 +10890,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @param index The index to set the value at.
+       * @param value The globalAccel to set.
+       * @return This builder for chaining.
        */
       public Builder setGlobalAccel(
           int index, double value) {
@@ -10433,6 +10907,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @param value The globalAccel to add.
+       * @return This builder for chaining.
        */
       public Builder addGlobalAccel(double value) {
         ensureGlobalAccelIsMutable();
@@ -10446,6 +10922,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @param values The globalAccel to add.
+       * @return This builder for chaining.
        */
       public Builder addAllGlobalAccel(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -10461,6 +10939,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated double global_accel = 32;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGlobalAccel() {
         globalAccel_ = emptyDoubleList();
@@ -10482,6 +10961,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @return A list containing the properties.
        */
       public com.google.protobuf.ProtocolStringList
           getPropertiesList() {
@@ -10493,6 +10973,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @return The count of properties.
        */
       public int getPropertiesCount() {
         return properties_.size();
@@ -10503,6 +10984,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param index The index of the element to return.
+       * @return The properties at the given index.
        */
       public java.lang.String getProperties(int index) {
         return properties_.get(index);
@@ -10513,6 +10996,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the properties at the given index.
        */
       public com.google.protobuf.ByteString
           getPropertiesBytes(int index) {
@@ -10524,6 +11009,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param index The index to set the value at.
+       * @param value The properties to set.
+       * @return This builder for chaining.
        */
       public Builder setProperties(
           int index, java.lang.String value) {
@@ -10541,6 +11029,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param value The properties to add.
+       * @return This builder for chaining.
        */
       public Builder addProperties(
           java.lang.String value) {
@@ -10558,6 +11048,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param values The properties to add.
+       * @return This builder for chaining.
        */
       public Builder addAllProperties(
           java.lang.Iterable<java.lang.String> values) {
@@ -10573,6 +11065,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @return This builder for chaining.
        */
       public Builder clearProperties() {
         properties_ = com.google.protobuf.LazyStringArrayList.EMPTY;
@@ -10586,6 +11079,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated string properties = 33;</code>
+       * @param value The bytes of the properties to add.
+       * @return This builder for chaining.
        */
       public Builder addPropertiesBytes(
           com.google.protobuf.ByteString value) {
@@ -10920,6 +11415,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @return A list containing the symbolTransform.
        */
       public java.util.List<java.lang.Float>
           getSymbolTransformList() {
@@ -10928,18 +11424,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @return The count of symbolTransform.
        */
       public int getSymbolTransformCount() {
         return symbolTransform_.size();
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @param index The index of the element to return.
+       * @return The symbolTransform at the given index.
        */
       public float getSymbolTransform(int index) {
         return symbolTransform_.getFloat(index);
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @param index The index to set the value at.
+       * @param value The symbolTransform to set.
+       * @return This builder for chaining.
        */
       public Builder setSymbolTransform(
           int index, float value) {
@@ -10950,6 +11452,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @param value The symbolTransform to add.
+       * @return This builder for chaining.
        */
       public Builder addSymbolTransform(float value) {
         ensureSymbolTransformIsMutable();
@@ -10959,6 +11463,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @param values The symbolTransform to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSymbolTransform(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -10970,6 +11476,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated float symbol_transform = 35;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSymbolTransform() {
         symbolTransform_ = emptyFloatList();
@@ -10985,7 +11492,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 length_units = 40;</code>
+       * @return The lengthUnits.
        */
+      @java.lang.Override
       public int getLengthUnits() {
         return lengthUnits_;
       }
@@ -10995,6 +11504,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 length_units = 40;</code>
+       * @param value The lengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setLengthUnits(int value) {
         
@@ -11008,6 +11519,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>uint32 length_units = 40;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLengthUnits() {
         
@@ -11019,20 +11531,24 @@ public final class MetaOuterClass {
       private int geometricLengthUnits_ ;
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 geometric_length_units = 41;</code>
+       * @return The geometricLengthUnits.
        */
+      @java.lang.Override
       public int getGeometricLengthUnits() {
         return geometricLengthUnits_;
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 geometric_length_units = 41;</code>
+       * @param value The geometricLengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setGeometricLengthUnits(int value) {
         
@@ -11042,10 +11558,11 @@ public final class MetaOuterClass {
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 geometric_length_units = 41;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGeometricLengthUnits() {
         
@@ -11086,7 +11603,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Meta(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -11112,59 +11640,72 @@ public final class MetaOuterClass {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>repeated double center = 2;</code>
+     * @return A list containing the center.
      */
     java.util.List<java.lang.Double> getCenterList();
     /**
      * <code>repeated double center = 2;</code>
+     * @return The count of center.
      */
     int getCenterCount();
     /**
      * <code>repeated double center = 2;</code>
+     * @param index The index of the element to return.
+     * @return The center at the given index.
      */
     double getCenter(int index);
 
     /**
      * <code>repeated double normal = 3;</code>
+     * @return A list containing the normal.
      */
     java.util.List<java.lang.Double> getNormalList();
     /**
      * <code>repeated double normal = 3;</code>
+     * @return The count of normal.
      */
     int getNormalCount();
     /**
      * <code>repeated double normal = 3;</code>
+     * @param index The index of the element to return.
+     * @return The normal at the given index.
      */
     double getNormal(int index);
 
     /**
      * <code>bool intersect = 4;</code>
+     * @return The intersect.
      */
     boolean getIntersect();
 
     /**
      * <code>bool negative = 5;</code>
+     * @return The negative.
      */
     boolean getNegative();
 
     /**
      * <code>bool positive = 6;</code>
+     * @return The positive.
      */
     boolean getPositive();
   }
   /**
    * Protobuf type {@code Messages.SliceControl}
    */
-  public  static final class SliceControl extends
+  public static final class SliceControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.SliceControl)
       SliceControlOrBuilder {
@@ -11191,113 +11732,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private SliceControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 17: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                center_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              center_.addDouble(input.readDouble());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                center_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                center_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 25: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                normal_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              normal_.addDouble(input.readDouble());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                normal_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                normal_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 32: {
-
-              intersect_ = input.readBool();
-              break;
-            }
-            case 40: {
-
-              negative_ = input.readBool();
-              break;
-            }
-            case 48: {
-
-              positive_ = input.readBool();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          center_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          normal_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_SliceControl_descriptor;
@@ -11315,7 +11749,9 @@ public final class MetaOuterClass {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -11330,7 +11766,9 @@ public final class MetaOuterClass {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -11349,19 +11787,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.DoubleList center_;
     /**
      * <code>repeated double center = 2;</code>
+     * @return A list containing the center.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getCenterList() {
       return center_;
     }
     /**
      * <code>repeated double center = 2;</code>
+     * @return The count of center.
      */
     public int getCenterCount() {
       return center_.size();
     }
     /**
      * <code>repeated double center = 2;</code>
+     * @param index The index of the element to return.
+     * @return The center at the given index.
      */
     public double getCenter(int index) {
       return center_.getDouble(index);
@@ -11372,19 +11815,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.DoubleList normal_;
     /**
      * <code>repeated double normal = 3;</code>
+     * @return A list containing the normal.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getNormalList() {
       return normal_;
     }
     /**
      * <code>repeated double normal = 3;</code>
+     * @return The count of normal.
      */
     public int getNormalCount() {
       return normal_.size();
     }
     /**
      * <code>repeated double normal = 3;</code>
+     * @param index The index of the element to return.
+     * @return The normal at the given index.
      */
     public double getNormal(int index) {
       return normal_.getDouble(index);
@@ -11395,7 +11843,9 @@ public final class MetaOuterClass {
     private boolean intersect_;
     /**
      * <code>bool intersect = 4;</code>
+     * @return The intersect.
      */
+    @java.lang.Override
     public boolean getIntersect() {
       return intersect_;
     }
@@ -11404,7 +11854,9 @@ public final class MetaOuterClass {
     private boolean negative_;
     /**
      * <code>bool negative = 5;</code>
+     * @return The negative.
      */
+    @java.lang.Override
     public boolean getNegative() {
       return negative_;
     }
@@ -11413,7 +11865,9 @@ public final class MetaOuterClass {
     private boolean positive_;
     /**
      * <code>bool positive = 6;</code>
+     * @return The positive.
      */
+    @java.lang.Override
     public boolean getPositive() {
       return positive_;
     }
@@ -11433,7 +11887,7 @@ public final class MetaOuterClass {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (getCenterList().size() > 0) {
@@ -11459,7 +11913,7 @@ public final class MetaOuterClass {
       if (positive_ != false) {
         output.writeBool(6, positive_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -11468,7 +11922,7 @@ public final class MetaOuterClass {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       {
@@ -11505,7 +11959,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(6, positive_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -11532,7 +11986,7 @@ public final class MetaOuterClass {
           != other.getNegative()) return false;
       if (getPositive()
           != other.getPositive()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -11562,7 +12016,7 @@ public final class MetaOuterClass {
       hash = (37 * hash) + POSITIVE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getPositive());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -11679,18 +12133,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.SliceControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -11829,7 +12278,7 @@ public final class MetaOuterClass {
         if (other.getPositive() != false) {
           setPositive(other.getPositive());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -11844,17 +12293,82 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.SliceControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 17: {
+                double v = input.readDouble();
+                ensureCenterIsMutable();
+                center_.addDouble(v);
+                break;
+              } // case 17
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureCenterIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  center_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 25: {
+                double v = input.readDouble();
+                ensureNormalIsMutable();
+                normal_.addDouble(v);
+                break;
+              } // case 25
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureNormalIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  normal_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 32: {
+                intersect_ = input.readBool();
+
+                break;
+              } // case 32
+              case 40: {
+                negative_ = input.readBool();
+
+                break;
+              } // case 40
+              case 48: {
+                positive_ = input.readBool();
+
+                break;
+              } // case 48
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.SliceControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -11862,6 +12376,7 @@ public final class MetaOuterClass {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -11877,6 +12392,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -11893,6 +12409,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -11906,6 +12424,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -11915,6 +12434,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -11937,6 +12458,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @return A list containing the center.
        */
       public java.util.List<java.lang.Double>
           getCenterList() {
@@ -11945,18 +12467,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @return The count of center.
        */
       public int getCenterCount() {
         return center_.size();
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @param index The index of the element to return.
+       * @return The center at the given index.
        */
       public double getCenter(int index) {
         return center_.getDouble(index);
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @param index The index to set the value at.
+       * @param value The center to set.
+       * @return This builder for chaining.
        */
       public Builder setCenter(
           int index, double value) {
@@ -11967,6 +12495,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @param value The center to add.
+       * @return This builder for chaining.
        */
       public Builder addCenter(double value) {
         ensureCenterIsMutable();
@@ -11976,6 +12506,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @param values The center to add.
+       * @return This builder for chaining.
        */
       public Builder addAllCenter(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -11987,6 +12519,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double center = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCenter() {
         center_ = emptyDoubleList();
@@ -12004,6 +12537,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @return A list containing the normal.
        */
       public java.util.List<java.lang.Double>
           getNormalList() {
@@ -12012,18 +12546,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @return The count of normal.
        */
       public int getNormalCount() {
         return normal_.size();
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @param index The index of the element to return.
+       * @return The normal at the given index.
        */
       public double getNormal(int index) {
         return normal_.getDouble(index);
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @param index The index to set the value at.
+       * @param value The normal to set.
+       * @return This builder for chaining.
        */
       public Builder setNormal(
           int index, double value) {
@@ -12034,6 +12574,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @param value The normal to add.
+       * @return This builder for chaining.
        */
       public Builder addNormal(double value) {
         ensureNormalIsMutable();
@@ -12043,6 +12585,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @param values The normal to add.
+       * @return This builder for chaining.
        */
       public Builder addAllNormal(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -12054,6 +12598,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated double normal = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearNormal() {
         normal_ = emptyDoubleList();
@@ -12065,12 +12610,16 @@ public final class MetaOuterClass {
       private boolean intersect_ ;
       /**
        * <code>bool intersect = 4;</code>
+       * @return The intersect.
        */
+      @java.lang.Override
       public boolean getIntersect() {
         return intersect_;
       }
       /**
        * <code>bool intersect = 4;</code>
+       * @param value The intersect to set.
+       * @return This builder for chaining.
        */
       public Builder setIntersect(boolean value) {
         
@@ -12080,6 +12629,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool intersect = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIntersect() {
         
@@ -12091,12 +12641,16 @@ public final class MetaOuterClass {
       private boolean negative_ ;
       /**
        * <code>bool negative = 5;</code>
+       * @return The negative.
        */
+      @java.lang.Override
       public boolean getNegative() {
         return negative_;
       }
       /**
        * <code>bool negative = 5;</code>
+       * @param value The negative to set.
+       * @return This builder for chaining.
        */
       public Builder setNegative(boolean value) {
         
@@ -12106,6 +12660,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool negative = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearNegative() {
         
@@ -12117,12 +12672,16 @@ public final class MetaOuterClass {
       private boolean positive_ ;
       /**
        * <code>bool positive = 6;</code>
+       * @return The positive.
        */
+      @java.lang.Override
       public boolean getPositive() {
         return positive_;
       }
       /**
        * <code>bool positive = 6;</code>
+       * @param value The positive to set.
+       * @return This builder for chaining.
        */
       public Builder setPositive(boolean value) {
         
@@ -12132,6 +12691,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool positive = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPositive() {
         
@@ -12172,7 +12732,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SliceControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -12202,6 +12773,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @return A list containing the subject.
      */
     java.util.List<java.lang.Float> getSubjectList();
     /**
@@ -12210,6 +12782,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @return The count of subject.
      */
     int getSubjectCount();
     /**
@@ -12218,6 +12791,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @param index The index of the element to return.
+     * @return The subject at the given index.
      */
     float getSubject(int index);
 
@@ -12227,6 +12802,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @return A list containing the offset.
      */
     java.util.List<java.lang.Float> getOffsetList();
     /**
@@ -12235,6 +12811,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @return The count of offset.
      */
     int getOffsetCount();
     /**
@@ -12243,6 +12820,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @param index The index of the element to return.
+     * @return The offset at the given index.
      */
     float getOffset(int index);
 
@@ -12252,6 +12831,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @return A list containing the angle.
      */
     java.util.List<java.lang.Float> getAngleList();
     /**
@@ -12260,6 +12840,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @return The count of angle.
      */
     int getAngleCount();
     /**
@@ -12268,46 +12849,56 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @param index The index of the element to return.
+     * @return The angle at the given index.
      */
     float getAngle(int index);
 
     /**
      * <code>float scene_time = 4;</code>
+     * @return The sceneTime.
      */
     float getSceneTime();
 
     /**
      * <code>float magnification = 5;</code>
+     * @return The magnification.
      */
     float getMagnification();
 
     /**
      * <code>float time_constant = 6;</code>
+     * @return The timeConstant.
      */
     float getTimeConstant();
 
     /**
      * <code>float pan_sensitivity = 7;</code>
+     * @return The panSensitivity.
      */
     float getPanSensitivity();
 
     /**
      * <code>float rotation_sensitivity = 8;</code>
+     * @return The rotationSensitivity.
      */
     float getRotationSensitivity();
 
     /**
      * <code>float zoom_sensitivity = 9;</code>
+     * @return The zoomSensitivity.
      */
     float getZoomSensitivity();
 
     /**
      * <code>float znear = 10;</code>
+     * @return The znear.
      */
     float getZnear();
 
     /**
      * <code>float zfar = 11;</code>
+     * @return The zfar.
      */
     float getZfar();
 
@@ -12317,19 +12908,24 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>float aov = 12;</code>
+     * @return The aov.
      */
     float getAov();
 
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @return A list containing the resolution.
      */
     java.util.List<java.lang.Integer> getResolutionList();
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @return The count of resolution.
      */
     int getResolutionCount();
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @param index The index of the element to return.
+     * @return The resolution at the given index.
      */
     int getResolution(int index);
 
@@ -12339,28 +12935,32 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>bool perspective = 15;</code>
+     * @return The perspective.
      */
     boolean getPerspective();
 
     /**
      * <code>bool smooth = 16;</code>
+     * @return The smooth.
      */
     boolean getSmooth();
 
     /**
      * <code>bool orbit = 17;</code>
+     * @return The orbit.
      */
     boolean getOrbit();
 
     /**
      * <code>bool follow = 18;</code>
+     * @return The follow.
      */
     boolean getFollow();
   }
   /**
    * Protobuf type {@code Messages.CameraControl}
    */
-  public  static final class CameraControl extends
+  public static final class CameraControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.CameraControl)
       CameraControlOrBuilder {
@@ -12388,205 +12988,6 @@ public final class MetaOuterClass {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private CameraControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 13: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                subject_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              subject_.addFloat(input.readFloat());
-              break;
-            }
-            case 10: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                subject_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                subject_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 21: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                offset_ = newFloatList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              offset_.addFloat(input.readFloat());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                offset_ = newFloatList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                offset_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 29: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                angle_ = newFloatList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              angle_.addFloat(input.readFloat());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                angle_ = newFloatList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                angle_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 37: {
-
-              sceneTime_ = input.readFloat();
-              break;
-            }
-            case 45: {
-
-              magnification_ = input.readFloat();
-              break;
-            }
-            case 53: {
-
-              timeConstant_ = input.readFloat();
-              break;
-            }
-            case 61: {
-
-              panSensitivity_ = input.readFloat();
-              break;
-            }
-            case 69: {
-
-              rotationSensitivity_ = input.readFloat();
-              break;
-            }
-            case 77: {
-
-              zoomSensitivity_ = input.readFloat();
-              break;
-            }
-            case 85: {
-
-              znear_ = input.readFloat();
-              break;
-            }
-            case 93: {
-
-              zfar_ = input.readFloat();
-              break;
-            }
-            case 101: {
-
-              aov_ = input.readFloat();
-              break;
-            }
-            case 104: {
-              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
-                resolution_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              resolution_.addInt(input.readUInt32());
-              break;
-            }
-            case 106: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000008) != 0) && input.getBytesUntilLimit() > 0) {
-                resolution_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                resolution_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 120: {
-
-              perspective_ = input.readBool();
-              break;
-            }
-            case 128: {
-
-              smooth_ = input.readBool();
-              break;
-            }
-            case 136: {
-
-              orbit_ = input.readBool();
-              break;
-            }
-            case 144: {
-
-              follow_ = input.readBool();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          subject_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          offset_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          angle_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000008) != 0)) {
-          resolution_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.MetaOuterClass.internal_static_Messages_CameraControl_descriptor;
@@ -12608,7 +13009,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @return A list containing the subject.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getSubjectList() {
       return subject_;
@@ -12619,6 +13022,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @return The count of subject.
      */
     public int getSubjectCount() {
       return subject_.size();
@@ -12629,6 +13033,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float subject = 1;</code>
+     * @param index The index of the element to return.
+     * @return The subject at the given index.
      */
     public float getSubject(int index) {
       return subject_.getFloat(index);
@@ -12643,7 +13049,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @return A list containing the offset.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getOffsetList() {
       return offset_;
@@ -12654,6 +13062,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @return The count of offset.
      */
     public int getOffsetCount() {
       return offset_.size();
@@ -12664,6 +13073,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float offset = 2;</code>
+     * @param index The index of the element to return.
+     * @return The offset at the given index.
      */
     public float getOffset(int index) {
       return offset_.getFloat(index);
@@ -12678,7 +13089,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @return A list containing the angle.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getAngleList() {
       return angle_;
@@ -12689,6 +13102,7 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @return The count of angle.
      */
     public int getAngleCount() {
       return angle_.size();
@@ -12699,6 +13113,8 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>repeated float angle = 3;</code>
+     * @param index The index of the element to return.
+     * @return The angle at the given index.
      */
     public float getAngle(int index) {
       return angle_.getFloat(index);
@@ -12709,7 +13125,9 @@ public final class MetaOuterClass {
     private float sceneTime_;
     /**
      * <code>float scene_time = 4;</code>
+     * @return The sceneTime.
      */
+    @java.lang.Override
     public float getSceneTime() {
       return sceneTime_;
     }
@@ -12718,7 +13136,9 @@ public final class MetaOuterClass {
     private float magnification_;
     /**
      * <code>float magnification = 5;</code>
+     * @return The magnification.
      */
+    @java.lang.Override
     public float getMagnification() {
       return magnification_;
     }
@@ -12727,7 +13147,9 @@ public final class MetaOuterClass {
     private float timeConstant_;
     /**
      * <code>float time_constant = 6;</code>
+     * @return The timeConstant.
      */
+    @java.lang.Override
     public float getTimeConstant() {
       return timeConstant_;
     }
@@ -12736,7 +13158,9 @@ public final class MetaOuterClass {
     private float panSensitivity_;
     /**
      * <code>float pan_sensitivity = 7;</code>
+     * @return The panSensitivity.
      */
+    @java.lang.Override
     public float getPanSensitivity() {
       return panSensitivity_;
     }
@@ -12745,7 +13169,9 @@ public final class MetaOuterClass {
     private float rotationSensitivity_;
     /**
      * <code>float rotation_sensitivity = 8;</code>
+     * @return The rotationSensitivity.
      */
+    @java.lang.Override
     public float getRotationSensitivity() {
       return rotationSensitivity_;
     }
@@ -12754,7 +13180,9 @@ public final class MetaOuterClass {
     private float zoomSensitivity_;
     /**
      * <code>float zoom_sensitivity = 9;</code>
+     * @return The zoomSensitivity.
      */
+    @java.lang.Override
     public float getZoomSensitivity() {
       return zoomSensitivity_;
     }
@@ -12763,7 +13191,9 @@ public final class MetaOuterClass {
     private float znear_;
     /**
      * <code>float znear = 10;</code>
+     * @return The znear.
      */
+    @java.lang.Override
     public float getZnear() {
       return znear_;
     }
@@ -12772,7 +13202,9 @@ public final class MetaOuterClass {
     private float zfar_;
     /**
      * <code>float zfar = 11;</code>
+     * @return The zfar.
      */
+    @java.lang.Override
     public float getZfar() {
       return zfar_;
     }
@@ -12785,7 +13217,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>float aov = 12;</code>
+     * @return The aov.
      */
+    @java.lang.Override
     public float getAov() {
       return aov_;
     }
@@ -12794,19 +13228,24 @@ public final class MetaOuterClass {
     private com.google.protobuf.Internal.IntList resolution_;
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @return A list containing the resolution.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getResolutionList() {
       return resolution_;
     }
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @return The count of resolution.
      */
     public int getResolutionCount() {
       return resolution_.size();
     }
     /**
      * <code>repeated uint32 resolution = 13;</code>
+     * @param index The index of the element to return.
+     * @return The resolution at the given index.
      */
     public int getResolution(int index) {
       return resolution_.getInt(index);
@@ -12821,7 +13260,9 @@ public final class MetaOuterClass {
      * </pre>
      *
      * <code>bool perspective = 15;</code>
+     * @return The perspective.
      */
+    @java.lang.Override
     public boolean getPerspective() {
       return perspective_;
     }
@@ -12830,7 +13271,9 @@ public final class MetaOuterClass {
     private boolean smooth_;
     /**
      * <code>bool smooth = 16;</code>
+     * @return The smooth.
      */
+    @java.lang.Override
     public boolean getSmooth() {
       return smooth_;
     }
@@ -12839,7 +13282,9 @@ public final class MetaOuterClass {
     private boolean orbit_;
     /**
      * <code>bool orbit = 17;</code>
+     * @return The orbit.
      */
+    @java.lang.Override
     public boolean getOrbit() {
       return orbit_;
     }
@@ -12848,7 +13293,9 @@ public final class MetaOuterClass {
     private boolean follow_;
     /**
      * <code>bool follow = 18;</code>
+     * @return The follow.
      */
+    @java.lang.Override
     public boolean getFollow() {
       return follow_;
     }
@@ -12889,31 +13336,31 @@ public final class MetaOuterClass {
       for (int i = 0; i < angle_.size(); i++) {
         output.writeFloatNoTag(angle_.getFloat(i));
       }
-      if (sceneTime_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(sceneTime_) != 0) {
         output.writeFloat(4, sceneTime_);
       }
-      if (magnification_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(magnification_) != 0) {
         output.writeFloat(5, magnification_);
       }
-      if (timeConstant_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(timeConstant_) != 0) {
         output.writeFloat(6, timeConstant_);
       }
-      if (panSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(panSensitivity_) != 0) {
         output.writeFloat(7, panSensitivity_);
       }
-      if (rotationSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(rotationSensitivity_) != 0) {
         output.writeFloat(8, rotationSensitivity_);
       }
-      if (zoomSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(zoomSensitivity_) != 0) {
         output.writeFloat(9, zoomSensitivity_);
       }
-      if (znear_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(znear_) != 0) {
         output.writeFloat(10, znear_);
       }
-      if (zfar_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(zfar_) != 0) {
         output.writeFloat(11, zfar_);
       }
-      if (aov_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(aov_) != 0) {
         output.writeFloat(12, aov_);
       }
       if (getResolutionList().size() > 0) {
@@ -12935,7 +13382,7 @@ public final class MetaOuterClass {
       if (follow_ != false) {
         output.writeBool(18, follow_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -12977,39 +13424,39 @@ public final class MetaOuterClass {
         }
         angleMemoizedSerializedSize = dataSize;
       }
-      if (sceneTime_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(sceneTime_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(4, sceneTime_);
       }
-      if (magnification_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(magnification_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(5, magnification_);
       }
-      if (timeConstant_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(timeConstant_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(6, timeConstant_);
       }
-      if (panSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(panSensitivity_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(7, panSensitivity_);
       }
-      if (rotationSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(rotationSensitivity_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(8, rotationSensitivity_);
       }
-      if (zoomSensitivity_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(zoomSensitivity_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(9, zoomSensitivity_);
       }
-      if (znear_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(znear_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(10, znear_);
       }
-      if (zfar_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(zfar_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(11, zfar_);
       }
-      if (aov_ != 0F) {
+      if (java.lang.Float.floatToRawIntBits(aov_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(12, aov_);
       }
@@ -13043,7 +13490,7 @@ public final class MetaOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(18, follow_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -13101,7 +13548,7 @@ public final class MetaOuterClass {
           != other.getOrbit()) return false;
       if (getFollow()
           != other.getFollow()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -13167,7 +13614,7 @@ public final class MetaOuterClass {
       hash = (37 * hash) + FOLLOW_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getFollow());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -13284,18 +13731,13 @@ public final class MetaOuterClass {
 
       // Construct using Messages.MetaOuterClass.CameraControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -13521,7 +13963,7 @@ public final class MetaOuterClass {
         if (other.getFollow() != false) {
           setFollow(other.getFollow());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -13536,17 +13978,159 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.MetaOuterClass.CameraControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 13: {
+                float v = input.readFloat();
+                ensureSubjectIsMutable();
+                subject_.addFloat(v);
+                break;
+              } // case 13
+              case 10: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSubjectIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  subject_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 10
+              case 21: {
+                float v = input.readFloat();
+                ensureOffsetIsMutable();
+                offset_.addFloat(v);
+                break;
+              } // case 21
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureOffsetIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  offset_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 29: {
+                float v = input.readFloat();
+                ensureAngleIsMutable();
+                angle_.addFloat(v);
+                break;
+              } // case 29
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureAngleIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  angle_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 37: {
+                sceneTime_ = input.readFloat();
+
+                break;
+              } // case 37
+              case 45: {
+                magnification_ = input.readFloat();
+
+                break;
+              } // case 45
+              case 53: {
+                timeConstant_ = input.readFloat();
+
+                break;
+              } // case 53
+              case 61: {
+                panSensitivity_ = input.readFloat();
+
+                break;
+              } // case 61
+              case 69: {
+                rotationSensitivity_ = input.readFloat();
+
+                break;
+              } // case 69
+              case 77: {
+                zoomSensitivity_ = input.readFloat();
+
+                break;
+              } // case 77
+              case 85: {
+                znear_ = input.readFloat();
+
+                break;
+              } // case 85
+              case 93: {
+                zfar_ = input.readFloat();
+
+                break;
+              } // case 93
+              case 101: {
+                aov_ = input.readFloat();
+
+                break;
+              } // case 101
+              case 104: {
+                int v = input.readUInt32();
+                ensureResolutionIsMutable();
+                resolution_.addInt(v);
+                break;
+              } // case 104
+              case 106: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureResolutionIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  resolution_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 106
+              case 120: {
+                perspective_ = input.readBool();
+
+                break;
+              } // case 120
+              case 128: {
+                smooth_ = input.readBool();
+
+                break;
+              } // case 128
+              case 136: {
+                orbit_ = input.readBool();
+
+                break;
+              } // case 136
+              case 144: {
+                follow_ = input.readBool();
+
+                break;
+              } // case 144
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.MetaOuterClass.CameraControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -13564,6 +14148,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @return A list containing the subject.
        */
       public java.util.List<java.lang.Float>
           getSubjectList() {
@@ -13576,6 +14161,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @return The count of subject.
        */
       public int getSubjectCount() {
         return subject_.size();
@@ -13586,6 +14172,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @param index The index of the element to return.
+       * @return The subject at the given index.
        */
       public float getSubject(int index) {
         return subject_.getFloat(index);
@@ -13596,6 +14184,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @param index The index to set the value at.
+       * @param value The subject to set.
+       * @return This builder for chaining.
        */
       public Builder setSubject(
           int index, float value) {
@@ -13610,6 +14201,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @param value The subject to add.
+       * @return This builder for chaining.
        */
       public Builder addSubject(float value) {
         ensureSubjectIsMutable();
@@ -13623,6 +14216,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @param values The subject to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSubject(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -13638,6 +14233,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float subject = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSubject() {
         subject_ = emptyFloatList();
@@ -13659,6 +14255,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @return A list containing the offset.
        */
       public java.util.List<java.lang.Float>
           getOffsetList() {
@@ -13671,6 +14268,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @return The count of offset.
        */
       public int getOffsetCount() {
         return offset_.size();
@@ -13681,6 +14279,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @param index The index of the element to return.
+       * @return The offset at the given index.
        */
       public float getOffset(int index) {
         return offset_.getFloat(index);
@@ -13691,6 +14291,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @param index The index to set the value at.
+       * @param value The offset to set.
+       * @return This builder for chaining.
        */
       public Builder setOffset(
           int index, float value) {
@@ -13705,6 +14308,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @param value The offset to add.
+       * @return This builder for chaining.
        */
       public Builder addOffset(float value) {
         ensureOffsetIsMutable();
@@ -13718,6 +14323,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @param values The offset to add.
+       * @return This builder for chaining.
        */
       public Builder addAllOffset(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -13733,6 +14340,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float offset = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOffset() {
         offset_ = emptyFloatList();
@@ -13754,6 +14362,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @return A list containing the angle.
        */
       public java.util.List<java.lang.Float>
           getAngleList() {
@@ -13766,6 +14375,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @return The count of angle.
        */
       public int getAngleCount() {
         return angle_.size();
@@ -13776,6 +14386,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @param index The index of the element to return.
+       * @return The angle at the given index.
        */
       public float getAngle(int index) {
         return angle_.getFloat(index);
@@ -13786,6 +14398,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @param index The index to set the value at.
+       * @param value The angle to set.
+       * @return This builder for chaining.
        */
       public Builder setAngle(
           int index, float value) {
@@ -13800,6 +14415,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @param value The angle to add.
+       * @return This builder for chaining.
        */
       public Builder addAngle(float value) {
         ensureAngleIsMutable();
@@ -13813,6 +14430,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @param values The angle to add.
+       * @return This builder for chaining.
        */
       public Builder addAllAngle(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -13828,6 +14447,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>repeated float angle = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAngle() {
         angle_ = emptyFloatList();
@@ -13839,12 +14459,16 @@ public final class MetaOuterClass {
       private float sceneTime_ ;
       /**
        * <code>float scene_time = 4;</code>
+       * @return The sceneTime.
        */
+      @java.lang.Override
       public float getSceneTime() {
         return sceneTime_;
       }
       /**
        * <code>float scene_time = 4;</code>
+       * @param value The sceneTime to set.
+       * @return This builder for chaining.
        */
       public Builder setSceneTime(float value) {
         
@@ -13854,6 +14478,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float scene_time = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSceneTime() {
         
@@ -13865,12 +14490,16 @@ public final class MetaOuterClass {
       private float magnification_ ;
       /**
        * <code>float magnification = 5;</code>
+       * @return The magnification.
        */
+      @java.lang.Override
       public float getMagnification() {
         return magnification_;
       }
       /**
        * <code>float magnification = 5;</code>
+       * @param value The magnification to set.
+       * @return This builder for chaining.
        */
       public Builder setMagnification(float value) {
         
@@ -13880,6 +14509,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float magnification = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMagnification() {
         
@@ -13891,12 +14521,16 @@ public final class MetaOuterClass {
       private float timeConstant_ ;
       /**
        * <code>float time_constant = 6;</code>
+       * @return The timeConstant.
        */
+      @java.lang.Override
       public float getTimeConstant() {
         return timeConstant_;
       }
       /**
        * <code>float time_constant = 6;</code>
+       * @param value The timeConstant to set.
+       * @return This builder for chaining.
        */
       public Builder setTimeConstant(float value) {
         
@@ -13906,6 +14540,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float time_constant = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTimeConstant() {
         
@@ -13917,12 +14552,16 @@ public final class MetaOuterClass {
       private float panSensitivity_ ;
       /**
        * <code>float pan_sensitivity = 7;</code>
+       * @return The panSensitivity.
        */
+      @java.lang.Override
       public float getPanSensitivity() {
         return panSensitivity_;
       }
       /**
        * <code>float pan_sensitivity = 7;</code>
+       * @param value The panSensitivity to set.
+       * @return This builder for chaining.
        */
       public Builder setPanSensitivity(float value) {
         
@@ -13932,6 +14571,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float pan_sensitivity = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPanSensitivity() {
         
@@ -13943,12 +14583,16 @@ public final class MetaOuterClass {
       private float rotationSensitivity_ ;
       /**
        * <code>float rotation_sensitivity = 8;</code>
+       * @return The rotationSensitivity.
        */
+      @java.lang.Override
       public float getRotationSensitivity() {
         return rotationSensitivity_;
       }
       /**
        * <code>float rotation_sensitivity = 8;</code>
+       * @param value The rotationSensitivity to set.
+       * @return This builder for chaining.
        */
       public Builder setRotationSensitivity(float value) {
         
@@ -13958,6 +14602,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float rotation_sensitivity = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearRotationSensitivity() {
         
@@ -13969,12 +14614,16 @@ public final class MetaOuterClass {
       private float zoomSensitivity_ ;
       /**
        * <code>float zoom_sensitivity = 9;</code>
+       * @return The zoomSensitivity.
        */
+      @java.lang.Override
       public float getZoomSensitivity() {
         return zoomSensitivity_;
       }
       /**
        * <code>float zoom_sensitivity = 9;</code>
+       * @param value The zoomSensitivity to set.
+       * @return This builder for chaining.
        */
       public Builder setZoomSensitivity(float value) {
         
@@ -13984,6 +14633,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float zoom_sensitivity = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearZoomSensitivity() {
         
@@ -13995,12 +14645,16 @@ public final class MetaOuterClass {
       private float znear_ ;
       /**
        * <code>float znear = 10;</code>
+       * @return The znear.
        */
+      @java.lang.Override
       public float getZnear() {
         return znear_;
       }
       /**
        * <code>float znear = 10;</code>
+       * @param value The znear to set.
+       * @return This builder for chaining.
        */
       public Builder setZnear(float value) {
         
@@ -14010,6 +14664,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float znear = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearZnear() {
         
@@ -14021,12 +14676,16 @@ public final class MetaOuterClass {
       private float zfar_ ;
       /**
        * <code>float zfar = 11;</code>
+       * @return The zfar.
        */
+      @java.lang.Override
       public float getZfar() {
         return zfar_;
       }
       /**
        * <code>float zfar = 11;</code>
+       * @param value The zfar to set.
+       * @return This builder for chaining.
        */
       public Builder setZfar(float value) {
         
@@ -14036,6 +14695,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>float zfar = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearZfar() {
         
@@ -14051,7 +14711,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float aov = 12;</code>
+       * @return The aov.
        */
+      @java.lang.Override
       public float getAov() {
         return aov_;
       }
@@ -14061,6 +14723,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float aov = 12;</code>
+       * @param value The aov to set.
+       * @return This builder for chaining.
        */
       public Builder setAov(float value) {
         
@@ -14074,6 +14738,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>float aov = 12;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAov() {
         
@@ -14091,6 +14756,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @return A list containing the resolution.
        */
       public java.util.List<java.lang.Integer>
           getResolutionList() {
@@ -14099,18 +14765,24 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @return The count of resolution.
        */
       public int getResolutionCount() {
         return resolution_.size();
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @param index The index of the element to return.
+       * @return The resolution at the given index.
        */
       public int getResolution(int index) {
         return resolution_.getInt(index);
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @param index The index to set the value at.
+       * @param value The resolution to set.
+       * @return This builder for chaining.
        */
       public Builder setResolution(
           int index, int value) {
@@ -14121,6 +14793,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @param value The resolution to add.
+       * @return This builder for chaining.
        */
       public Builder addResolution(int value) {
         ensureResolutionIsMutable();
@@ -14130,6 +14804,8 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @param values The resolution to add.
+       * @return This builder for chaining.
        */
       public Builder addAllResolution(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -14141,6 +14817,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>repeated uint32 resolution = 13;</code>
+       * @return This builder for chaining.
        */
       public Builder clearResolution() {
         resolution_ = emptyIntList();
@@ -14156,7 +14833,9 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool perspective = 15;</code>
+       * @return The perspective.
        */
+      @java.lang.Override
       public boolean getPerspective() {
         return perspective_;
       }
@@ -14166,6 +14845,8 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool perspective = 15;</code>
+       * @param value The perspective to set.
+       * @return This builder for chaining.
        */
       public Builder setPerspective(boolean value) {
         
@@ -14179,6 +14860,7 @@ public final class MetaOuterClass {
        * </pre>
        *
        * <code>bool perspective = 15;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPerspective() {
         
@@ -14190,12 +14872,16 @@ public final class MetaOuterClass {
       private boolean smooth_ ;
       /**
        * <code>bool smooth = 16;</code>
+       * @return The smooth.
        */
+      @java.lang.Override
       public boolean getSmooth() {
         return smooth_;
       }
       /**
        * <code>bool smooth = 16;</code>
+       * @param value The smooth to set.
+       * @return This builder for chaining.
        */
       public Builder setSmooth(boolean value) {
         
@@ -14205,6 +14891,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool smooth = 16;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSmooth() {
         
@@ -14216,12 +14903,16 @@ public final class MetaOuterClass {
       private boolean orbit_ ;
       /**
        * <code>bool orbit = 17;</code>
+       * @return The orbit.
        */
+      @java.lang.Override
       public boolean getOrbit() {
         return orbit_;
       }
       /**
        * <code>bool orbit = 17;</code>
+       * @param value The orbit to set.
+       * @return This builder for chaining.
        */
       public Builder setOrbit(boolean value) {
         
@@ -14231,6 +14922,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool orbit = 17;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOrbit() {
         
@@ -14242,12 +14934,16 @@ public final class MetaOuterClass {
       private boolean follow_ ;
       /**
        * <code>bool follow = 18;</code>
+       * @return The follow.
        */
+      @java.lang.Override
       public boolean getFollow() {
         return follow_;
       }
       /**
        * <code>bool follow = 18;</code>
+       * @param value The follow to set.
+       * @return This builder for chaining.
        */
       public Builder setFollow(boolean value) {
         
@@ -14257,6 +14953,7 @@ public final class MetaOuterClass {
       }
       /**
        * <code>bool follow = 18;</code>
+       * @return This builder for chaining.
        */
       public Builder clearFollow() {
         
@@ -14297,7 +14994,18 @@ public final class MetaOuterClass {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new CameraControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 

@@ -162,7 +162,7 @@ GPB_FINAL @interface GridControl : GPBMessage
 /** The number of items in @c gradingArray without causing the array to be created. */
 @property(nonatomic, readonly) NSUInteger gradingArray_Count;
 
-/** 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h) */
+/** 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h) */
 @property(nonatomic, readwrite) uint32_t lengthUnits;
 
 @property(nonatomic, readwrite) uint64_t targetN;
@@ -234,7 +234,7 @@ GPB_FINAL @interface MeshControl : GPBMessage
 /** Test to see if @c bounds has been set. */
 @property(nonatomic, readwrite) BOOL hasBounds;
 
-/** 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h) */
+/** 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h) */
 @property(nonatomic, readwrite) uint32_t lengthUnits;
 
 @property(nonatomic, readwrite) BOOL interior;
@@ -288,7 +288,7 @@ GPB_FINAL @interface TreeControl : GPBMessage
 /** reserved */
 @property(nonatomic, readwrite) uint32_t refDimensionality;
 
-/** 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h) */
+/** 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h) */
 @property(nonatomic, readwrite) uint32_t lengthUnits;
 
 /** reserved */
@@ -339,7 +339,7 @@ GPB_FINAL @interface Topology : GPBMessage
 /** Test to see if @c revision has been set. */
 @property(nonatomic, readwrite) BOOL hasRevision;
 
-/** as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7 */
+/** 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h) */
 @property(nonatomic, readwrite, copy, null_resettable) NSString *info;
 
 /** reserved */

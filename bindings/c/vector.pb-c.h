@@ -213,7 +213,7 @@ struct  Messages__Record64
    *reserved
    */
   /*
-   * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)
+   * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
    */
   uint32_t length_units;
   size_t n_requirements;

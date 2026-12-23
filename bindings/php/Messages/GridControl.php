@@ -30,7 +30,7 @@ class GridControl extends \Google\Protobuf\Internal\Message
      */
     private $grading;
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 8;</code>
      */
@@ -71,7 +71,7 @@ class GridControl extends \Google\Protobuf\Internal\Message
      *     @type float[]|\Google\Protobuf\Internal\RepeatedField $spacing
      *     @type float[]|\Google\Protobuf\Internal\RepeatedField $grading
      *     @type int $length_units
-     *           0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     *           0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *     @type int|string $target_n
      *     @type \Messages\Extrema $bounds
      *     @type bool[]|\Google\Protobuf\Internal\RepeatedField $symmetries
@@ -174,7 +174,7 @@ class GridControl extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 8;</code>
      * @return int
@@ -185,7 +185,7 @@ class GridControl extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>uint32 length_units = 8;</code>
      * @param int $var

@@ -85,7 +85,7 @@ struct  Messages__GridControl
   size_t n_grading;
   double *grading;
   /*
-   * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+   * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
    */
   uint32_t length_units;
   uint64_t target_n;
@@ -115,7 +115,7 @@ struct  Messages__MeshControl
   double node_radius;
   Messages__Extrema *bounds;
   /*
-   * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+   * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
    */
   uint32_t length_units;
   protobuf_c_boolean interior;
@@ -159,7 +159,7 @@ struct  Messages__TreeControl
    */
   uint32_t ref_dimensionality;
   /*
-   * 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)       
+   * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
    */
   uint32_t length_units;
   /*
@@ -182,7 +182,7 @@ struct  Messages__Topology
   char *filename;
   Messages__Revision *revision;
   /*
-   * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+   * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
    */
   char *info;
   /*

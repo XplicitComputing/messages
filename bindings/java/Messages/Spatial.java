@@ -44,23 +44,26 @@ public final class Spatial {
 
     /**
      * <code>uint32 opcode = 2;</code>
+     * @return The opcode.
      */
     int getOpcode();
 
     /**
      * <code>uint32 element_index = 3;</code>
+     * @return The elementIndex.
      */
     int getElementIndex();
 
     /**
      * <code>double value = 4;</code>
+     * @return The value.
      */
     double getValue();
   }
   /**
    * Protobuf type {@code Messages.Shape}
    */
-  public  static final class Shape extends
+  public static final class Shape extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Shape)
       ShapeOrBuilder {
@@ -85,71 +88,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Shape(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                dependencies_ = new java.util.ArrayList<Messages.Spatial.Shape>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              dependencies_.add(
-                  input.readMessage(Messages.Spatial.Shape.parser(), extensionRegistry));
-              break;
-            }
-            case 16: {
-
-              opcode_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              elementIndex_ = input.readUInt32();
-              break;
-            }
-            case 33: {
-
-              value_ = input.readDouble();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          dependencies_ = java.util.Collections.unmodifiableList(dependencies_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_Shape_descriptor;
@@ -168,12 +106,14 @@ public final class Spatial {
     /**
      * <code>repeated .Messages.Shape dependencies = 1;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Spatial.Shape> getDependenciesList() {
       return dependencies_;
     }
     /**
      * <code>repeated .Messages.Shape dependencies = 1;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Spatial.ShapeOrBuilder> 
         getDependenciesOrBuilderList() {
       return dependencies_;
@@ -181,18 +121,21 @@ public final class Spatial {
     /**
      * <code>repeated .Messages.Shape dependencies = 1;</code>
      */
+    @java.lang.Override
     public int getDependenciesCount() {
       return dependencies_.size();
     }
     /**
      * <code>repeated .Messages.Shape dependencies = 1;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.Shape getDependencies(int index) {
       return dependencies_.get(index);
     }
     /**
      * <code>repeated .Messages.Shape dependencies = 1;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.ShapeOrBuilder getDependenciesOrBuilder(
         int index) {
       return dependencies_.get(index);
@@ -202,7 +145,9 @@ public final class Spatial {
     private int opcode_;
     /**
      * <code>uint32 opcode = 2;</code>
+     * @return The opcode.
      */
+    @java.lang.Override
     public int getOpcode() {
       return opcode_;
     }
@@ -211,7 +156,9 @@ public final class Spatial {
     private int elementIndex_;
     /**
      * <code>uint32 element_index = 3;</code>
+     * @return The elementIndex.
      */
+    @java.lang.Override
     public int getElementIndex() {
       return elementIndex_;
     }
@@ -220,7 +167,9 @@ public final class Spatial {
     private double value_;
     /**
      * <code>double value = 4;</code>
+     * @return The value.
      */
+    @java.lang.Override
     public double getValue() {
       return value_;
     }
@@ -248,10 +197,10 @@ public final class Spatial {
       if (elementIndex_ != 0) {
         output.writeUInt32(3, elementIndex_);
       }
-      if (value_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(value_) != 0) {
         output.writeDouble(4, value_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -272,11 +221,11 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(3, elementIndex_);
       }
-      if (value_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(value_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(4, value_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -300,7 +249,7 @@ public final class Spatial {
       if (java.lang.Double.doubleToLongBits(getValue())
           != java.lang.Double.doubleToLongBits(
               other.getValue())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -322,7 +271,7 @@ public final class Spatial {
       hash = (37 * hash) + VALUE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getValue()));
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -439,29 +388,24 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.Shape.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getDependenciesFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
         if (dependenciesBuilder_ == null) {
           dependencies_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000001);
         } else {
+          dependencies_ = null;
           dependenciesBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000001);
         opcode_ = 0;
 
         elementIndex_ = 0;
@@ -590,7 +534,7 @@ public final class Spatial {
         if (other.getValue() != 0D) {
           setValue(other.getValue());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -605,17 +549,58 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.Shape parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                Messages.Spatial.Shape m =
+                    input.readMessage(
+                        Messages.Spatial.Shape.parser(),
+                        extensionRegistry);
+                if (dependenciesBuilder_ == null) {
+                  ensureDependenciesIsMutable();
+                  dependencies_.add(m);
+                } else {
+                  dependenciesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              case 16: {
+                opcode_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                elementIndex_ = input.readUInt32();
+
+                break;
+              } // case 24
+              case 33: {
+                value_ = input.readDouble();
+
+                break;
+              } // case 33
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.Shape) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -863,12 +848,16 @@ public final class Spatial {
       private int opcode_ ;
       /**
        * <code>uint32 opcode = 2;</code>
+       * @return The opcode.
        */
+      @java.lang.Override
       public int getOpcode() {
         return opcode_;
       }
       /**
        * <code>uint32 opcode = 2;</code>
+       * @param value The opcode to set.
+       * @return This builder for chaining.
        */
       public Builder setOpcode(int value) {
         
@@ -878,6 +867,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 opcode = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOpcode() {
         
@@ -889,12 +879,16 @@ public final class Spatial {
       private int elementIndex_ ;
       /**
        * <code>uint32 element_index = 3;</code>
+       * @return The elementIndex.
        */
+      @java.lang.Override
       public int getElementIndex() {
         return elementIndex_;
       }
       /**
        * <code>uint32 element_index = 3;</code>
+       * @param value The elementIndex to set.
+       * @return This builder for chaining.
        */
       public Builder setElementIndex(int value) {
         
@@ -904,6 +898,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 element_index = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementIndex() {
         
@@ -915,12 +910,16 @@ public final class Spatial {
       private double value_ ;
       /**
        * <code>double value = 4;</code>
+       * @return The value.
        */
+      @java.lang.Override
       public double getValue() {
         return value_;
       }
       /**
        * <code>double value = 4;</code>
+       * @param value The value to set.
+       * @return This builder for chaining.
        */
       public Builder setValue(double value) {
         
@@ -930,6 +929,7 @@ public final class Spatial {
       }
       /**
        * <code>double value = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearValue() {
         
@@ -970,7 +970,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Shape(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -996,16 +1007,19 @@ public final class Spatial {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>int32 id = 2;</code>
+     * @return The id.
      */
     int getId();
 
@@ -1015,15 +1029,18 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint32 dimensionality = 3;</code>
+     * @return The dimensionality.
      */
     int getDimensionality();
 
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -1037,6 +1054,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @return A list containing the elements.
      */
     java.util.List<java.lang.Integer> getElementsList();
     /**
@@ -1045,6 +1063,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @return The count of elements.
      */
     int getElementsCount();
     /**
@@ -1053,50 +1072,61 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @param index The index of the element to return.
+     * @return The elements at the given index.
      */
     int getElements(int index);
 
     /**
      * <code>uint32 element_count = 6;</code>
+     * @return The elementCount.
      */
     int getElementCount();
 
     /**
      * <code>string comments = 7;</code>
+     * @return The comments.
      */
     java.lang.String getComments();
     /**
      * <code>string comments = 7;</code>
+     * @return The bytes for comments.
      */
     com.google.protobuf.ByteString
         getCommentsBytes();
 
     /**
      * <code>string info = 8;</code>
+     * @return The info.
      */
     java.lang.String getInfo();
     /**
      * <code>string info = 8;</code>
+     * @return The bytes for info.
      */
     com.google.protobuf.ByteString
         getInfoBytes();
 
     /**
      * <code>string resource_name = 9;</code>
+     * @return The resourceName.
      */
     java.lang.String getResourceName();
     /**
      * <code>string resource_name = 9;</code>
+     * @return The bytes for resourceName.
      */
     com.google.protobuf.ByteString
         getResourceNameBytes();
 
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -1110,6 +1140,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @return A list containing the terminalCoord.
      */
     java.util.List<java.lang.Float> getTerminalCoordList();
     /**
@@ -1118,6 +1149,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @return The count of terminalCoord.
      */
     int getTerminalCoordCount();
     /**
@@ -1126,13 +1158,15 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @param index The index of the element to return.
+     * @return The terminalCoord at the given index.
      */
     float getTerminalCoord(int index);
   }
   /**
    * Protobuf type {@code Messages.Zone}
    */
-  public  static final class Zone extends
+  public static final class Zone extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Zone)
       ZoneOrBuilder {
@@ -1162,157 +1196,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Zone(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              id_ = input.readInt32();
-              break;
-            }
-            case 24: {
-
-              dimensionality_ = input.readUInt32();
-              break;
-            }
-            case 34: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 40: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                elements_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              elements_.addInt(input.readUInt32());
-              break;
-            }
-            case 42: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                elements_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elements_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 48: {
-
-              elementCount_ = input.readUInt32();
-              break;
-            }
-            case 58: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              comments_ = s;
-              break;
-            }
-            case 66: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              info_ = s;
-              break;
-            }
-            case 74: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              resourceName_ = s;
-              break;
-            }
-            case 82: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 93: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                terminalCoord_ = newFloatList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              terminalCoord_.addFloat(input.readFloat());
-              break;
-            }
-            case 90: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                terminalCoord_ = newFloatList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                terminalCoord_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          elements_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          terminalCoord_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_Zone_descriptor;
@@ -1330,7 +1213,9 @@ public final class Spatial {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -1345,7 +1230,9 @@ public final class Spatial {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -1364,7 +1251,9 @@ public final class Spatial {
     private int id_;
     /**
      * <code>int32 id = 2;</code>
+     * @return The id.
      */
+    @java.lang.Override
     public int getId() {
       return id_;
     }
@@ -1377,7 +1266,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint32 dimensionality = 3;</code>
+     * @return The dimensionality.
      */
+    @java.lang.Override
     public int getDimensionality() {
       return dimensionality_;
     }
@@ -1386,19 +1277,24 @@ public final class Spatial {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -1411,7 +1307,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @return A list containing the elements.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getElementsList() {
       return elements_;
@@ -1422,6 +1320,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @return The count of elements.
      */
     public int getElementsCount() {
       return elements_.size();
@@ -1432,6 +1331,8 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated uint32 elements = 5;</code>
+     * @param index The index of the element to return.
+     * @return The elements at the given index.
      */
     public int getElements(int index) {
       return elements_.getInt(index);
@@ -1442,7 +1343,9 @@ public final class Spatial {
     private int elementCount_;
     /**
      * <code>uint32 element_count = 6;</code>
+     * @return The elementCount.
      */
+    @java.lang.Override
     public int getElementCount() {
       return elementCount_;
     }
@@ -1451,7 +1354,9 @@ public final class Spatial {
     private volatile java.lang.Object comments_;
     /**
      * <code>string comments = 7;</code>
+     * @return The comments.
      */
+    @java.lang.Override
     public java.lang.String getComments() {
       java.lang.Object ref = comments_;
       if (ref instanceof java.lang.String) {
@@ -1466,7 +1371,9 @@ public final class Spatial {
     }
     /**
      * <code>string comments = 7;</code>
+     * @return The bytes for comments.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCommentsBytes() {
       java.lang.Object ref = comments_;
@@ -1485,7 +1392,9 @@ public final class Spatial {
     private volatile java.lang.Object info_;
     /**
      * <code>string info = 8;</code>
+     * @return The info.
      */
+    @java.lang.Override
     public java.lang.String getInfo() {
       java.lang.Object ref = info_;
       if (ref instanceof java.lang.String) {
@@ -1500,7 +1409,9 @@ public final class Spatial {
     }
     /**
      * <code>string info = 8;</code>
+     * @return The bytes for info.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getInfoBytes() {
       java.lang.Object ref = info_;
@@ -1519,7 +1430,9 @@ public final class Spatial {
     private volatile java.lang.Object resourceName_;
     /**
      * <code>string resource_name = 9;</code>
+     * @return The resourceName.
      */
+    @java.lang.Override
     public java.lang.String getResourceName() {
       java.lang.Object ref = resourceName_;
       if (ref instanceof java.lang.String) {
@@ -1534,7 +1447,9 @@ public final class Spatial {
     }
     /**
      * <code>string resource_name = 9;</code>
+     * @return The bytes for resourceName.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getResourceNameBytes() {
       java.lang.Object ref = resourceName_;
@@ -1553,19 +1468,24 @@ public final class Spatial {
     private Messages.Vector.Extrema bounds_;
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -1578,7 +1498,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @return A list containing the terminalCoord.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getTerminalCoordList() {
       return terminalCoord_;
@@ -1589,6 +1511,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @return The count of terminalCoord.
      */
     public int getTerminalCoordCount() {
       return terminalCoord_.size();
@@ -1599,6 +1522,8 @@ public final class Spatial {
      * </pre>
      *
      * <code>repeated float terminal_coord = 11;</code>
+     * @param index The index of the element to return.
+     * @return The terminalCoord at the given index.
      */
     public float getTerminalCoord(int index) {
       return terminalCoord_.getFloat(index);
@@ -1620,7 +1545,7 @@ public final class Spatial {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (id_ != 0) {
@@ -1642,13 +1567,13 @@ public final class Spatial {
       if (elementCount_ != 0) {
         output.writeUInt32(6, elementCount_);
       }
-      if (!getCommentsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comments_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 7, comments_);
       }
-      if (!getInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(info_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 8, info_);
       }
-      if (!getResourceNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(resourceName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 9, resourceName_);
       }
       if (bounds_ != null) {
@@ -1661,7 +1586,7 @@ public final class Spatial {
       for (int i = 0; i < terminalCoord_.size(); i++) {
         output.writeFloatNoTag(terminalCoord_.getFloat(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -1670,7 +1595,7 @@ public final class Spatial {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (id_ != 0) {
@@ -1703,13 +1628,13 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(6, elementCount_);
       }
-      if (!getCommentsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comments_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, comments_);
       }
-      if (!getInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(info_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, info_);
       }
-      if (!getResourceNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(resourceName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, resourceName_);
       }
       if (bounds_ != null) {
@@ -1727,7 +1652,7 @@ public final class Spatial {
         }
         terminalCoordMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -1770,7 +1695,7 @@ public final class Spatial {
       }
       if (!getTerminalCoordList()
           .equals(other.getTerminalCoordList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -1811,7 +1736,7 @@ public final class Spatial {
         hash = (37 * hash) + TERMINAL_COORD_FIELD_NUMBER;
         hash = (53 * hash) + getTerminalCoordList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1928,18 +1853,13 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.Zone.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -2127,7 +2047,7 @@ public final class Spatial {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -2142,17 +2062,111 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.Zone parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                id_ = input.readInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                dimensionality_ = input.readUInt32();
+
+                break;
+              } // case 24
+              case 34: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 34
+              case 40: {
+                int v = input.readUInt32();
+                ensureElementsIsMutable();
+                elements_.addInt(v);
+                break;
+              } // case 40
+              case 42: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elements_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 42
+              case 48: {
+                elementCount_ = input.readUInt32();
+
+                break;
+              } // case 48
+              case 58: {
+                comments_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 58
+              case 66: {
+                info_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 66
+              case 74: {
+                resourceName_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 74
+              case 82: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 82
+              case 93: {
+                float v = input.readFloat();
+                ensureTerminalCoordIsMutable();
+                terminalCoord_.addFloat(v);
+                break;
+              } // case 93
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureTerminalCoordIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  terminalCoord_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.Zone) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -2160,6 +2174,7 @@ public final class Spatial {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -2175,6 +2190,7 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -2191,6 +2207,8 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -2204,6 +2222,7 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -2213,6 +2232,8 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -2229,12 +2250,16 @@ public final class Spatial {
       private int id_ ;
       /**
        * <code>int32 id = 2;</code>
+       * @return The id.
        */
+      @java.lang.Override
       public int getId() {
         return id_;
       }
       /**
        * <code>int32 id = 2;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
        */
       public Builder setId(int value) {
         
@@ -2244,6 +2269,7 @@ public final class Spatial {
       }
       /**
        * <code>int32 id = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearId() {
         
@@ -2259,7 +2285,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 dimensionality = 3;</code>
+       * @return The dimensionality.
        */
+      @java.lang.Override
       public int getDimensionality() {
         return dimensionality_;
       }
@@ -2269,6 +2297,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 dimensionality = 3;</code>
+       * @param value The dimensionality to set.
+       * @return This builder for chaining.
        */
       public Builder setDimensionality(int value) {
         
@@ -2282,6 +2312,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 dimensionality = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDimensionality() {
         
@@ -2295,12 +2326,14 @@ public final class Spatial {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -2420,6 +2453,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @return A list containing the elements.
        */
       public java.util.List<java.lang.Integer>
           getElementsList() {
@@ -2432,6 +2466,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @return The count of elements.
        */
       public int getElementsCount() {
         return elements_.size();
@@ -2442,6 +2477,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @param index The index of the element to return.
+       * @return The elements at the given index.
        */
       public int getElements(int index) {
         return elements_.getInt(index);
@@ -2452,6 +2489,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @param index The index to set the value at.
+       * @param value The elements to set.
+       * @return This builder for chaining.
        */
       public Builder setElements(
           int index, int value) {
@@ -2466,6 +2506,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @param value The elements to add.
+       * @return This builder for chaining.
        */
       public Builder addElements(int value) {
         ensureElementsIsMutable();
@@ -2479,6 +2521,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @param values The elements to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElements(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -2494,6 +2538,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated uint32 elements = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearElements() {
         elements_ = emptyIntList();
@@ -2505,12 +2550,16 @@ public final class Spatial {
       private int elementCount_ ;
       /**
        * <code>uint32 element_count = 6;</code>
+       * @return The elementCount.
        */
+      @java.lang.Override
       public int getElementCount() {
         return elementCount_;
       }
       /**
        * <code>uint32 element_count = 6;</code>
+       * @param value The elementCount to set.
+       * @return This builder for chaining.
        */
       public Builder setElementCount(int value) {
         
@@ -2520,6 +2569,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 element_count = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementCount() {
         
@@ -2531,6 +2581,7 @@ public final class Spatial {
       private java.lang.Object comments_ = "";
       /**
        * <code>string comments = 7;</code>
+       * @return The comments.
        */
       public java.lang.String getComments() {
         java.lang.Object ref = comments_;
@@ -2546,6 +2597,7 @@ public final class Spatial {
       }
       /**
        * <code>string comments = 7;</code>
+       * @return The bytes for comments.
        */
       public com.google.protobuf.ByteString
           getCommentsBytes() {
@@ -2562,6 +2614,8 @@ public final class Spatial {
       }
       /**
        * <code>string comments = 7;</code>
+       * @param value The comments to set.
+       * @return This builder for chaining.
        */
       public Builder setComments(
           java.lang.String value) {
@@ -2575,6 +2629,7 @@ public final class Spatial {
       }
       /**
        * <code>string comments = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComments() {
         
@@ -2584,6 +2639,8 @@ public final class Spatial {
       }
       /**
        * <code>string comments = 7;</code>
+       * @param value The bytes for comments to set.
+       * @return This builder for chaining.
        */
       public Builder setCommentsBytes(
           com.google.protobuf.ByteString value) {
@@ -2600,6 +2657,7 @@ public final class Spatial {
       private java.lang.Object info_ = "";
       /**
        * <code>string info = 8;</code>
+       * @return The info.
        */
       public java.lang.String getInfo() {
         java.lang.Object ref = info_;
@@ -2615,6 +2673,7 @@ public final class Spatial {
       }
       /**
        * <code>string info = 8;</code>
+       * @return The bytes for info.
        */
       public com.google.protobuf.ByteString
           getInfoBytes() {
@@ -2631,6 +2690,8 @@ public final class Spatial {
       }
       /**
        * <code>string info = 8;</code>
+       * @param value The info to set.
+       * @return This builder for chaining.
        */
       public Builder setInfo(
           java.lang.String value) {
@@ -2644,6 +2705,7 @@ public final class Spatial {
       }
       /**
        * <code>string info = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInfo() {
         
@@ -2653,6 +2715,8 @@ public final class Spatial {
       }
       /**
        * <code>string info = 8;</code>
+       * @param value The bytes for info to set.
+       * @return This builder for chaining.
        */
       public Builder setInfoBytes(
           com.google.protobuf.ByteString value) {
@@ -2669,6 +2733,7 @@ public final class Spatial {
       private java.lang.Object resourceName_ = "";
       /**
        * <code>string resource_name = 9;</code>
+       * @return The resourceName.
        */
       public java.lang.String getResourceName() {
         java.lang.Object ref = resourceName_;
@@ -2684,6 +2749,7 @@ public final class Spatial {
       }
       /**
        * <code>string resource_name = 9;</code>
+       * @return The bytes for resourceName.
        */
       public com.google.protobuf.ByteString
           getResourceNameBytes() {
@@ -2700,6 +2766,8 @@ public final class Spatial {
       }
       /**
        * <code>string resource_name = 9;</code>
+       * @param value The resourceName to set.
+       * @return This builder for chaining.
        */
       public Builder setResourceName(
           java.lang.String value) {
@@ -2713,6 +2781,7 @@ public final class Spatial {
       }
       /**
        * <code>string resource_name = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearResourceName() {
         
@@ -2722,6 +2791,8 @@ public final class Spatial {
       }
       /**
        * <code>string resource_name = 9;</code>
+       * @param value The bytes for resourceName to set.
+       * @return This builder for chaining.
        */
       public Builder setResourceNameBytes(
           com.google.protobuf.ByteString value) {
@@ -2740,12 +2811,14 @@ public final class Spatial {
           Messages.Vector.Extrema, Messages.Vector.Extrema.Builder, Messages.Vector.ExtremaOrBuilder> boundsBuilder_;
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
       }
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -2865,6 +2938,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @return A list containing the terminalCoord.
        */
       public java.util.List<java.lang.Float>
           getTerminalCoordList() {
@@ -2877,6 +2951,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @return The count of terminalCoord.
        */
       public int getTerminalCoordCount() {
         return terminalCoord_.size();
@@ -2887,6 +2962,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @param index The index of the element to return.
+       * @return The terminalCoord at the given index.
        */
       public float getTerminalCoord(int index) {
         return terminalCoord_.getFloat(index);
@@ -2897,6 +2974,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @param index The index to set the value at.
+       * @param value The terminalCoord to set.
+       * @return This builder for chaining.
        */
       public Builder setTerminalCoord(
           int index, float value) {
@@ -2911,6 +2991,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @param value The terminalCoord to add.
+       * @return This builder for chaining.
        */
       public Builder addTerminalCoord(float value) {
         ensureTerminalCoordIsMutable();
@@ -2924,6 +3006,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @param values The terminalCoord to add.
+       * @return This builder for chaining.
        */
       public Builder addAllTerminalCoord(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -2939,6 +3023,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>repeated float terminal_coord = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTerminalCoord() {
         terminalCoord_ = emptyFloatList();
@@ -2979,7 +3064,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Zone(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -3005,68 +3101,85 @@ public final class Spatial {
 
     /**
      * <code>uint32 basis = 1;</code>
+     * @return The basis.
      */
     int getBasis();
 
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @return A list containing the size.
      */
     java.util.List<java.lang.Integer> getSizeList();
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @return The count of size.
      */
     int getSizeCount();
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @param index The index of the element to return.
+     * @return The size at the given index.
      */
     int getSize(int index);
 
     /**
      * <code>repeated double spacing = 3;</code>
+     * @return A list containing the spacing.
      */
     java.util.List<java.lang.Double> getSpacingList();
     /**
      * <code>repeated double spacing = 3;</code>
+     * @return The count of spacing.
      */
     int getSpacingCount();
     /**
      * <code>repeated double spacing = 3;</code>
+     * @param index The index of the element to return.
+     * @return The spacing at the given index.
      */
     double getSpacing(int index);
 
     /**
      * <code>repeated double grading = 4;</code>
+     * @return A list containing the grading.
      */
     java.util.List<java.lang.Double> getGradingList();
     /**
      * <code>repeated double grading = 4;</code>
+     * @return The count of grading.
      */
     int getGradingCount();
     /**
      * <code>repeated double grading = 4;</code>
+     * @param index The index of the element to return.
+     * @return The grading at the given index.
      */
     double getGrading(int index);
 
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
     int getLengthUnits();
 
     /**
      * <code>uint64 target_n = 9;</code>
+     * @return The targetN.
      */
     long getTargetN();
 
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -3076,36 +3189,43 @@ public final class Spatial {
 
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @return A list containing the symmetries.
      */
     java.util.List<java.lang.Boolean> getSymmetriesList();
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @return The count of symmetries.
      */
     int getSymmetriesCount();
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @param index The index of the element to return.
+     * @return The symmetries at the given index.
      */
     boolean getSymmetries(int index);
 
     /**
      * <code>bool interior = 12;</code>
+     * @return The interior.
      */
     boolean getInterior();
 
     /**
      * <code>bool exterior = 13;</code>
+     * @return The exterior.
      */
     boolean getExterior();
 
     /**
      * <code>bool shell = 14;</code>
+     * @return The shell.
      */
     boolean getShell();
   }
   /**
    * Protobuf type {@code Messages.GridControl}
    */
-  public  static final class GridControl extends
+  public static final class GridControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.GridControl)
       GridControlOrBuilder {
@@ -3133,183 +3253,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private GridControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              basis_ = input.readUInt32();
-              break;
-            }
-            case 16: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                size_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              size_.addInt(input.readUInt32());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                size_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                size_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 25: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                spacing_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              spacing_.addDouble(input.readDouble());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                spacing_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                spacing_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 33: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                grading_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              grading_.addDouble(input.readDouble());
-              break;
-            }
-            case 34: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                grading_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                grading_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 64: {
-
-              lengthUnits_ = input.readUInt32();
-              break;
-            }
-            case 72: {
-
-              targetN_ = input.readUInt64();
-              break;
-            }
-            case 82: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 88: {
-              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
-                symmetries_ = newBooleanList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              symmetries_.addBoolean(input.readBool());
-              break;
-            }
-            case 90: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000008) != 0) && input.getBytesUntilLimit() > 0) {
-                symmetries_ = newBooleanList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                symmetries_.addBoolean(input.readBool());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 96: {
-
-              interior_ = input.readBool();
-              break;
-            }
-            case 104: {
-
-              exterior_ = input.readBool();
-              break;
-            }
-            case 112: {
-
-              shell_ = input.readBool();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          size_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          spacing_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          grading_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000008) != 0)) {
-          symmetries_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_GridControl_descriptor;
@@ -3327,7 +3270,9 @@ public final class Spatial {
     private int basis_;
     /**
      * <code>uint32 basis = 1;</code>
+     * @return The basis.
      */
+    @java.lang.Override
     public int getBasis() {
       return basis_;
     }
@@ -3336,19 +3281,24 @@ public final class Spatial {
     private com.google.protobuf.Internal.IntList size_;
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @return A list containing the size.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getSizeList() {
       return size_;
     }
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @return The count of size.
      */
     public int getSizeCount() {
       return size_.size();
     }
     /**
      * <code>repeated uint32 size = 2;</code>
+     * @param index The index of the element to return.
+     * @return The size at the given index.
      */
     public int getSize(int index) {
       return size_.getInt(index);
@@ -3359,19 +3309,24 @@ public final class Spatial {
     private com.google.protobuf.Internal.DoubleList spacing_;
     /**
      * <code>repeated double spacing = 3;</code>
+     * @return A list containing the spacing.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getSpacingList() {
       return spacing_;
     }
     /**
      * <code>repeated double spacing = 3;</code>
+     * @return The count of spacing.
      */
     public int getSpacingCount() {
       return spacing_.size();
     }
     /**
      * <code>repeated double spacing = 3;</code>
+     * @param index The index of the element to return.
+     * @return The spacing at the given index.
      */
     public double getSpacing(int index) {
       return spacing_.getDouble(index);
@@ -3382,19 +3337,24 @@ public final class Spatial {
     private com.google.protobuf.Internal.DoubleList grading_;
     /**
      * <code>repeated double grading = 4;</code>
+     * @return A list containing the grading.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getGradingList() {
       return grading_;
     }
     /**
      * <code>repeated double grading = 4;</code>
+     * @return The count of grading.
      */
     public int getGradingCount() {
       return grading_.size();
     }
     /**
      * <code>repeated double grading = 4;</code>
+     * @param index The index of the element to return.
+     * @return The grading at the given index.
      */
     public double getGrading(int index) {
       return grading_.getDouble(index);
@@ -3405,11 +3365,13 @@ public final class Spatial {
     private int lengthUnits_;
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
+    @java.lang.Override
     public int getLengthUnits() {
       return lengthUnits_;
     }
@@ -3418,7 +3380,9 @@ public final class Spatial {
     private long targetN_;
     /**
      * <code>uint64 target_n = 9;</code>
+     * @return The targetN.
      */
+    @java.lang.Override
     public long getTargetN() {
       return targetN_;
     }
@@ -3427,19 +3391,24 @@ public final class Spatial {
     private Messages.Vector.Extrema bounds_;
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -3448,19 +3417,24 @@ public final class Spatial {
     private com.google.protobuf.Internal.BooleanList symmetries_;
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @return A list containing the symmetries.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Boolean>
         getSymmetriesList() {
       return symmetries_;
     }
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @return The count of symmetries.
      */
     public int getSymmetriesCount() {
       return symmetries_.size();
     }
     /**
      * <code>repeated bool symmetries = 11;</code>
+     * @param index The index of the element to return.
+     * @return The symmetries at the given index.
      */
     public boolean getSymmetries(int index) {
       return symmetries_.getBoolean(index);
@@ -3471,7 +3445,9 @@ public final class Spatial {
     private boolean interior_;
     /**
      * <code>bool interior = 12;</code>
+     * @return The interior.
      */
+    @java.lang.Override
     public boolean getInterior() {
       return interior_;
     }
@@ -3480,7 +3456,9 @@ public final class Spatial {
     private boolean exterior_;
     /**
      * <code>bool exterior = 13;</code>
+     * @return The exterior.
      */
+    @java.lang.Override
     public boolean getExterior() {
       return exterior_;
     }
@@ -3489,7 +3467,9 @@ public final class Spatial {
     private boolean shell_;
     /**
      * <code>bool shell = 14;</code>
+     * @return The shell.
      */
+    @java.lang.Override
     public boolean getShell() {
       return shell_;
     }
@@ -3558,7 +3538,7 @@ public final class Spatial {
       if (shell_ != false) {
         output.writeBool(14, shell_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -3642,7 +3622,7 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(14, shell_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -3682,7 +3662,7 @@ public final class Spatial {
           != other.getExterior()) return false;
       if (getShell()
           != other.getShell()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -3729,7 +3709,7 @@ public final class Spatial {
       hash = (37 * hash) + SHELL_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getShell());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -3846,18 +3826,13 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.GridControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -4055,7 +4030,7 @@ public final class Spatial {
         if (other.getShell() != false) {
           setShell(other.getShell());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -4070,17 +4045,131 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.GridControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                basis_ = input.readUInt32();
+
+                break;
+              } // case 8
+              case 16: {
+                int v = input.readUInt32();
+                ensureSizeIsMutable();
+                size_.addInt(v);
+                break;
+              } // case 16
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSizeIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  size_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 25: {
+                double v = input.readDouble();
+                ensureSpacingIsMutable();
+                spacing_.addDouble(v);
+                break;
+              } // case 25
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSpacingIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  spacing_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 33: {
+                double v = input.readDouble();
+                ensureGradingIsMutable();
+                grading_.addDouble(v);
+                break;
+              } // case 33
+              case 34: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureGradingIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  grading_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 34
+              case 64: {
+                lengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 64
+              case 72: {
+                targetN_ = input.readUInt64();
+
+                break;
+              } // case 72
+              case 82: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 82
+              case 88: {
+                boolean v = input.readBool();
+                ensureSymmetriesIsMutable();
+                symmetries_.addBoolean(v);
+                break;
+              } // case 88
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSymmetriesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  symmetries_.addBoolean(input.readBool());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
+              case 96: {
+                interior_ = input.readBool();
+
+                break;
+              } // case 96
+              case 104: {
+                exterior_ = input.readBool();
+
+                break;
+              } // case 104
+              case 112: {
+                shell_ = input.readBool();
+
+                break;
+              } // case 112
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.GridControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -4088,12 +4177,16 @@ public final class Spatial {
       private int basis_ ;
       /**
        * <code>uint32 basis = 1;</code>
+       * @return The basis.
        */
+      @java.lang.Override
       public int getBasis() {
         return basis_;
       }
       /**
        * <code>uint32 basis = 1;</code>
+       * @param value The basis to set.
+       * @return This builder for chaining.
        */
       public Builder setBasis(int value) {
         
@@ -4103,6 +4196,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 basis = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearBasis() {
         
@@ -4120,6 +4214,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @return A list containing the size.
        */
       public java.util.List<java.lang.Integer>
           getSizeList() {
@@ -4128,18 +4223,24 @@ public final class Spatial {
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @return The count of size.
        */
       public int getSizeCount() {
         return size_.size();
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @param index The index of the element to return.
+       * @return The size at the given index.
        */
       public int getSize(int index) {
         return size_.getInt(index);
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @param index The index to set the value at.
+       * @param value The size to set.
+       * @return This builder for chaining.
        */
       public Builder setSize(
           int index, int value) {
@@ -4150,6 +4251,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @param value The size to add.
+       * @return This builder for chaining.
        */
       public Builder addSize(int value) {
         ensureSizeIsMutable();
@@ -4159,6 +4262,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @param values The size to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSize(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -4170,6 +4275,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated uint32 size = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSize() {
         size_ = emptyIntList();
@@ -4187,6 +4293,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @return A list containing the spacing.
        */
       public java.util.List<java.lang.Double>
           getSpacingList() {
@@ -4195,18 +4302,24 @@ public final class Spatial {
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @return The count of spacing.
        */
       public int getSpacingCount() {
         return spacing_.size();
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @param index The index of the element to return.
+       * @return The spacing at the given index.
        */
       public double getSpacing(int index) {
         return spacing_.getDouble(index);
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @param index The index to set the value at.
+       * @param value The spacing to set.
+       * @return This builder for chaining.
        */
       public Builder setSpacing(
           int index, double value) {
@@ -4217,6 +4330,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @param value The spacing to add.
+       * @return This builder for chaining.
        */
       public Builder addSpacing(double value) {
         ensureSpacingIsMutable();
@@ -4226,6 +4341,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @param values The spacing to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSpacing(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -4237,6 +4354,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated double spacing = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSpacing() {
         spacing_ = emptyDoubleList();
@@ -4254,6 +4372,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @return A list containing the grading.
        */
       public java.util.List<java.lang.Double>
           getGradingList() {
@@ -4262,18 +4381,24 @@ public final class Spatial {
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @return The count of grading.
        */
       public int getGradingCount() {
         return grading_.size();
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @param index The index of the element to return.
+       * @return The grading at the given index.
        */
       public double getGrading(int index) {
         return grading_.getDouble(index);
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @param index The index to set the value at.
+       * @param value The grading to set.
+       * @return This builder for chaining.
        */
       public Builder setGrading(
           int index, double value) {
@@ -4284,6 +4409,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @param value The grading to add.
+       * @return This builder for chaining.
        */
       public Builder addGrading(double value) {
         ensureGradingIsMutable();
@@ -4293,6 +4420,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @param values The grading to add.
+       * @return This builder for chaining.
        */
       public Builder addAllGrading(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -4304,6 +4433,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated double grading = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearGrading() {
         grading_ = emptyDoubleList();
@@ -4315,20 +4445,24 @@ public final class Spatial {
       private int lengthUnits_ ;
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return The lengthUnits.
        */
+      @java.lang.Override
       public int getLengthUnits() {
         return lengthUnits_;
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @param value The lengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setLengthUnits(int value) {
         
@@ -4338,10 +4472,11 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)       
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLengthUnits() {
         
@@ -4353,12 +4488,16 @@ public final class Spatial {
       private long targetN_ ;
       /**
        * <code>uint64 target_n = 9;</code>
+       * @return The targetN.
        */
+      @java.lang.Override
       public long getTargetN() {
         return targetN_;
       }
       /**
        * <code>uint64 target_n = 9;</code>
+       * @param value The targetN to set.
+       * @return This builder for chaining.
        */
       public Builder setTargetN(long value) {
         
@@ -4368,6 +4507,7 @@ public final class Spatial {
       }
       /**
        * <code>uint64 target_n = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTargetN() {
         
@@ -4381,12 +4521,14 @@ public final class Spatial {
           Messages.Vector.Extrema, Messages.Vector.Extrema.Builder, Messages.Vector.ExtremaOrBuilder> boundsBuilder_;
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
       }
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -4502,6 +4644,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @return A list containing the symmetries.
        */
       public java.util.List<java.lang.Boolean>
           getSymmetriesList() {
@@ -4510,18 +4653,24 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @return The count of symmetries.
        */
       public int getSymmetriesCount() {
         return symmetries_.size();
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @param index The index of the element to return.
+       * @return The symmetries at the given index.
        */
       public boolean getSymmetries(int index) {
         return symmetries_.getBoolean(index);
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @param index The index to set the value at.
+       * @param value The symmetries to set.
+       * @return This builder for chaining.
        */
       public Builder setSymmetries(
           int index, boolean value) {
@@ -4532,6 +4681,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @param value The symmetries to add.
+       * @return This builder for chaining.
        */
       public Builder addSymmetries(boolean value) {
         ensureSymmetriesIsMutable();
@@ -4541,6 +4692,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @param values The symmetries to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSymmetries(
           java.lang.Iterable<? extends java.lang.Boolean> values) {
@@ -4552,6 +4705,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSymmetries() {
         symmetries_ = emptyBooleanList();
@@ -4563,12 +4717,16 @@ public final class Spatial {
       private boolean interior_ ;
       /**
        * <code>bool interior = 12;</code>
+       * @return The interior.
        */
+      @java.lang.Override
       public boolean getInterior() {
         return interior_;
       }
       /**
        * <code>bool interior = 12;</code>
+       * @param value The interior to set.
+       * @return This builder for chaining.
        */
       public Builder setInterior(boolean value) {
         
@@ -4578,6 +4736,7 @@ public final class Spatial {
       }
       /**
        * <code>bool interior = 12;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInterior() {
         
@@ -4589,12 +4748,16 @@ public final class Spatial {
       private boolean exterior_ ;
       /**
        * <code>bool exterior = 13;</code>
+       * @return The exterior.
        */
+      @java.lang.Override
       public boolean getExterior() {
         return exterior_;
       }
       /**
        * <code>bool exterior = 13;</code>
+       * @param value The exterior to set.
+       * @return This builder for chaining.
        */
       public Builder setExterior(boolean value) {
         
@@ -4604,6 +4767,7 @@ public final class Spatial {
       }
       /**
        * <code>bool exterior = 13;</code>
+       * @return This builder for chaining.
        */
       public Builder clearExterior() {
         
@@ -4615,12 +4779,16 @@ public final class Spatial {
       private boolean shell_ ;
       /**
        * <code>bool shell = 14;</code>
+       * @return The shell.
        */
+      @java.lang.Override
       public boolean getShell() {
         return shell_;
       }
       /**
        * <code>bool shell = 14;</code>
+       * @param value The shell to set.
+       * @return This builder for chaining.
        */
       public Builder setShell(boolean value) {
         
@@ -4630,6 +4798,7 @@ public final class Spatial {
       }
       /**
        * <code>bool shell = 14;</code>
+       * @return This builder for chaining.
        */
       public Builder clearShell() {
         
@@ -4670,7 +4839,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GridControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -4696,55 +4876,66 @@ public final class Spatial {
 
     /**
      * <code>uint64 target_n = 1;</code>
+     * @return The targetN.
      */
     long getTargetN();
 
     /**
      * <code>uint32 max_iterations = 2;</code>
+     * @return The maxIterations.
      */
     int getMaxIterations();
 
     /**
      * <code>double size_ratio = 3;</code>
+     * @return The sizeRatio.
      */
     double getSizeRatio();
 
     /**
      * <code>double size_decay = 4;</code>
+     * @return The sizeDecay.
      */
     double getSizeDecay();
 
     /**
      * <code>double size_exponent = 5;</code>
+     * @return The sizeExponent.
      */
     double getSizeExponent();
 
     /**
      * <code>double curv_ratio = 6;</code>
+     * @return The curvRatio.
      */
     double getCurvRatio();
 
     /**
      * <code>double curv_decay = 7;</code>
+     * @return The curvDecay.
      */
     double getCurvDecay();
 
     /**
      * <code>double curv_exponent = 8;</code>
+     * @return The curvExponent.
      */
     double getCurvExponent();
 
     /**
      * <code>double node_radius = 9;</code>
+     * @return The nodeRadius.
      */
     double getNodeRadius();
 
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -4754,35 +4945,41 @@ public final class Spatial {
 
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 11;</code>
+     * @return The lengthUnits.
      */
     int getLengthUnits();
 
     /**
      * <code>bool interior = 12;</code>
+     * @return The interior.
      */
     boolean getInterior();
 
     /**
      * <code>bool exterior = 13;</code>
+     * @return The exterior.
      */
     boolean getExterior();
 
     /**
      * <code>bool shell = 14;</code>
+     * @return The shell.
      */
     boolean getShell();
 
     /**
      * <code>bool equalize = 15;</code>
+     * @return The equalize.
      */
     boolean getEqualize();
 
     /**
      * <code>bool smooth = 16;</code>
+     * @return The smooth.
      */
     boolean getSmooth();
 
@@ -4792,16 +4989,19 @@ public final class Spatial {
      * </pre>
      *
      * <code>bool include_background = 18;</code>
+     * @return The includeBackground.
      */
     boolean getIncludeBackground();
 
     /**
      * <code>bool keep_existing_points = 19;</code>
+     * @return The keepExistingPoints.
      */
     boolean getKeepExistingPoints();
 
     /**
      * <code>bool auto_fit_domain = 20;</code>
+     * @return The autoFitDomain.
      */
     boolean getAutoFitDomain();
 
@@ -4811,19 +5011,24 @@ public final class Spatial {
      * </pre>
      *
      * <code>double boundary_layer_thickness = 23;</code>
+     * @return The boundaryLayerThickness.
      */
     double getBoundaryLayerThickness();
 
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @return A list containing the symmetries.
      */
     java.util.List<java.lang.Boolean> getSymmetriesList();
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @return The count of symmetries.
      */
     int getSymmetriesCount();
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @param index The index of the element to return.
+     * @return The symmetries at the given index.
      */
     boolean getSymmetries(int index);
 
@@ -4833,13 +5038,14 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint64 background_n = 30;</code>
+     * @return The backgroundN.
      */
     long getBackgroundN();
   }
   /**
    * Protobuf type {@code Messages.MeshControl}
    */
-  public  static final class MeshControl extends
+  public static final class MeshControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.MeshControl)
       MeshControlOrBuilder {
@@ -4864,181 +5070,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private MeshControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              targetN_ = input.readUInt64();
-              break;
-            }
-            case 16: {
-
-              maxIterations_ = input.readUInt32();
-              break;
-            }
-            case 25: {
-
-              sizeRatio_ = input.readDouble();
-              break;
-            }
-            case 33: {
-
-              sizeDecay_ = input.readDouble();
-              break;
-            }
-            case 41: {
-
-              sizeExponent_ = input.readDouble();
-              break;
-            }
-            case 49: {
-
-              curvRatio_ = input.readDouble();
-              break;
-            }
-            case 57: {
-
-              curvDecay_ = input.readDouble();
-              break;
-            }
-            case 65: {
-
-              curvExponent_ = input.readDouble();
-              break;
-            }
-            case 73: {
-
-              nodeRadius_ = input.readDouble();
-              break;
-            }
-            case 82: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 88: {
-
-              lengthUnits_ = input.readUInt32();
-              break;
-            }
-            case 96: {
-
-              interior_ = input.readBool();
-              break;
-            }
-            case 104: {
-
-              exterior_ = input.readBool();
-              break;
-            }
-            case 112: {
-
-              shell_ = input.readBool();
-              break;
-            }
-            case 120: {
-
-              equalize_ = input.readBool();
-              break;
-            }
-            case 128: {
-
-              smooth_ = input.readBool();
-              break;
-            }
-            case 144: {
-
-              includeBackground_ = input.readBool();
-              break;
-            }
-            case 152: {
-
-              keepExistingPoints_ = input.readBool();
-              break;
-            }
-            case 160: {
-
-              autoFitDomain_ = input.readBool();
-              break;
-            }
-            case 185: {
-
-              boundaryLayerThickness_ = input.readDouble();
-              break;
-            }
-            case 192: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                symmetries_ = newBooleanList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              symmetries_.addBoolean(input.readBool());
-              break;
-            }
-            case 194: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                symmetries_ = newBooleanList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                symmetries_.addBoolean(input.readBool());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 240: {
-
-              backgroundN_ = input.readUInt64();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          symmetries_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_MeshControl_descriptor;
@@ -5056,7 +5087,9 @@ public final class Spatial {
     private long targetN_;
     /**
      * <code>uint64 target_n = 1;</code>
+     * @return The targetN.
      */
+    @java.lang.Override
     public long getTargetN() {
       return targetN_;
     }
@@ -5065,7 +5098,9 @@ public final class Spatial {
     private int maxIterations_;
     /**
      * <code>uint32 max_iterations = 2;</code>
+     * @return The maxIterations.
      */
+    @java.lang.Override
     public int getMaxIterations() {
       return maxIterations_;
     }
@@ -5074,7 +5109,9 @@ public final class Spatial {
     private double sizeRatio_;
     /**
      * <code>double size_ratio = 3;</code>
+     * @return The sizeRatio.
      */
+    @java.lang.Override
     public double getSizeRatio() {
       return sizeRatio_;
     }
@@ -5083,7 +5120,9 @@ public final class Spatial {
     private double sizeDecay_;
     /**
      * <code>double size_decay = 4;</code>
+     * @return The sizeDecay.
      */
+    @java.lang.Override
     public double getSizeDecay() {
       return sizeDecay_;
     }
@@ -5092,7 +5131,9 @@ public final class Spatial {
     private double sizeExponent_;
     /**
      * <code>double size_exponent = 5;</code>
+     * @return The sizeExponent.
      */
+    @java.lang.Override
     public double getSizeExponent() {
       return sizeExponent_;
     }
@@ -5101,7 +5142,9 @@ public final class Spatial {
     private double curvRatio_;
     /**
      * <code>double curv_ratio = 6;</code>
+     * @return The curvRatio.
      */
+    @java.lang.Override
     public double getCurvRatio() {
       return curvRatio_;
     }
@@ -5110,7 +5153,9 @@ public final class Spatial {
     private double curvDecay_;
     /**
      * <code>double curv_decay = 7;</code>
+     * @return The curvDecay.
      */
+    @java.lang.Override
     public double getCurvDecay() {
       return curvDecay_;
     }
@@ -5119,7 +5164,9 @@ public final class Spatial {
     private double curvExponent_;
     /**
      * <code>double curv_exponent = 8;</code>
+     * @return The curvExponent.
      */
+    @java.lang.Override
     public double getCurvExponent() {
       return curvExponent_;
     }
@@ -5128,7 +5175,9 @@ public final class Spatial {
     private double nodeRadius_;
     /**
      * <code>double node_radius = 9;</code>
+     * @return The nodeRadius.
      */
+    @java.lang.Override
     public double getNodeRadius() {
       return nodeRadius_;
     }
@@ -5137,19 +5186,24 @@ public final class Spatial {
     private Messages.Vector.Extrema bounds_;
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
     /**
      * <code>.Messages.Extrema bounds = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -5158,11 +5212,13 @@ public final class Spatial {
     private int lengthUnits_;
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 11;</code>
+     * @return The lengthUnits.
      */
+    @java.lang.Override
     public int getLengthUnits() {
       return lengthUnits_;
     }
@@ -5171,7 +5227,9 @@ public final class Spatial {
     private boolean interior_;
     /**
      * <code>bool interior = 12;</code>
+     * @return The interior.
      */
+    @java.lang.Override
     public boolean getInterior() {
       return interior_;
     }
@@ -5180,7 +5238,9 @@ public final class Spatial {
     private boolean exterior_;
     /**
      * <code>bool exterior = 13;</code>
+     * @return The exterior.
      */
+    @java.lang.Override
     public boolean getExterior() {
       return exterior_;
     }
@@ -5189,7 +5249,9 @@ public final class Spatial {
     private boolean shell_;
     /**
      * <code>bool shell = 14;</code>
+     * @return The shell.
      */
+    @java.lang.Override
     public boolean getShell() {
       return shell_;
     }
@@ -5198,7 +5260,9 @@ public final class Spatial {
     private boolean equalize_;
     /**
      * <code>bool equalize = 15;</code>
+     * @return The equalize.
      */
+    @java.lang.Override
     public boolean getEqualize() {
       return equalize_;
     }
@@ -5207,7 +5271,9 @@ public final class Spatial {
     private boolean smooth_;
     /**
      * <code>bool smooth = 16;</code>
+     * @return The smooth.
      */
+    @java.lang.Override
     public boolean getSmooth() {
       return smooth_;
     }
@@ -5220,7 +5286,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>bool include_background = 18;</code>
+     * @return The includeBackground.
      */
+    @java.lang.Override
     public boolean getIncludeBackground() {
       return includeBackground_;
     }
@@ -5229,7 +5297,9 @@ public final class Spatial {
     private boolean keepExistingPoints_;
     /**
      * <code>bool keep_existing_points = 19;</code>
+     * @return The keepExistingPoints.
      */
+    @java.lang.Override
     public boolean getKeepExistingPoints() {
       return keepExistingPoints_;
     }
@@ -5238,7 +5308,9 @@ public final class Spatial {
     private boolean autoFitDomain_;
     /**
      * <code>bool auto_fit_domain = 20;</code>
+     * @return The autoFitDomain.
      */
+    @java.lang.Override
     public boolean getAutoFitDomain() {
       return autoFitDomain_;
     }
@@ -5251,7 +5323,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>double boundary_layer_thickness = 23;</code>
+     * @return The boundaryLayerThickness.
      */
+    @java.lang.Override
     public double getBoundaryLayerThickness() {
       return boundaryLayerThickness_;
     }
@@ -5260,19 +5334,24 @@ public final class Spatial {
     private com.google.protobuf.Internal.BooleanList symmetries_;
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @return A list containing the symmetries.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Boolean>
         getSymmetriesList() {
       return symmetries_;
     }
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @return The count of symmetries.
      */
     public int getSymmetriesCount() {
       return symmetries_.size();
     }
     /**
      * <code>repeated bool symmetries = 24;</code>
+     * @param index The index of the element to return.
+     * @return The symmetries at the given index.
      */
     public boolean getSymmetries(int index) {
       return symmetries_.getBoolean(index);
@@ -5287,7 +5366,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint64 background_n = 30;</code>
+     * @return The backgroundN.
      */
+    @java.lang.Override
     public long getBackgroundN() {
       return backgroundN_;
     }
@@ -5313,25 +5394,25 @@ public final class Spatial {
       if (maxIterations_ != 0) {
         output.writeUInt32(2, maxIterations_);
       }
-      if (sizeRatio_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeRatio_) != 0) {
         output.writeDouble(3, sizeRatio_);
       }
-      if (sizeDecay_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeDecay_) != 0) {
         output.writeDouble(4, sizeDecay_);
       }
-      if (sizeExponent_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeExponent_) != 0) {
         output.writeDouble(5, sizeExponent_);
       }
-      if (curvRatio_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvRatio_) != 0) {
         output.writeDouble(6, curvRatio_);
       }
-      if (curvDecay_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvDecay_) != 0) {
         output.writeDouble(7, curvDecay_);
       }
-      if (curvExponent_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvExponent_) != 0) {
         output.writeDouble(8, curvExponent_);
       }
-      if (nodeRadius_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(nodeRadius_) != 0) {
         output.writeDouble(9, nodeRadius_);
       }
       if (bounds_ != null) {
@@ -5364,7 +5445,7 @@ public final class Spatial {
       if (autoFitDomain_ != false) {
         output.writeBool(20, autoFitDomain_);
       }
-      if (boundaryLayerThickness_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(boundaryLayerThickness_) != 0) {
         output.writeDouble(23, boundaryLayerThickness_);
       }
       if (getSymmetriesList().size() > 0) {
@@ -5377,7 +5458,7 @@ public final class Spatial {
       if (backgroundN_ != 0L) {
         output.writeUInt64(30, backgroundN_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -5394,31 +5475,31 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(2, maxIterations_);
       }
-      if (sizeRatio_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeRatio_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(3, sizeRatio_);
       }
-      if (sizeDecay_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeDecay_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(4, sizeDecay_);
       }
-      if (sizeExponent_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(sizeExponent_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(5, sizeExponent_);
       }
-      if (curvRatio_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvRatio_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(6, curvRatio_);
       }
-      if (curvDecay_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvDecay_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(7, curvDecay_);
       }
-      if (curvExponent_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(curvExponent_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(8, curvExponent_);
       }
-      if (nodeRadius_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(nodeRadius_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(9, nodeRadius_);
       }
@@ -5462,7 +5543,7 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(20, autoFitDomain_);
       }
-      if (boundaryLayerThickness_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(boundaryLayerThickness_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(23, boundaryLayerThickness_);
       }
@@ -5481,7 +5562,7 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(30, backgroundN_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -5551,7 +5632,7 @@ public final class Spatial {
           .equals(other.getSymmetriesList())) return false;
       if (getBackgroundN()
           != other.getBackgroundN()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -5628,7 +5709,7 @@ public final class Spatial {
       hash = (37 * hash) + BACKGROUND_N_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getBackgroundN());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -5745,18 +5826,13 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.MeshControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -5987,7 +6063,7 @@ public final class Spatial {
         if (other.getBackgroundN() != 0L) {
           setBackgroundN(other.getBackgroundN());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -6002,17 +6078,153 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.MeshControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                targetN_ = input.readUInt64();
+
+                break;
+              } // case 8
+              case 16: {
+                maxIterations_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 25: {
+                sizeRatio_ = input.readDouble();
+
+                break;
+              } // case 25
+              case 33: {
+                sizeDecay_ = input.readDouble();
+
+                break;
+              } // case 33
+              case 41: {
+                sizeExponent_ = input.readDouble();
+
+                break;
+              } // case 41
+              case 49: {
+                curvRatio_ = input.readDouble();
+
+                break;
+              } // case 49
+              case 57: {
+                curvDecay_ = input.readDouble();
+
+                break;
+              } // case 57
+              case 65: {
+                curvExponent_ = input.readDouble();
+
+                break;
+              } // case 65
+              case 73: {
+                nodeRadius_ = input.readDouble();
+
+                break;
+              } // case 73
+              case 82: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 82
+              case 88: {
+                lengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 88
+              case 96: {
+                interior_ = input.readBool();
+
+                break;
+              } // case 96
+              case 104: {
+                exterior_ = input.readBool();
+
+                break;
+              } // case 104
+              case 112: {
+                shell_ = input.readBool();
+
+                break;
+              } // case 112
+              case 120: {
+                equalize_ = input.readBool();
+
+                break;
+              } // case 120
+              case 128: {
+                smooth_ = input.readBool();
+
+                break;
+              } // case 128
+              case 144: {
+                includeBackground_ = input.readBool();
+
+                break;
+              } // case 144
+              case 152: {
+                keepExistingPoints_ = input.readBool();
+
+                break;
+              } // case 152
+              case 160: {
+                autoFitDomain_ = input.readBool();
+
+                break;
+              } // case 160
+              case 185: {
+                boundaryLayerThickness_ = input.readDouble();
+
+                break;
+              } // case 185
+              case 192: {
+                boolean v = input.readBool();
+                ensureSymmetriesIsMutable();
+                symmetries_.addBoolean(v);
+                break;
+              } // case 192
+              case 194: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSymmetriesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  symmetries_.addBoolean(input.readBool());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 194
+              case 240: {
+                backgroundN_ = input.readUInt64();
+
+                break;
+              } // case 240
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.MeshControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -6020,12 +6232,16 @@ public final class Spatial {
       private long targetN_ ;
       /**
        * <code>uint64 target_n = 1;</code>
+       * @return The targetN.
        */
+      @java.lang.Override
       public long getTargetN() {
         return targetN_;
       }
       /**
        * <code>uint64 target_n = 1;</code>
+       * @param value The targetN to set.
+       * @return This builder for chaining.
        */
       public Builder setTargetN(long value) {
         
@@ -6035,6 +6251,7 @@ public final class Spatial {
       }
       /**
        * <code>uint64 target_n = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTargetN() {
         
@@ -6046,12 +6263,16 @@ public final class Spatial {
       private int maxIterations_ ;
       /**
        * <code>uint32 max_iterations = 2;</code>
+       * @return The maxIterations.
        */
+      @java.lang.Override
       public int getMaxIterations() {
         return maxIterations_;
       }
       /**
        * <code>uint32 max_iterations = 2;</code>
+       * @param value The maxIterations to set.
+       * @return This builder for chaining.
        */
       public Builder setMaxIterations(int value) {
         
@@ -6061,6 +6282,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 max_iterations = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMaxIterations() {
         
@@ -6072,12 +6294,16 @@ public final class Spatial {
       private double sizeRatio_ ;
       /**
        * <code>double size_ratio = 3;</code>
+       * @return The sizeRatio.
        */
+      @java.lang.Override
       public double getSizeRatio() {
         return sizeRatio_;
       }
       /**
        * <code>double size_ratio = 3;</code>
+       * @param value The sizeRatio to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeRatio(double value) {
         
@@ -6087,6 +6313,7 @@ public final class Spatial {
       }
       /**
        * <code>double size_ratio = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeRatio() {
         
@@ -6098,12 +6325,16 @@ public final class Spatial {
       private double sizeDecay_ ;
       /**
        * <code>double size_decay = 4;</code>
+       * @return The sizeDecay.
        */
+      @java.lang.Override
       public double getSizeDecay() {
         return sizeDecay_;
       }
       /**
        * <code>double size_decay = 4;</code>
+       * @param value The sizeDecay to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeDecay(double value) {
         
@@ -6113,6 +6344,7 @@ public final class Spatial {
       }
       /**
        * <code>double size_decay = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeDecay() {
         
@@ -6124,12 +6356,16 @@ public final class Spatial {
       private double sizeExponent_ ;
       /**
        * <code>double size_exponent = 5;</code>
+       * @return The sizeExponent.
        */
+      @java.lang.Override
       public double getSizeExponent() {
         return sizeExponent_;
       }
       /**
        * <code>double size_exponent = 5;</code>
+       * @param value The sizeExponent to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeExponent(double value) {
         
@@ -6139,6 +6375,7 @@ public final class Spatial {
       }
       /**
        * <code>double size_exponent = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeExponent() {
         
@@ -6150,12 +6387,16 @@ public final class Spatial {
       private double curvRatio_ ;
       /**
        * <code>double curv_ratio = 6;</code>
+       * @return The curvRatio.
        */
+      @java.lang.Override
       public double getCurvRatio() {
         return curvRatio_;
       }
       /**
        * <code>double curv_ratio = 6;</code>
+       * @param value The curvRatio to set.
+       * @return This builder for chaining.
        */
       public Builder setCurvRatio(double value) {
         
@@ -6165,6 +6406,7 @@ public final class Spatial {
       }
       /**
        * <code>double curv_ratio = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCurvRatio() {
         
@@ -6176,12 +6418,16 @@ public final class Spatial {
       private double curvDecay_ ;
       /**
        * <code>double curv_decay = 7;</code>
+       * @return The curvDecay.
        */
+      @java.lang.Override
       public double getCurvDecay() {
         return curvDecay_;
       }
       /**
        * <code>double curv_decay = 7;</code>
+       * @param value The curvDecay to set.
+       * @return This builder for chaining.
        */
       public Builder setCurvDecay(double value) {
         
@@ -6191,6 +6437,7 @@ public final class Spatial {
       }
       /**
        * <code>double curv_decay = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCurvDecay() {
         
@@ -6202,12 +6449,16 @@ public final class Spatial {
       private double curvExponent_ ;
       /**
        * <code>double curv_exponent = 8;</code>
+       * @return The curvExponent.
        */
+      @java.lang.Override
       public double getCurvExponent() {
         return curvExponent_;
       }
       /**
        * <code>double curv_exponent = 8;</code>
+       * @param value The curvExponent to set.
+       * @return This builder for chaining.
        */
       public Builder setCurvExponent(double value) {
         
@@ -6217,6 +6468,7 @@ public final class Spatial {
       }
       /**
        * <code>double curv_exponent = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCurvExponent() {
         
@@ -6228,12 +6480,16 @@ public final class Spatial {
       private double nodeRadius_ ;
       /**
        * <code>double node_radius = 9;</code>
+       * @return The nodeRadius.
        */
+      @java.lang.Override
       public double getNodeRadius() {
         return nodeRadius_;
       }
       /**
        * <code>double node_radius = 9;</code>
+       * @param value The nodeRadius to set.
+       * @return This builder for chaining.
        */
       public Builder setNodeRadius(double value) {
         
@@ -6243,6 +6499,7 @@ public final class Spatial {
       }
       /**
        * <code>double node_radius = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearNodeRadius() {
         
@@ -6256,12 +6513,14 @@ public final class Spatial {
           Messages.Vector.Extrema, Messages.Vector.Extrema.Builder, Messages.Vector.ExtremaOrBuilder> boundsBuilder_;
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
       }
       /**
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -6371,20 +6630,24 @@ public final class Spatial {
       private int lengthUnits_ ;
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 11;</code>
+       * @return The lengthUnits.
        */
+      @java.lang.Override
       public int getLengthUnits() {
         return lengthUnits_;
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 11;</code>
+       * @param value The lengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setLengthUnits(int value) {
         
@@ -6394,10 +6657,11 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)          
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLengthUnits() {
         
@@ -6409,12 +6673,16 @@ public final class Spatial {
       private boolean interior_ ;
       /**
        * <code>bool interior = 12;</code>
+       * @return The interior.
        */
+      @java.lang.Override
       public boolean getInterior() {
         return interior_;
       }
       /**
        * <code>bool interior = 12;</code>
+       * @param value The interior to set.
+       * @return This builder for chaining.
        */
       public Builder setInterior(boolean value) {
         
@@ -6424,6 +6692,7 @@ public final class Spatial {
       }
       /**
        * <code>bool interior = 12;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInterior() {
         
@@ -6435,12 +6704,16 @@ public final class Spatial {
       private boolean exterior_ ;
       /**
        * <code>bool exterior = 13;</code>
+       * @return The exterior.
        */
+      @java.lang.Override
       public boolean getExterior() {
         return exterior_;
       }
       /**
        * <code>bool exterior = 13;</code>
+       * @param value The exterior to set.
+       * @return This builder for chaining.
        */
       public Builder setExterior(boolean value) {
         
@@ -6450,6 +6723,7 @@ public final class Spatial {
       }
       /**
        * <code>bool exterior = 13;</code>
+       * @return This builder for chaining.
        */
       public Builder clearExterior() {
         
@@ -6461,12 +6735,16 @@ public final class Spatial {
       private boolean shell_ ;
       /**
        * <code>bool shell = 14;</code>
+       * @return The shell.
        */
+      @java.lang.Override
       public boolean getShell() {
         return shell_;
       }
       /**
        * <code>bool shell = 14;</code>
+       * @param value The shell to set.
+       * @return This builder for chaining.
        */
       public Builder setShell(boolean value) {
         
@@ -6476,6 +6754,7 @@ public final class Spatial {
       }
       /**
        * <code>bool shell = 14;</code>
+       * @return This builder for chaining.
        */
       public Builder clearShell() {
         
@@ -6487,12 +6766,16 @@ public final class Spatial {
       private boolean equalize_ ;
       /**
        * <code>bool equalize = 15;</code>
+       * @return The equalize.
        */
+      @java.lang.Override
       public boolean getEqualize() {
         return equalize_;
       }
       /**
        * <code>bool equalize = 15;</code>
+       * @param value The equalize to set.
+       * @return This builder for chaining.
        */
       public Builder setEqualize(boolean value) {
         
@@ -6502,6 +6785,7 @@ public final class Spatial {
       }
       /**
        * <code>bool equalize = 15;</code>
+       * @return This builder for chaining.
        */
       public Builder clearEqualize() {
         
@@ -6513,12 +6797,16 @@ public final class Spatial {
       private boolean smooth_ ;
       /**
        * <code>bool smooth = 16;</code>
+       * @return The smooth.
        */
+      @java.lang.Override
       public boolean getSmooth() {
         return smooth_;
       }
       /**
        * <code>bool smooth = 16;</code>
+       * @param value The smooth to set.
+       * @return This builder for chaining.
        */
       public Builder setSmooth(boolean value) {
         
@@ -6528,6 +6816,7 @@ public final class Spatial {
       }
       /**
        * <code>bool smooth = 16;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSmooth() {
         
@@ -6543,7 +6832,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>bool include_background = 18;</code>
+       * @return The includeBackground.
        */
+      @java.lang.Override
       public boolean getIncludeBackground() {
         return includeBackground_;
       }
@@ -6553,6 +6844,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>bool include_background = 18;</code>
+       * @param value The includeBackground to set.
+       * @return This builder for chaining.
        */
       public Builder setIncludeBackground(boolean value) {
         
@@ -6566,6 +6859,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>bool include_background = 18;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIncludeBackground() {
         
@@ -6577,12 +6871,16 @@ public final class Spatial {
       private boolean keepExistingPoints_ ;
       /**
        * <code>bool keep_existing_points = 19;</code>
+       * @return The keepExistingPoints.
        */
+      @java.lang.Override
       public boolean getKeepExistingPoints() {
         return keepExistingPoints_;
       }
       /**
        * <code>bool keep_existing_points = 19;</code>
+       * @param value The keepExistingPoints to set.
+       * @return This builder for chaining.
        */
       public Builder setKeepExistingPoints(boolean value) {
         
@@ -6592,6 +6890,7 @@ public final class Spatial {
       }
       /**
        * <code>bool keep_existing_points = 19;</code>
+       * @return This builder for chaining.
        */
       public Builder clearKeepExistingPoints() {
         
@@ -6603,12 +6902,16 @@ public final class Spatial {
       private boolean autoFitDomain_ ;
       /**
        * <code>bool auto_fit_domain = 20;</code>
+       * @return The autoFitDomain.
        */
+      @java.lang.Override
       public boolean getAutoFitDomain() {
         return autoFitDomain_;
       }
       /**
        * <code>bool auto_fit_domain = 20;</code>
+       * @param value The autoFitDomain to set.
+       * @return This builder for chaining.
        */
       public Builder setAutoFitDomain(boolean value) {
         
@@ -6618,6 +6921,7 @@ public final class Spatial {
       }
       /**
        * <code>bool auto_fit_domain = 20;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAutoFitDomain() {
         
@@ -6633,7 +6937,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>double boundary_layer_thickness = 23;</code>
+       * @return The boundaryLayerThickness.
        */
+      @java.lang.Override
       public double getBoundaryLayerThickness() {
         return boundaryLayerThickness_;
       }
@@ -6643,6 +6949,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>double boundary_layer_thickness = 23;</code>
+       * @param value The boundaryLayerThickness to set.
+       * @return This builder for chaining.
        */
       public Builder setBoundaryLayerThickness(double value) {
         
@@ -6656,6 +6964,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>double boundary_layer_thickness = 23;</code>
+       * @return This builder for chaining.
        */
       public Builder clearBoundaryLayerThickness() {
         
@@ -6673,6 +6982,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @return A list containing the symmetries.
        */
       public java.util.List<java.lang.Boolean>
           getSymmetriesList() {
@@ -6681,18 +6991,24 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @return The count of symmetries.
        */
       public int getSymmetriesCount() {
         return symmetries_.size();
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @param index The index of the element to return.
+       * @return The symmetries at the given index.
        */
       public boolean getSymmetries(int index) {
         return symmetries_.getBoolean(index);
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @param index The index to set the value at.
+       * @param value The symmetries to set.
+       * @return This builder for chaining.
        */
       public Builder setSymmetries(
           int index, boolean value) {
@@ -6703,6 +7019,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @param value The symmetries to add.
+       * @return This builder for chaining.
        */
       public Builder addSymmetries(boolean value) {
         ensureSymmetriesIsMutable();
@@ -6712,6 +7030,8 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @param values The symmetries to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSymmetries(
           java.lang.Iterable<? extends java.lang.Boolean> values) {
@@ -6723,6 +7043,7 @@ public final class Spatial {
       }
       /**
        * <code>repeated bool symmetries = 24;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSymmetries() {
         symmetries_ = emptyBooleanList();
@@ -6738,7 +7059,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint64 background_n = 30;</code>
+       * @return The backgroundN.
        */
+      @java.lang.Override
       public long getBackgroundN() {
         return backgroundN_;
       }
@@ -6748,6 +7071,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint64 background_n = 30;</code>
+       * @param value The backgroundN to set.
+       * @return This builder for chaining.
        */
       public Builder setBackgroundN(long value) {
         
@@ -6761,6 +7086,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint64 background_n = 30;</code>
+       * @return This builder for chaining.
        */
       public Builder clearBackgroundN() {
         
@@ -6801,7 +7127,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new MeshControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -6827,16 +7164,19 @@ public final class Spatial {
 
     /**
      * <code>uint32 min_depth = 1;</code>
+     * @return The minDepth.
      */
     int getMinDepth();
 
     /**
      * <code>uint32 max_depth = 2;</code>
+     * @return The maxDepth.
      */
     int getMaxDepth();
 
     /**
      * <code>uint64 max_size = 3;</code>
+     * @return The maxSize.
      */
     long getMaxSize();
 
@@ -6846,15 +7186,17 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint32 ref_dimensionality = 7;</code>
+     * @return The refDimensionality.
      */
     int getRefDimensionality();
 
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
     int getLengthUnits();
 
@@ -6864,6 +7206,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
@@ -6872,6 +7215,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -6886,7 +7230,7 @@ public final class Spatial {
   /**
    * Protobuf type {@code Messages.TreeControl}
    */
-  public  static final class TreeControl extends
+  public static final class TreeControl extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.TreeControl)
       TreeControlOrBuilder {
@@ -6910,81 +7254,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private TreeControl(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              minDepth_ = input.readUInt32();
-              break;
-            }
-            case 16: {
-
-              maxDepth_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              maxSize_ = input.readUInt64();
-              break;
-            }
-            case 56: {
-
-              refDimensionality_ = input.readUInt32();
-              break;
-            }
-            case 64: {
-
-              lengthUnits_ = input.readUInt32();
-              break;
-            }
-            case 82: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_TreeControl_descriptor;
@@ -7002,7 +7271,9 @@ public final class Spatial {
     private int minDepth_;
     /**
      * <code>uint32 min_depth = 1;</code>
+     * @return The minDepth.
      */
+    @java.lang.Override
     public int getMinDepth() {
       return minDepth_;
     }
@@ -7011,7 +7282,9 @@ public final class Spatial {
     private int maxDepth_;
     /**
      * <code>uint32 max_depth = 2;</code>
+     * @return The maxDepth.
      */
+    @java.lang.Override
     public int getMaxDepth() {
       return maxDepth_;
     }
@@ -7020,7 +7293,9 @@ public final class Spatial {
     private long maxSize_;
     /**
      * <code>uint64 max_size = 3;</code>
+     * @return The maxSize.
      */
+    @java.lang.Override
     public long getMaxSize() {
       return maxSize_;
     }
@@ -7033,7 +7308,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>uint32 ref_dimensionality = 7;</code>
+     * @return The refDimensionality.
      */
+    @java.lang.Override
     public int getRefDimensionality() {
       return refDimensionality_;
     }
@@ -7042,11 +7319,13 @@ public final class Spatial {
     private int lengthUnits_;
     /**
      * <pre>
-     * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
+    @java.lang.Override
     public int getLengthUnits() {
       return lengthUnits_;
     }
@@ -7059,7 +7338,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
@@ -7069,7 +7350,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Extrema bounds = 10;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
@@ -7080,6 +7363,7 @@ public final class Spatial {
      *
      * <code>.Messages.Extrema bounds = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -7116,7 +7400,7 @@ public final class Spatial {
       if (bounds_ != null) {
         output.writeMessage(10, getBounds());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -7149,7 +7433,7 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(10, getBounds());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -7179,7 +7463,7 @@ public final class Spatial {
         if (!getBounds()
             .equals(other.getBounds())) return false;
       }
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -7205,7 +7489,7 @@ public final class Spatial {
         hash = (37 * hash) + BOUNDS_FIELD_NUMBER;
         hash = (53 * hash) + getBounds().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -7322,18 +7606,13 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.TreeControl.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -7456,7 +7735,7 @@ public final class Spatial {
         if (other.hasBounds()) {
           mergeBounds(other.getBounds());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -7471,29 +7750,78 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.TreeControl parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                minDepth_ = input.readUInt32();
+
+                break;
+              } // case 8
+              case 16: {
+                maxDepth_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                maxSize_ = input.readUInt64();
+
+                break;
+              } // case 24
+              case 56: {
+                refDimensionality_ = input.readUInt32();
+
+                break;
+              } // case 56
+              case 64: {
+                lengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 64
+              case 82: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.TreeControl) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
 
       private int minDepth_ ;
       /**
        * <code>uint32 min_depth = 1;</code>
+       * @return The minDepth.
        */
+      @java.lang.Override
       public int getMinDepth() {
         return minDepth_;
       }
       /**
        * <code>uint32 min_depth = 1;</code>
+       * @param value The minDepth to set.
+       * @return This builder for chaining.
        */
       public Builder setMinDepth(int value) {
         
@@ -7503,6 +7831,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 min_depth = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMinDepth() {
         
@@ -7514,12 +7843,16 @@ public final class Spatial {
       private int maxDepth_ ;
       /**
        * <code>uint32 max_depth = 2;</code>
+       * @return The maxDepth.
        */
+      @java.lang.Override
       public int getMaxDepth() {
         return maxDepth_;
       }
       /**
        * <code>uint32 max_depth = 2;</code>
+       * @param value The maxDepth to set.
+       * @return This builder for chaining.
        */
       public Builder setMaxDepth(int value) {
         
@@ -7529,6 +7862,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 max_depth = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMaxDepth() {
         
@@ -7540,12 +7874,16 @@ public final class Spatial {
       private long maxSize_ ;
       /**
        * <code>uint64 max_size = 3;</code>
+       * @return The maxSize.
        */
+      @java.lang.Override
       public long getMaxSize() {
         return maxSize_;
       }
       /**
        * <code>uint64 max_size = 3;</code>
+       * @param value The maxSize to set.
+       * @return This builder for chaining.
        */
       public Builder setMaxSize(long value) {
         
@@ -7555,6 +7893,7 @@ public final class Spatial {
       }
       /**
        * <code>uint64 max_size = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMaxSize() {
         
@@ -7570,7 +7909,9 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 ref_dimensionality = 7;</code>
+       * @return The refDimensionality.
        */
+      @java.lang.Override
       public int getRefDimensionality() {
         return refDimensionality_;
       }
@@ -7580,6 +7921,8 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 ref_dimensionality = 7;</code>
+       * @param value The refDimensionality to set.
+       * @return This builder for chaining.
        */
       public Builder setRefDimensionality(int value) {
         
@@ -7593,6 +7936,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>uint32 ref_dimensionality = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearRefDimensionality() {
         
@@ -7604,20 +7948,24 @@ public final class Spatial {
       private int lengthUnits_ ;
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return The lengthUnits.
        */
+      @java.lang.Override
       public int getLengthUnits() {
         return lengthUnits_;
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @param value The lengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setLengthUnits(int value) {
         
@@ -7627,10 +7975,11 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * 0-7: m, cm, mm, um, km, in, ft, yd, mi (defined in common/space.h)         
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLengthUnits() {
         
@@ -7648,6 +7997,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
@@ -7658,6 +8008,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Extrema bounds = 10;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -7824,7 +8175,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new TreeControl(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -7850,45 +8212,54 @@ public final class Spatial {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>uint32 type = 2;</code>
+     * @return The type.
      */
     int getType();
 
     /**
      * <code>uint32 ndim = 3;</code>
+     * @return The ndim.
      */
     int getNdim();
 
     /**
      * <code>uint32 basis = 4;</code>
+     * @return The basis.
      */
     int getBasis();
 
     /**
      * <code>string filename = 5;</code>
+     * @return The filename.
      */
     java.lang.String getFilename();
     /**
      * <code>string filename = 5;</code>
+     * @return The bytes for filename.
      */
     com.google.protobuf.ByteString
         getFilenameBytes();
 
     /**
      * <code>.Messages.Revision revision = 6;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 6;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -7898,18 +8269,20 @@ public final class Spatial {
 
     /**
      * <pre>
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>string info = 7;</code>
+     * @return The info.
      */
     java.lang.String getInfo();
     /**
      * <pre>
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>string info = 7;</code>
+     * @return The bytes for info.
      */
     com.google.protobuf.ByteString
         getInfoBytes();
@@ -7920,6 +8293,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Elements nodes = 10;</code>
+     * @return Whether the nodes field is set.
      */
     boolean hasNodes();
     /**
@@ -7928,6 +8302,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Elements nodes = 10;</code>
+     * @return The nodes.
      */
     Messages.Vector.Elements getNodes();
     /**
@@ -7941,10 +8316,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.Elements edges = 11;</code>
+     * @return Whether the edges field is set.
      */
     boolean hasEdges();
     /**
      * <code>.Messages.Elements edges = 11;</code>
+     * @return The edges.
      */
     Messages.Vector.Elements getEdges();
     /**
@@ -7954,10 +8331,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.Elements faces = 12;</code>
+     * @return Whether the faces field is set.
      */
     boolean hasFaces();
     /**
      * <code>.Messages.Elements faces = 12;</code>
+     * @return The faces.
      */
     Messages.Vector.Elements getFaces();
     /**
@@ -7967,10 +8346,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.Elements cells = 13;</code>
+     * @return Whether the cells field is set.
      */
     boolean hasCells();
     /**
      * <code>.Messages.Elements cells = 13;</code>
+     * @return The cells.
      */
     Messages.Vector.Elements getCells();
     /**
@@ -7984,6 +8365,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Shape implicit_shape = 14;</code>
+     * @return Whether the implicitShape field is set.
      */
     boolean hasImplicitShape();
     /**
@@ -7992,6 +8374,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Shape implicit_shape = 14;</code>
+     * @return The implicitShape.
      */
     Messages.Spatial.Shape getImplicitShape();
     /**
@@ -8005,10 +8388,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.Record64 data = 15;</code>
+     * @return Whether the data field is set.
      */
     boolean hasData();
     /**
      * <code>.Messages.Record64 data = 15;</code>
+     * @return The data.
      */
     Messages.Vector.Record64 getData();
     /**
@@ -8046,6 +8431,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.GridControl grid_control = 20;</code>
+     * @return Whether the gridControl field is set.
      */
     boolean hasGridControl();
     /**
@@ -8054,6 +8440,7 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.GridControl grid_control = 20;</code>
+     * @return The gridControl.
      */
     Messages.Spatial.GridControl getGridControl();
     /**
@@ -8067,10 +8454,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.MeshControl mesh_control = 21;</code>
+     * @return Whether the meshControl field is set.
      */
     boolean hasMeshControl();
     /**
      * <code>.Messages.MeshControl mesh_control = 21;</code>
+     * @return The meshControl.
      */
     Messages.Spatial.MeshControl getMeshControl();
     /**
@@ -8080,10 +8469,12 @@ public final class Spatial {
 
     /**
      * <code>.Messages.TreeControl tree_control = 22;</code>
+     * @return Whether the treeControl field is set.
      */
     boolean hasTreeControl();
     /**
      * <code>.Messages.TreeControl tree_control = 22;</code>
+     * @return The treeControl.
      */
     Messages.Spatial.TreeControl getTreeControl();
     /**
@@ -8098,7 +8489,7 @@ public final class Spatial {
    *
    * Protobuf type {@code Messages.Topology}
    */
-  public  static final class Topology extends
+  public static final class Topology extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Topology)
       TopologyOrBuilder {
@@ -8126,219 +8517,6 @@ public final class Spatial {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Topology(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              type_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              ndim_ = input.readUInt32();
-              break;
-            }
-            case 32: {
-
-              basis_ = input.readUInt32();
-              break;
-            }
-            case 42: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              filename_ = s;
-              break;
-            }
-            case 50: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 58: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              info_ = s;
-              break;
-            }
-            case 82: {
-              Messages.Vector.Elements.Builder subBuilder = null;
-              if (nodes_ != null) {
-                subBuilder = nodes_.toBuilder();
-              }
-              nodes_ = input.readMessage(Messages.Vector.Elements.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(nodes_);
-                nodes_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 90: {
-              Messages.Vector.Elements.Builder subBuilder = null;
-              if (edges_ != null) {
-                subBuilder = edges_.toBuilder();
-              }
-              edges_ = input.readMessage(Messages.Vector.Elements.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(edges_);
-                edges_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 98: {
-              Messages.Vector.Elements.Builder subBuilder = null;
-              if (faces_ != null) {
-                subBuilder = faces_.toBuilder();
-              }
-              faces_ = input.readMessage(Messages.Vector.Elements.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(faces_);
-                faces_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 106: {
-              Messages.Vector.Elements.Builder subBuilder = null;
-              if (cells_ != null) {
-                subBuilder = cells_.toBuilder();
-              }
-              cells_ = input.readMessage(Messages.Vector.Elements.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(cells_);
-                cells_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 114: {
-              Messages.Spatial.Shape.Builder subBuilder = null;
-              if (implicitShape_ != null) {
-                subBuilder = implicitShape_.toBuilder();
-              }
-              implicitShape_ = input.readMessage(Messages.Spatial.Shape.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(implicitShape_);
-                implicitShape_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 122: {
-              Messages.Vector.Record64.Builder subBuilder = null;
-              if (data_ != null) {
-                subBuilder = data_.toBuilder();
-              }
-              data_ = input.readMessage(Messages.Vector.Record64.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(data_);
-                data_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 130: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                sparseData_ = new java.util.ArrayList<Messages.Vector.SparseMatrix>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              sparseData_.add(
-                  input.readMessage(Messages.Vector.SparseMatrix.parser(), extensionRegistry));
-              break;
-            }
-            case 162: {
-              Messages.Spatial.GridControl.Builder subBuilder = null;
-              if (gridControl_ != null) {
-                subBuilder = gridControl_.toBuilder();
-              }
-              gridControl_ = input.readMessage(Messages.Spatial.GridControl.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(gridControl_);
-                gridControl_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 170: {
-              Messages.Spatial.MeshControl.Builder subBuilder = null;
-              if (meshControl_ != null) {
-                subBuilder = meshControl_.toBuilder();
-              }
-              meshControl_ = input.readMessage(Messages.Spatial.MeshControl.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(meshControl_);
-                meshControl_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 178: {
-              Messages.Spatial.TreeControl.Builder subBuilder = null;
-              if (treeControl_ != null) {
-                subBuilder = treeControl_.toBuilder();
-              }
-              treeControl_ = input.readMessage(Messages.Spatial.TreeControl.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(treeControl_);
-                treeControl_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          sparseData_ = java.util.Collections.unmodifiableList(sparseData_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Spatial.internal_static_Messages_Topology_descriptor;
@@ -8356,7 +8534,9 @@ public final class Spatial {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -8371,7 +8551,9 @@ public final class Spatial {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -8390,7 +8572,9 @@ public final class Spatial {
     private int type_;
     /**
      * <code>uint32 type = 2;</code>
+     * @return The type.
      */
+    @java.lang.Override
     public int getType() {
       return type_;
     }
@@ -8399,7 +8583,9 @@ public final class Spatial {
     private int ndim_;
     /**
      * <code>uint32 ndim = 3;</code>
+     * @return The ndim.
      */
+    @java.lang.Override
     public int getNdim() {
       return ndim_;
     }
@@ -8408,7 +8594,9 @@ public final class Spatial {
     private int basis_;
     /**
      * <code>uint32 basis = 4;</code>
+     * @return The basis.
      */
+    @java.lang.Override
     public int getBasis() {
       return basis_;
     }
@@ -8417,7 +8605,9 @@ public final class Spatial {
     private volatile java.lang.Object filename_;
     /**
      * <code>string filename = 5;</code>
+     * @return The filename.
      */
+    @java.lang.Override
     public java.lang.String getFilename() {
       java.lang.Object ref = filename_;
       if (ref instanceof java.lang.String) {
@@ -8432,7 +8622,9 @@ public final class Spatial {
     }
     /**
      * <code>string filename = 5;</code>
+     * @return The bytes for filename.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getFilenameBytes() {
       java.lang.Object ref = filename_;
@@ -8451,19 +8643,24 @@ public final class Spatial {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 6;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 6;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 6;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -8472,11 +8669,13 @@ public final class Spatial {
     private volatile java.lang.Object info_;
     /**
      * <pre>
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>string info = 7;</code>
+     * @return The info.
      */
+    @java.lang.Override
     public java.lang.String getInfo() {
       java.lang.Object ref = info_;
       if (ref instanceof java.lang.String) {
@@ -8491,11 +8690,13 @@ public final class Spatial {
     }
     /**
      * <pre>
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      * </pre>
      *
      * <code>string info = 7;</code>
+     * @return The bytes for info.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getInfoBytes() {
       java.lang.Object ref = info_;
@@ -8518,7 +8719,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Elements nodes = 10;</code>
+     * @return Whether the nodes field is set.
      */
+    @java.lang.Override
     public boolean hasNodes() {
       return nodes_ != null;
     }
@@ -8528,7 +8731,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Elements nodes = 10;</code>
+     * @return The nodes.
      */
+    @java.lang.Override
     public Messages.Vector.Elements getNodes() {
       return nodes_ == null ? Messages.Vector.Elements.getDefaultInstance() : nodes_;
     }
@@ -8539,6 +8744,7 @@ public final class Spatial {
      *
      * <code>.Messages.Elements nodes = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ElementsOrBuilder getNodesOrBuilder() {
       return getNodes();
     }
@@ -8547,19 +8753,24 @@ public final class Spatial {
     private Messages.Vector.Elements edges_;
     /**
      * <code>.Messages.Elements edges = 11;</code>
+     * @return Whether the edges field is set.
      */
+    @java.lang.Override
     public boolean hasEdges() {
       return edges_ != null;
     }
     /**
      * <code>.Messages.Elements edges = 11;</code>
+     * @return The edges.
      */
+    @java.lang.Override
     public Messages.Vector.Elements getEdges() {
       return edges_ == null ? Messages.Vector.Elements.getDefaultInstance() : edges_;
     }
     /**
      * <code>.Messages.Elements edges = 11;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ElementsOrBuilder getEdgesOrBuilder() {
       return getEdges();
     }
@@ -8568,19 +8779,24 @@ public final class Spatial {
     private Messages.Vector.Elements faces_;
     /**
      * <code>.Messages.Elements faces = 12;</code>
+     * @return Whether the faces field is set.
      */
+    @java.lang.Override
     public boolean hasFaces() {
       return faces_ != null;
     }
     /**
      * <code>.Messages.Elements faces = 12;</code>
+     * @return The faces.
      */
+    @java.lang.Override
     public Messages.Vector.Elements getFaces() {
       return faces_ == null ? Messages.Vector.Elements.getDefaultInstance() : faces_;
     }
     /**
      * <code>.Messages.Elements faces = 12;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ElementsOrBuilder getFacesOrBuilder() {
       return getFaces();
     }
@@ -8589,19 +8805,24 @@ public final class Spatial {
     private Messages.Vector.Elements cells_;
     /**
      * <code>.Messages.Elements cells = 13;</code>
+     * @return Whether the cells field is set.
      */
+    @java.lang.Override
     public boolean hasCells() {
       return cells_ != null;
     }
     /**
      * <code>.Messages.Elements cells = 13;</code>
+     * @return The cells.
      */
+    @java.lang.Override
     public Messages.Vector.Elements getCells() {
       return cells_ == null ? Messages.Vector.Elements.getDefaultInstance() : cells_;
     }
     /**
      * <code>.Messages.Elements cells = 13;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ElementsOrBuilder getCellsOrBuilder() {
       return getCells();
     }
@@ -8614,7 +8835,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Shape implicit_shape = 14;</code>
+     * @return Whether the implicitShape field is set.
      */
+    @java.lang.Override
     public boolean hasImplicitShape() {
       return implicitShape_ != null;
     }
@@ -8624,7 +8847,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.Shape implicit_shape = 14;</code>
+     * @return The implicitShape.
      */
+    @java.lang.Override
     public Messages.Spatial.Shape getImplicitShape() {
       return implicitShape_ == null ? Messages.Spatial.Shape.getDefaultInstance() : implicitShape_;
     }
@@ -8635,6 +8860,7 @@ public final class Spatial {
      *
      * <code>.Messages.Shape implicit_shape = 14;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.ShapeOrBuilder getImplicitShapeOrBuilder() {
       return getImplicitShape();
     }
@@ -8643,19 +8869,24 @@ public final class Spatial {
     private Messages.Vector.Record64 data_;
     /**
      * <code>.Messages.Record64 data = 15;</code>
+     * @return Whether the data field is set.
      */
+    @java.lang.Override
     public boolean hasData() {
       return data_ != null;
     }
     /**
      * <code>.Messages.Record64 data = 15;</code>
+     * @return The data.
      */
+    @java.lang.Override
     public Messages.Vector.Record64 getData() {
       return data_ == null ? Messages.Vector.Record64.getDefaultInstance() : data_;
     }
     /**
      * <code>.Messages.Record64 data = 15;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Record64OrBuilder getDataOrBuilder() {
       return getData();
     }
@@ -8665,12 +8896,14 @@ public final class Spatial {
     /**
      * <code>repeated .Messages.SparseMatrix sparse_data = 16;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.SparseMatrix> getSparseDataList() {
       return sparseData_;
     }
     /**
      * <code>repeated .Messages.SparseMatrix sparse_data = 16;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.SparseMatrixOrBuilder> 
         getSparseDataOrBuilderList() {
       return sparseData_;
@@ -8678,18 +8911,21 @@ public final class Spatial {
     /**
      * <code>repeated .Messages.SparseMatrix sparse_data = 16;</code>
      */
+    @java.lang.Override
     public int getSparseDataCount() {
       return sparseData_.size();
     }
     /**
      * <code>repeated .Messages.SparseMatrix sparse_data = 16;</code>
      */
+    @java.lang.Override
     public Messages.Vector.SparseMatrix getSparseData(int index) {
       return sparseData_.get(index);
     }
     /**
      * <code>repeated .Messages.SparseMatrix sparse_data = 16;</code>
      */
+    @java.lang.Override
     public Messages.Vector.SparseMatrixOrBuilder getSparseDataOrBuilder(
         int index) {
       return sparseData_.get(index);
@@ -8703,7 +8939,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.GridControl grid_control = 20;</code>
+     * @return Whether the gridControl field is set.
      */
+    @java.lang.Override
     public boolean hasGridControl() {
       return gridControl_ != null;
     }
@@ -8713,7 +8951,9 @@ public final class Spatial {
      * </pre>
      *
      * <code>.Messages.GridControl grid_control = 20;</code>
+     * @return The gridControl.
      */
+    @java.lang.Override
     public Messages.Spatial.GridControl getGridControl() {
       return gridControl_ == null ? Messages.Spatial.GridControl.getDefaultInstance() : gridControl_;
     }
@@ -8724,6 +8964,7 @@ public final class Spatial {
      *
      * <code>.Messages.GridControl grid_control = 20;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.GridControlOrBuilder getGridControlOrBuilder() {
       return getGridControl();
     }
@@ -8732,19 +8973,24 @@ public final class Spatial {
     private Messages.Spatial.MeshControl meshControl_;
     /**
      * <code>.Messages.MeshControl mesh_control = 21;</code>
+     * @return Whether the meshControl field is set.
      */
+    @java.lang.Override
     public boolean hasMeshControl() {
       return meshControl_ != null;
     }
     /**
      * <code>.Messages.MeshControl mesh_control = 21;</code>
+     * @return The meshControl.
      */
+    @java.lang.Override
     public Messages.Spatial.MeshControl getMeshControl() {
       return meshControl_ == null ? Messages.Spatial.MeshControl.getDefaultInstance() : meshControl_;
     }
     /**
      * <code>.Messages.MeshControl mesh_control = 21;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.MeshControlOrBuilder getMeshControlOrBuilder() {
       return getMeshControl();
     }
@@ -8753,19 +8999,24 @@ public final class Spatial {
     private Messages.Spatial.TreeControl treeControl_;
     /**
      * <code>.Messages.TreeControl tree_control = 22;</code>
+     * @return Whether the treeControl field is set.
      */
+    @java.lang.Override
     public boolean hasTreeControl() {
       return treeControl_ != null;
     }
     /**
      * <code>.Messages.TreeControl tree_control = 22;</code>
+     * @return The treeControl.
      */
+    @java.lang.Override
     public Messages.Spatial.TreeControl getTreeControl() {
       return treeControl_ == null ? Messages.Spatial.TreeControl.getDefaultInstance() : treeControl_;
     }
     /**
      * <code>.Messages.TreeControl tree_control = 22;</code>
      */
+    @java.lang.Override
     public Messages.Spatial.TreeControlOrBuilder getTreeControlOrBuilder() {
       return getTreeControl();
     }
@@ -8784,7 +9035,7 @@ public final class Spatial {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (type_ != 0) {
@@ -8796,13 +9047,13 @@ public final class Spatial {
       if (basis_ != 0) {
         output.writeUInt32(4, basis_);
       }
-      if (!getFilenameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(filename_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 5, filename_);
       }
       if (revision_ != null) {
         output.writeMessage(6, getRevision());
       }
-      if (!getInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(info_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 7, info_);
       }
       if (nodes_ != null) {
@@ -8835,7 +9086,7 @@ public final class Spatial {
       if (treeControl_ != null) {
         output.writeMessage(22, getTreeControl());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -8844,7 +9095,7 @@ public final class Spatial {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (type_ != 0) {
@@ -8859,14 +9110,14 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(4, basis_);
       }
-      if (!getFilenameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(filename_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, filename_);
       }
       if (revision_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, getRevision());
       }
-      if (!getInfoBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(info_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, info_);
       }
       if (nodes_ != null) {
@@ -8909,7 +9160,7 @@ public final class Spatial {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(22, getTreeControl());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -8988,7 +9239,7 @@ public final class Spatial {
         if (!getTreeControl()
             .equals(other.getTreeControl())) return false;
       }
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -9055,7 +9306,7 @@ public final class Spatial {
         hash = (37 * hash) + TREE_CONTROL_FIELD_NUMBER;
         hash = (53 * hash) + getTreeControl().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -9176,19 +9427,13 @@ public final class Spatial {
 
       // Construct using Messages.Spatial.Topology.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getSparseDataFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -9249,10 +9494,11 @@ public final class Spatial {
         }
         if (sparseDataBuilder_ == null) {
           sparseData_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000001);
         } else {
+          sparseData_ = null;
           sparseDataBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000001);
         if (gridControlBuilder_ == null) {
           gridControl_ = null;
         } else {
@@ -9488,7 +9734,7 @@ public final class Spatial {
         if (other.hasTreeControl()) {
           mergeTreeControl(other.getTreeControl());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -9503,17 +9749,143 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Spatial.Topology parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                type_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                ndim_ = input.readUInt32();
+
+                break;
+              } // case 24
+              case 32: {
+                basis_ = input.readUInt32();
+
+                break;
+              } // case 32
+              case 42: {
+                filename_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 42
+              case 50: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 50
+              case 58: {
+                info_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 58
+              case 82: {
+                input.readMessage(
+                    getNodesFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 82
+              case 90: {
+                input.readMessage(
+                    getEdgesFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 90
+              case 98: {
+                input.readMessage(
+                    getFacesFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 98
+              case 106: {
+                input.readMessage(
+                    getCellsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 106
+              case 114: {
+                input.readMessage(
+                    getImplicitShapeFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 114
+              case 122: {
+                input.readMessage(
+                    getDataFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 122
+              case 130: {
+                Messages.Vector.SparseMatrix m =
+                    input.readMessage(
+                        Messages.Vector.SparseMatrix.parser(),
+                        extensionRegistry);
+                if (sparseDataBuilder_ == null) {
+                  ensureSparseDataIsMutable();
+                  sparseData_.add(m);
+                } else {
+                  sparseDataBuilder_.addMessage(m);
+                }
+                break;
+              } // case 130
+              case 162: {
+                input.readMessage(
+                    getGridControlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 162
+              case 170: {
+                input.readMessage(
+                    getMeshControlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 170
+              case 178: {
+                input.readMessage(
+                    getTreeControlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 178
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Spatial.Topology) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -9521,6 +9893,7 @@ public final class Spatial {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -9536,6 +9909,7 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -9552,6 +9926,8 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -9565,6 +9941,7 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -9574,6 +9951,8 @@ public final class Spatial {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -9590,12 +9969,16 @@ public final class Spatial {
       private int type_ ;
       /**
        * <code>uint32 type = 2;</code>
+       * @return The type.
        */
+      @java.lang.Override
       public int getType() {
         return type_;
       }
       /**
        * <code>uint32 type = 2;</code>
+       * @param value The type to set.
+       * @return This builder for chaining.
        */
       public Builder setType(int value) {
         
@@ -9605,6 +9988,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 type = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearType() {
         
@@ -9616,12 +10000,16 @@ public final class Spatial {
       private int ndim_ ;
       /**
        * <code>uint32 ndim = 3;</code>
+       * @return The ndim.
        */
+      @java.lang.Override
       public int getNdim() {
         return ndim_;
       }
       /**
        * <code>uint32 ndim = 3;</code>
+       * @param value The ndim to set.
+       * @return This builder for chaining.
        */
       public Builder setNdim(int value) {
         
@@ -9631,6 +10019,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 ndim = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearNdim() {
         
@@ -9642,12 +10031,16 @@ public final class Spatial {
       private int basis_ ;
       /**
        * <code>uint32 basis = 4;</code>
+       * @return The basis.
        */
+      @java.lang.Override
       public int getBasis() {
         return basis_;
       }
       /**
        * <code>uint32 basis = 4;</code>
+       * @param value The basis to set.
+       * @return This builder for chaining.
        */
       public Builder setBasis(int value) {
         
@@ -9657,6 +10050,7 @@ public final class Spatial {
       }
       /**
        * <code>uint32 basis = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearBasis() {
         
@@ -9668,6 +10062,7 @@ public final class Spatial {
       private java.lang.Object filename_ = "";
       /**
        * <code>string filename = 5;</code>
+       * @return The filename.
        */
       public java.lang.String getFilename() {
         java.lang.Object ref = filename_;
@@ -9683,6 +10078,7 @@ public final class Spatial {
       }
       /**
        * <code>string filename = 5;</code>
+       * @return The bytes for filename.
        */
       public com.google.protobuf.ByteString
           getFilenameBytes() {
@@ -9699,6 +10095,8 @@ public final class Spatial {
       }
       /**
        * <code>string filename = 5;</code>
+       * @param value The filename to set.
+       * @return This builder for chaining.
        */
       public Builder setFilename(
           java.lang.String value) {
@@ -9712,6 +10110,7 @@ public final class Spatial {
       }
       /**
        * <code>string filename = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearFilename() {
         
@@ -9721,6 +10120,8 @@ public final class Spatial {
       }
       /**
        * <code>string filename = 5;</code>
+       * @param value The bytes for filename to set.
+       * @return This builder for chaining.
        */
       public Builder setFilenameBytes(
           com.google.protobuf.ByteString value) {
@@ -9739,12 +10140,14 @@ public final class Spatial {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 6;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 6;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -9854,10 +10257,11 @@ public final class Spatial {
       private java.lang.Object info_ = "";
       /**
        * <pre>
-       * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>string info = 7;</code>
+       * @return The info.
        */
       public java.lang.String getInfo() {
         java.lang.Object ref = info_;
@@ -9873,10 +10277,11 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>string info = 7;</code>
+       * @return The bytes for info.
        */
       public com.google.protobuf.ByteString
           getInfoBytes() {
@@ -9893,10 +10298,12 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>string info = 7;</code>
+       * @param value The info to set.
+       * @return This builder for chaining.
        */
       public Builder setInfo(
           java.lang.String value) {
@@ -9910,10 +10317,11 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>string info = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInfo() {
         
@@ -9923,10 +10331,12 @@ public final class Spatial {
       }
       /**
        * <pre>
-       * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+       * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
        * </pre>
        *
        * <code>string info = 7;</code>
+       * @param value The bytes for info to set.
+       * @return This builder for chaining.
        */
       public Builder setInfoBytes(
           com.google.protobuf.ByteString value) {
@@ -9949,6 +10359,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Elements nodes = 10;</code>
+       * @return Whether the nodes field is set.
        */
       public boolean hasNodes() {
         return nodesBuilder_ != null || nodes_ != null;
@@ -9959,6 +10370,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Elements nodes = 10;</code>
+       * @return The nodes.
        */
       public Messages.Vector.Elements getNodes() {
         if (nodesBuilder_ == null) {
@@ -10098,12 +10510,14 @@ public final class Spatial {
           Messages.Vector.Elements, Messages.Vector.Elements.Builder, Messages.Vector.ElementsOrBuilder> edgesBuilder_;
       /**
        * <code>.Messages.Elements edges = 11;</code>
+       * @return Whether the edges field is set.
        */
       public boolean hasEdges() {
         return edgesBuilder_ != null || edges_ != null;
       }
       /**
        * <code>.Messages.Elements edges = 11;</code>
+       * @return The edges.
        */
       public Messages.Vector.Elements getEdges() {
         if (edgesBuilder_ == null) {
@@ -10215,12 +10629,14 @@ public final class Spatial {
           Messages.Vector.Elements, Messages.Vector.Elements.Builder, Messages.Vector.ElementsOrBuilder> facesBuilder_;
       /**
        * <code>.Messages.Elements faces = 12;</code>
+       * @return Whether the faces field is set.
        */
       public boolean hasFaces() {
         return facesBuilder_ != null || faces_ != null;
       }
       /**
        * <code>.Messages.Elements faces = 12;</code>
+       * @return The faces.
        */
       public Messages.Vector.Elements getFaces() {
         if (facesBuilder_ == null) {
@@ -10332,12 +10748,14 @@ public final class Spatial {
           Messages.Vector.Elements, Messages.Vector.Elements.Builder, Messages.Vector.ElementsOrBuilder> cellsBuilder_;
       /**
        * <code>.Messages.Elements cells = 13;</code>
+       * @return Whether the cells field is set.
        */
       public boolean hasCells() {
         return cellsBuilder_ != null || cells_ != null;
       }
       /**
        * <code>.Messages.Elements cells = 13;</code>
+       * @return The cells.
        */
       public Messages.Vector.Elements getCells() {
         if (cellsBuilder_ == null) {
@@ -10453,6 +10871,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Shape implicit_shape = 14;</code>
+       * @return Whether the implicitShape field is set.
        */
       public boolean hasImplicitShape() {
         return implicitShapeBuilder_ != null || implicitShape_ != null;
@@ -10463,6 +10882,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.Shape implicit_shape = 14;</code>
+       * @return The implicitShape.
        */
       public Messages.Spatial.Shape getImplicitShape() {
         if (implicitShapeBuilder_ == null) {
@@ -10602,12 +11022,14 @@ public final class Spatial {
           Messages.Vector.Record64, Messages.Vector.Record64.Builder, Messages.Vector.Record64OrBuilder> dataBuilder_;
       /**
        * <code>.Messages.Record64 data = 15;</code>
+       * @return Whether the data field is set.
        */
       public boolean hasData() {
         return dataBuilder_ != null || data_ != null;
       }
       /**
        * <code>.Messages.Record64 data = 15;</code>
+       * @return The data.
        */
       public Messages.Vector.Record64 getData() {
         if (dataBuilder_ == null) {
@@ -10963,6 +11385,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.GridControl grid_control = 20;</code>
+       * @return Whether the gridControl field is set.
        */
       public boolean hasGridControl() {
         return gridControlBuilder_ != null || gridControl_ != null;
@@ -10973,6 +11396,7 @@ public final class Spatial {
        * </pre>
        *
        * <code>.Messages.GridControl grid_control = 20;</code>
+       * @return The gridControl.
        */
       public Messages.Spatial.GridControl getGridControl() {
         if (gridControlBuilder_ == null) {
@@ -11112,12 +11536,14 @@ public final class Spatial {
           Messages.Spatial.MeshControl, Messages.Spatial.MeshControl.Builder, Messages.Spatial.MeshControlOrBuilder> meshControlBuilder_;
       /**
        * <code>.Messages.MeshControl mesh_control = 21;</code>
+       * @return Whether the meshControl field is set.
        */
       public boolean hasMeshControl() {
         return meshControlBuilder_ != null || meshControl_ != null;
       }
       /**
        * <code>.Messages.MeshControl mesh_control = 21;</code>
+       * @return The meshControl.
        */
       public Messages.Spatial.MeshControl getMeshControl() {
         if (meshControlBuilder_ == null) {
@@ -11229,12 +11655,14 @@ public final class Spatial {
           Messages.Spatial.TreeControl, Messages.Spatial.TreeControl.Builder, Messages.Spatial.TreeControlOrBuilder> treeControlBuilder_;
       /**
        * <code>.Messages.TreeControl tree_control = 22;</code>
+       * @return Whether the treeControl field is set.
        */
       public boolean hasTreeControl() {
         return treeControlBuilder_ != null || treeControl_ != null;
       }
       /**
        * <code>.Messages.TreeControl tree_control = 22;</code>
+       * @return The treeControl.
        */
       public Messages.Spatial.TreeControl getTreeControl() {
         if (treeControlBuilder_ == null) {
@@ -11373,7 +11801,18 @@ public final class Spatial {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Topology(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 

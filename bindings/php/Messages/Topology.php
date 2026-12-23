@@ -40,7 +40,7 @@ class Topology extends \Google\Protobuf\Internal\Message
      */
     protected $revision = null;
     /**
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>string info = 7;</code>
      */
@@ -105,7 +105,7 @@ class Topology extends \Google\Protobuf\Internal\Message
      *     @type string $filename
      *     @type \Messages\Revision $revision
      *     @type string $info
-     *           as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     *           0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *     @type \Messages\Elements $nodes
      *          reserved
      *     @type \Messages\Elements $edges
@@ -269,7 +269,7 @@ class Topology extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>string info = 7;</code>
      * @return string
@@ -280,7 +280,7 @@ class Topology extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7    
+     * 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h)
      *
      * Generated from protobuf field <code>string info = 7;</code>
      * @param string $var

@@ -351,7 +351,7 @@ GPB_FINAL @interface Meta : GPBMessage
 /** reserved */
 @property(nonatomic, readwrite) uint32_t lengthUnits;
 
-/** 0-7: mm, cm, m, km, in, ft, yd, mi (defined in common/space.h)     // as defined in common/space.hpp: mm=0, cm=1, m=2, km=3, in=4, ft=5, yd=6, mi=7 */
+/** 0-8: m=0, cm=1, mm=2, um=3, km=4, in=5, ft=6, yd=7, mi=8 (common/space.h) */
 @property(nonatomic, readwrite) uint32_t geometricLengthUnits;
 
 @end

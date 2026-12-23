@@ -20,26 +20,31 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>bytes payload = 2;</code>
+     * @return The payload.
      */
     com.google.protobuf.ByteString getPayload();
 
     /**
      * <code>bool is_local = 3;</code>
+     * @return The isLocal.
      */
     boolean getIsLocal();
 
     /**
      * <code>bool is_exported = 4;</code>
+     * @return The isExported.
      */
     boolean getIsExported();
 
@@ -49,18 +54,20 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 time_created = 10;</code>
+     * @return The timeCreated.
      */
     long getTimeCreated();
 
     /**
      * <code>uint64 time_modified = 11;</code>
+     * @return The timeModified.
      */
     long getTimeModified();
   }
   /**
    * Protobuf type {@code Messages.File}
    */
-  public  static final class File extends
+  public static final class File extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.File)
       FileOrBuilder {
@@ -86,74 +93,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private File(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 18: {
-
-              payload_ = input.readBytes();
-              break;
-            }
-            case 24: {
-
-              isLocal_ = input.readBool();
-              break;
-            }
-            case 32: {
-
-              isExported_ = input.readBool();
-              break;
-            }
-            case 80: {
-
-              timeCreated_ = input.readUInt64();
-              break;
-            }
-            case 88: {
-
-              timeModified_ = input.readUInt64();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_File_descriptor;
@@ -171,7 +110,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -186,7 +127,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -205,7 +148,9 @@ public final class Vector {
     private com.google.protobuf.ByteString payload_;
     /**
      * <code>bytes payload = 2;</code>
+     * @return The payload.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString getPayload() {
       return payload_;
     }
@@ -214,7 +159,9 @@ public final class Vector {
     private boolean isLocal_;
     /**
      * <code>bool is_local = 3;</code>
+     * @return The isLocal.
      */
+    @java.lang.Override
     public boolean getIsLocal() {
       return isLocal_;
     }
@@ -223,7 +170,9 @@ public final class Vector {
     private boolean isExported_;
     /**
      * <code>bool is_exported = 4;</code>
+     * @return The isExported.
      */
+    @java.lang.Override
     public boolean getIsExported() {
       return isExported_;
     }
@@ -236,7 +185,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 time_created = 10;</code>
+     * @return The timeCreated.
      */
+    @java.lang.Override
     public long getTimeCreated() {
       return timeCreated_;
     }
@@ -245,7 +196,9 @@ public final class Vector {
     private long timeModified_;
     /**
      * <code>uint64 time_modified = 11;</code>
+     * @return The timeModified.
      */
+    @java.lang.Override
     public long getTimeModified() {
       return timeModified_;
     }
@@ -264,7 +217,7 @@ public final class Vector {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (!payload_.isEmpty()) {
@@ -282,7 +235,7 @@ public final class Vector {
       if (timeModified_ != 0L) {
         output.writeUInt64(11, timeModified_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -291,7 +244,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (!payload_.isEmpty()) {
@@ -314,7 +267,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(11, timeModified_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -341,7 +294,7 @@ public final class Vector {
           != other.getTimeCreated()) return false;
       if (getTimeModified()
           != other.getTimeModified()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -368,7 +321,7 @@ public final class Vector {
       hash = (37 * hash) + TIME_MODIFIED_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getTimeModified());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -485,18 +438,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.File.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -612,7 +560,7 @@ public final class Vector {
         if (other.getTimeModified() != 0L) {
           setTimeModified(other.getTimeModified());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -627,23 +575,67 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.File parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 18: {
+                payload_ = input.readBytes();
+
+                break;
+              } // case 18
+              case 24: {
+                isLocal_ = input.readBool();
+
+                break;
+              } // case 24
+              case 32: {
+                isExported_ = input.readBool();
+
+                break;
+              } // case 32
+              case 80: {
+                timeCreated_ = input.readUInt64();
+
+                break;
+              } // case 80
+              case 88: {
+                timeModified_ = input.readUInt64();
+
+                break;
+              } // case 88
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.File) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
 
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -659,6 +651,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -675,6 +668,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -688,6 +683,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -697,6 +693,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -713,12 +711,16 @@ public final class Vector {
       private com.google.protobuf.ByteString payload_ = com.google.protobuf.ByteString.EMPTY;
       /**
        * <code>bytes payload = 2;</code>
+       * @return The payload.
        */
+      @java.lang.Override
       public com.google.protobuf.ByteString getPayload() {
         return payload_;
       }
       /**
        * <code>bytes payload = 2;</code>
+       * @param value The payload to set.
+       * @return This builder for chaining.
        */
       public Builder setPayload(com.google.protobuf.ByteString value) {
         if (value == null) {
@@ -731,6 +733,7 @@ public final class Vector {
       }
       /**
        * <code>bytes payload = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPayload() {
         
@@ -742,12 +745,16 @@ public final class Vector {
       private boolean isLocal_ ;
       /**
        * <code>bool is_local = 3;</code>
+       * @return The isLocal.
        */
+      @java.lang.Override
       public boolean getIsLocal() {
         return isLocal_;
       }
       /**
        * <code>bool is_local = 3;</code>
+       * @param value The isLocal to set.
+       * @return This builder for chaining.
        */
       public Builder setIsLocal(boolean value) {
         
@@ -757,6 +764,7 @@ public final class Vector {
       }
       /**
        * <code>bool is_local = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIsLocal() {
         
@@ -768,12 +776,16 @@ public final class Vector {
       private boolean isExported_ ;
       /**
        * <code>bool is_exported = 4;</code>
+       * @return The isExported.
        */
+      @java.lang.Override
       public boolean getIsExported() {
         return isExported_;
       }
       /**
        * <code>bool is_exported = 4;</code>
+       * @param value The isExported to set.
+       * @return This builder for chaining.
        */
       public Builder setIsExported(boolean value) {
         
@@ -783,6 +795,7 @@ public final class Vector {
       }
       /**
        * <code>bool is_exported = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIsExported() {
         
@@ -798,7 +811,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 time_created = 10;</code>
+       * @return The timeCreated.
        */
+      @java.lang.Override
       public long getTimeCreated() {
         return timeCreated_;
       }
@@ -808,6 +823,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 time_created = 10;</code>
+       * @param value The timeCreated to set.
+       * @return This builder for chaining.
        */
       public Builder setTimeCreated(long value) {
         
@@ -821,6 +838,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 time_created = 10;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTimeCreated() {
         
@@ -832,12 +850,16 @@ public final class Vector {
       private long timeModified_ ;
       /**
        * <code>uint64 time_modified = 11;</code>
+       * @return The timeModified.
        */
+      @java.lang.Override
       public long getTimeModified() {
         return timeModified_;
       }
       /**
        * <code>uint64 time_modified = 11;</code>
+       * @param value The timeModified to set.
+       * @return This builder for chaining.
        */
       public Builder setTimeModified(long value) {
         
@@ -847,6 +869,7 @@ public final class Vector {
       }
       /**
        * <code>uint64 time_modified = 11;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTimeModified() {
         
@@ -887,7 +910,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new File(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -913,29 +947,37 @@ public final class Vector {
 
     /**
      * <code>string dirname = 1;</code>
+     * @return The dirname.
      */
     java.lang.String getDirname();
     /**
      * <code>string dirname = 1;</code>
+     * @return The bytes for dirname.
      */
     com.google.protobuf.ByteString
         getDirnameBytes();
 
     /**
      * <code>repeated string files = 2;</code>
+     * @return A list containing the files.
      */
     java.util.List<java.lang.String>
         getFilesList();
     /**
      * <code>repeated string files = 2;</code>
+     * @return The count of files.
      */
     int getFilesCount();
     /**
      * <code>repeated string files = 2;</code>
+     * @param index The index of the element to return.
+     * @return The files at the given index.
      */
     java.lang.String getFiles(int index);
     /**
      * <code>repeated string files = 2;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the files at the given index.
      */
     com.google.protobuf.ByteString
         getFilesBytes(int index);
@@ -967,7 +1009,7 @@ public final class Vector {
   /**
    * Protobuf type {@code Messages.DirentNode}
    */
-  public  static final class DirentNode extends
+  public static final class DirentNode extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.DirentNode)
       DirentNodeOrBuilder {
@@ -994,74 +1036,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private DirentNode(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              dirname_ = s;
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                files_ = new com.google.protobuf.LazyStringArrayList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              files_.add(s);
-              break;
-            }
-            case 26: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                subdirs_ = new java.util.ArrayList<Messages.Vector.DirentNode>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              subdirs_.add(
-                  input.readMessage(Messages.Vector.DirentNode.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          files_ = files_.getUnmodifiableView();
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          subdirs_ = java.util.Collections.unmodifiableList(subdirs_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_DirentNode_descriptor;
@@ -1079,7 +1053,9 @@ public final class Vector {
     private volatile java.lang.Object dirname_;
     /**
      * <code>string dirname = 1;</code>
+     * @return The dirname.
      */
+    @java.lang.Override
     public java.lang.String getDirname() {
       java.lang.Object ref = dirname_;
       if (ref instanceof java.lang.String) {
@@ -1094,7 +1070,9 @@ public final class Vector {
     }
     /**
      * <code>string dirname = 1;</code>
+     * @return The bytes for dirname.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getDirnameBytes() {
       java.lang.Object ref = dirname_;
@@ -1113,6 +1091,7 @@ public final class Vector {
     private com.google.protobuf.LazyStringList files_;
     /**
      * <code>repeated string files = 2;</code>
+     * @return A list containing the files.
      */
     public com.google.protobuf.ProtocolStringList
         getFilesList() {
@@ -1120,18 +1099,23 @@ public final class Vector {
     }
     /**
      * <code>repeated string files = 2;</code>
+     * @return The count of files.
      */
     public int getFilesCount() {
       return files_.size();
     }
     /**
      * <code>repeated string files = 2;</code>
+     * @param index The index of the element to return.
+     * @return The files at the given index.
      */
     public java.lang.String getFiles(int index) {
       return files_.get(index);
     }
     /**
      * <code>repeated string files = 2;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the files at the given index.
      */
     public com.google.protobuf.ByteString
         getFilesBytes(int index) {
@@ -1143,12 +1127,14 @@ public final class Vector {
     /**
      * <code>repeated .Messages.DirentNode subdirs = 3;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.DirentNode> getSubdirsList() {
       return subdirs_;
     }
     /**
      * <code>repeated .Messages.DirentNode subdirs = 3;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.DirentNodeOrBuilder> 
         getSubdirsOrBuilderList() {
       return subdirs_;
@@ -1156,18 +1142,21 @@ public final class Vector {
     /**
      * <code>repeated .Messages.DirentNode subdirs = 3;</code>
      */
+    @java.lang.Override
     public int getSubdirsCount() {
       return subdirs_.size();
     }
     /**
      * <code>repeated .Messages.DirentNode subdirs = 3;</code>
      */
+    @java.lang.Override
     public Messages.Vector.DirentNode getSubdirs(int index) {
       return subdirs_.get(index);
     }
     /**
      * <code>repeated .Messages.DirentNode subdirs = 3;</code>
      */
+    @java.lang.Override
     public Messages.Vector.DirentNodeOrBuilder getSubdirsOrBuilder(
         int index) {
       return subdirs_.get(index);
@@ -1187,7 +1176,7 @@ public final class Vector {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getDirnameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(dirname_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, dirname_);
       }
       for (int i = 0; i < files_.size(); i++) {
@@ -1196,7 +1185,7 @@ public final class Vector {
       for (int i = 0; i < subdirs_.size(); i++) {
         output.writeMessage(3, subdirs_.get(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -1205,7 +1194,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getDirnameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(dirname_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, dirname_);
       }
       {
@@ -1220,7 +1209,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, subdirs_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -1241,7 +1230,7 @@ public final class Vector {
           .equals(other.getFilesList())) return false;
       if (!getSubdirsList()
           .equals(other.getSubdirsList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -1262,7 +1251,7 @@ public final class Vector {
         hash = (37 * hash) + SUBDIRS_FIELD_NUMBER;
         hash = (53 * hash) + getSubdirsList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1379,19 +1368,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.DirentNode.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getSubdirsFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -1402,10 +1385,11 @@ public final class Vector {
         bitField0_ = (bitField0_ & ~0x00000001);
         if (subdirsBuilder_ == null) {
           subdirs_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
         } else {
+          subdirs_ = null;
           subdirsBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -1536,7 +1520,7 @@ public final class Vector {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -1551,17 +1535,54 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.DirentNode parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                dirname_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 18: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureFilesIsMutable();
+                files_.add(s);
+                break;
+              } // case 18
+              case 26: {
+                Messages.Vector.DirentNode m =
+                    input.readMessage(
+                        Messages.Vector.DirentNode.parser(),
+                        extensionRegistry);
+                if (subdirsBuilder_ == null) {
+                  ensureSubdirsIsMutable();
+                  subdirs_.add(m);
+                } else {
+                  subdirsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.DirentNode) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -1569,6 +1590,7 @@ public final class Vector {
       private java.lang.Object dirname_ = "";
       /**
        * <code>string dirname = 1;</code>
+       * @return The dirname.
        */
       public java.lang.String getDirname() {
         java.lang.Object ref = dirname_;
@@ -1584,6 +1606,7 @@ public final class Vector {
       }
       /**
        * <code>string dirname = 1;</code>
+       * @return The bytes for dirname.
        */
       public com.google.protobuf.ByteString
           getDirnameBytes() {
@@ -1600,6 +1623,8 @@ public final class Vector {
       }
       /**
        * <code>string dirname = 1;</code>
+       * @param value The dirname to set.
+       * @return This builder for chaining.
        */
       public Builder setDirname(
           java.lang.String value) {
@@ -1613,6 +1638,7 @@ public final class Vector {
       }
       /**
        * <code>string dirname = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDirname() {
         
@@ -1622,6 +1648,8 @@ public final class Vector {
       }
       /**
        * <code>string dirname = 1;</code>
+       * @param value The bytes for dirname to set.
+       * @return This builder for chaining.
        */
       public Builder setDirnameBytes(
           com.google.protobuf.ByteString value) {
@@ -1644,6 +1672,7 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @return A list containing the files.
        */
       public com.google.protobuf.ProtocolStringList
           getFilesList() {
@@ -1651,18 +1680,23 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @return The count of files.
        */
       public int getFilesCount() {
         return files_.size();
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param index The index of the element to return.
+       * @return The files at the given index.
        */
       public java.lang.String getFiles(int index) {
         return files_.get(index);
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the files at the given index.
        */
       public com.google.protobuf.ByteString
           getFilesBytes(int index) {
@@ -1670,6 +1704,9 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param index The index to set the value at.
+       * @param value The files to set.
+       * @return This builder for chaining.
        */
       public Builder setFiles(
           int index, java.lang.String value) {
@@ -1683,6 +1720,8 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param value The files to add.
+       * @return This builder for chaining.
        */
       public Builder addFiles(
           java.lang.String value) {
@@ -1696,6 +1735,8 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param values The files to add.
+       * @return This builder for chaining.
        */
       public Builder addAllFiles(
           java.lang.Iterable<java.lang.String> values) {
@@ -1707,6 +1748,7 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearFiles() {
         files_ = com.google.protobuf.LazyStringArrayList.EMPTY;
@@ -1716,6 +1758,8 @@ public final class Vector {
       }
       /**
        * <code>repeated string files = 2;</code>
+       * @param value The bytes of the files to add.
+       * @return This builder for chaining.
        */
       public Builder addFilesBytes(
           com.google.protobuf.ByteString value) {
@@ -2001,7 +2045,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new DirentNode(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -2027,18 +2082,20 @@ public final class Vector {
 
     /**
      * <code>uint64 major_rev = 1;</code>
+     * @return The majorRev.
      */
     long getMajorRev();
 
     /**
      * <code>uint64 minor_rev = 2;</code>
+     * @return The minorRev.
      */
     long getMinorRev();
   }
   /**
    * Protobuf type {@code Messages.Revision}
    */
-  public  static final class Revision extends
+  public static final class Revision extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Revision)
       RevisionOrBuilder {
@@ -2062,53 +2119,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Revision(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              majorRev_ = input.readUInt64();
-              break;
-            }
-            case 16: {
-
-              minorRev_ = input.readUInt64();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Revision_descriptor;
@@ -2126,7 +2136,9 @@ public final class Vector {
     private long majorRev_;
     /**
      * <code>uint64 major_rev = 1;</code>
+     * @return The majorRev.
      */
+    @java.lang.Override
     public long getMajorRev() {
       return majorRev_;
     }
@@ -2135,7 +2147,9 @@ public final class Vector {
     private long minorRev_;
     /**
      * <code>uint64 minor_rev = 2;</code>
+     * @return The minorRev.
      */
+    @java.lang.Override
     public long getMinorRev() {
       return minorRev_;
     }
@@ -2160,7 +2174,7 @@ public final class Vector {
       if (minorRev_ != 0L) {
         output.writeUInt64(2, minorRev_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -2177,7 +2191,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(2, minorRev_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -2196,7 +2210,7 @@ public final class Vector {
           != other.getMajorRev()) return false;
       if (getMinorRev()
           != other.getMinorRev()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -2213,7 +2227,7 @@ public final class Vector {
       hash = (37 * hash) + MINOR_REV_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getMinorRev());
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -2330,18 +2344,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Revision.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -2432,7 +2441,7 @@ public final class Vector {
         if (other.getMinorRev() != 0L) {
           setMinorRev(other.getMinorRev());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -2447,29 +2456,56 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Revision parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                majorRev_ = input.readUInt64();
+
+                break;
+              } // case 8
+              case 16: {
+                minorRev_ = input.readUInt64();
+
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Revision) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
 
       private long majorRev_ ;
       /**
        * <code>uint64 major_rev = 1;</code>
+       * @return The majorRev.
        */
+      @java.lang.Override
       public long getMajorRev() {
         return majorRev_;
       }
       /**
        * <code>uint64 major_rev = 1;</code>
+       * @param value The majorRev to set.
+       * @return This builder for chaining.
        */
       public Builder setMajorRev(long value) {
         
@@ -2479,6 +2515,7 @@ public final class Vector {
       }
       /**
        * <code>uint64 major_rev = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMajorRev() {
         
@@ -2490,12 +2527,16 @@ public final class Vector {
       private long minorRev_ ;
       /**
        * <code>uint64 minor_rev = 2;</code>
+       * @return The minorRev.
        */
+      @java.lang.Override
       public long getMinorRev() {
         return minorRev_;
       }
       /**
        * <code>uint64 minor_rev = 2;</code>
+       * @param value The minorRev to set.
+       * @return This builder for chaining.
        */
       public Builder setMinorRev(long value) {
         
@@ -2505,6 +2546,7 @@ public final class Vector {
       }
       /**
        * <code>uint64 minor_rev = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearMinorRev() {
         
@@ -2545,7 +2587,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Revision(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -2571,49 +2624,60 @@ public final class Vector {
 
     /**
      * <code>uint32 dims = 1;</code>
+     * @return The dims.
      */
     int getDims();
 
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @return A list containing the min.
      */
     java.util.List<java.lang.Double> getMinList();
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @return The count of min.
      */
     int getMinCount();
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The min at the given index.
      */
     double getMin(int index);
 
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @return A list containing the max.
      */
     java.util.List<java.lang.Double> getMaxList();
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @return The count of max.
      */
     int getMaxCount();
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The max at the given index.
      */
     double getMax(int index);
 
     /**
      * <code>bool is_set = 4;</code>
+     * @return The isSet.
      */
     boolean getIsSet();
 
     /**
      * <code>uint32 coordinate_space = 5;</code>
+     * @return The coordinateSpace.
      */
     int getCoordinateSpace();
   }
   /**
    * Protobuf type {@code Messages.Extrema}
    */
-  public  static final class Extrema extends
+  public static final class Extrema extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Extrema)
       ExtremaOrBuilder {
@@ -2639,107 +2703,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Extrema(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-
-              dims_ = input.readUInt32();
-              break;
-            }
-            case 17: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                min_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              min_.addDouble(input.readDouble());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                min_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                min_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 25: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                max_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              max_.addDouble(input.readDouble());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                max_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                max_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 32: {
-
-              isSet_ = input.readBool();
-              break;
-            }
-            case 40: {
-
-              coordinateSpace_ = input.readUInt32();
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          min_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          max_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Extrema_descriptor;
@@ -2757,7 +2720,9 @@ public final class Vector {
     private int dims_;
     /**
      * <code>uint32 dims = 1;</code>
+     * @return The dims.
      */
+    @java.lang.Override
     public int getDims() {
       return dims_;
     }
@@ -2766,19 +2731,24 @@ public final class Vector {
     private com.google.protobuf.Internal.DoubleList min_;
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @return A list containing the min.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getMinList() {
       return min_;
     }
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @return The count of min.
      */
     public int getMinCount() {
       return min_.size();
     }
     /**
      * <code>repeated double min = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The min at the given index.
      */
     public double getMin(int index) {
       return min_.getDouble(index);
@@ -2789,19 +2759,24 @@ public final class Vector {
     private com.google.protobuf.Internal.DoubleList max_;
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @return A list containing the max.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getMaxList() {
       return max_;
     }
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @return The count of max.
      */
     public int getMaxCount() {
       return max_.size();
     }
     /**
      * <code>repeated double max = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The max at the given index.
      */
     public double getMax(int index) {
       return max_.getDouble(index);
@@ -2812,7 +2787,9 @@ public final class Vector {
     private boolean isSet_;
     /**
      * <code>bool is_set = 4;</code>
+     * @return The isSet.
      */
+    @java.lang.Override
     public boolean getIsSet() {
       return isSet_;
     }
@@ -2821,7 +2798,9 @@ public final class Vector {
     private int coordinateSpace_;
     /**
      * <code>uint32 coordinate_space = 5;</code>
+     * @return The coordinateSpace.
      */
+    @java.lang.Override
     public int getCoordinateSpace() {
       return coordinateSpace_;
     }
@@ -2864,7 +2843,7 @@ public final class Vector {
       if (coordinateSpace_ != 0) {
         output.writeUInt32(5, coordinateSpace_);
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -2907,7 +2886,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(5, coordinateSpace_);
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -2932,7 +2911,7 @@ public final class Vector {
           != other.getIsSet()) return false;
       if (getCoordinateSpace()
           != other.getCoordinateSpace()) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -2958,7 +2937,7 @@ public final class Vector {
           getIsSet());
       hash = (37 * hash) + COORDINATE_SPACE_FIELD_NUMBER;
       hash = (53 * hash) + getCoordinateSpace();
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -3075,18 +3054,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Extrema.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -3218,7 +3192,7 @@ public final class Vector {
         if (other.getCoordinateSpace() != 0) {
           setCoordinateSpace(other.getCoordinateSpace());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -3233,17 +3207,77 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Extrema parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                dims_ = input.readUInt32();
+
+                break;
+              } // case 8
+              case 17: {
+                double v = input.readDouble();
+                ensureMinIsMutable();
+                min_.addDouble(v);
+                break;
+              } // case 17
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureMinIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  min_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 25: {
+                double v = input.readDouble();
+                ensureMaxIsMutable();
+                max_.addDouble(v);
+                break;
+              } // case 25
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureMaxIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  max_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 32: {
+                isSet_ = input.readBool();
+
+                break;
+              } // case 32
+              case 40: {
+                coordinateSpace_ = input.readUInt32();
+
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Extrema) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -3251,12 +3285,16 @@ public final class Vector {
       private int dims_ ;
       /**
        * <code>uint32 dims = 1;</code>
+       * @return The dims.
        */
+      @java.lang.Override
       public int getDims() {
         return dims_;
       }
       /**
        * <code>uint32 dims = 1;</code>
+       * @param value The dims to set.
+       * @return This builder for chaining.
        */
       public Builder setDims(int value) {
         
@@ -3266,6 +3304,7 @@ public final class Vector {
       }
       /**
        * <code>uint32 dims = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearDims() {
         
@@ -3283,6 +3322,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @return A list containing the min.
        */
       public java.util.List<java.lang.Double>
           getMinList() {
@@ -3291,18 +3331,24 @@ public final class Vector {
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @return The count of min.
        */
       public int getMinCount() {
         return min_.size();
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The min at the given index.
        */
       public double getMin(int index) {
         return min_.getDouble(index);
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The min to set.
+       * @return This builder for chaining.
        */
       public Builder setMin(
           int index, double value) {
@@ -3313,6 +3359,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @param value The min to add.
+       * @return This builder for chaining.
        */
       public Builder addMin(double value) {
         ensureMinIsMutable();
@@ -3322,6 +3370,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @param values The min to add.
+       * @return This builder for chaining.
        */
       public Builder addAllMin(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -3333,6 +3383,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double min = 2 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearMin() {
         min_ = emptyDoubleList();
@@ -3350,6 +3401,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @return A list containing the max.
        */
       public java.util.List<java.lang.Double>
           getMaxList() {
@@ -3358,18 +3410,24 @@ public final class Vector {
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @return The count of max.
        */
       public int getMaxCount() {
         return max_.size();
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The max at the given index.
        */
       public double getMax(int index) {
         return max_.getDouble(index);
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The max to set.
+       * @return This builder for chaining.
        */
       public Builder setMax(
           int index, double value) {
@@ -3380,6 +3438,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @param value The max to add.
+       * @return This builder for chaining.
        */
       public Builder addMax(double value) {
         ensureMaxIsMutable();
@@ -3389,6 +3449,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @param values The max to add.
+       * @return This builder for chaining.
        */
       public Builder addAllMax(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -3400,6 +3462,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double max = 3 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearMax() {
         max_ = emptyDoubleList();
@@ -3411,12 +3474,16 @@ public final class Vector {
       private boolean isSet_ ;
       /**
        * <code>bool is_set = 4;</code>
+       * @return The isSet.
        */
+      @java.lang.Override
       public boolean getIsSet() {
         return isSet_;
       }
       /**
        * <code>bool is_set = 4;</code>
+       * @param value The isSet to set.
+       * @return This builder for chaining.
        */
       public Builder setIsSet(boolean value) {
         
@@ -3426,6 +3493,7 @@ public final class Vector {
       }
       /**
        * <code>bool is_set = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearIsSet() {
         
@@ -3437,12 +3505,16 @@ public final class Vector {
       private int coordinateSpace_ ;
       /**
        * <code>uint32 coordinate_space = 5;</code>
+       * @return The coordinateSpace.
        */
+      @java.lang.Override
       public int getCoordinateSpace() {
         return coordinateSpace_;
       }
       /**
        * <code>uint32 coordinate_space = 5;</code>
+       * @param value The coordinateSpace to set.
+       * @return This builder for chaining.
        */
       public Builder setCoordinateSpace(int value) {
         
@@ -3452,6 +3524,7 @@ public final class Vector {
       }
       /**
        * <code>uint32 coordinate_space = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearCoordinateSpace() {
         
@@ -3492,7 +3565,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Extrema(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -3518,30 +3602,36 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
     int getComponents();
 
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
     boolean getInterleaved();
 
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -3555,6 +3645,7 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The units.
      */
     java.lang.String getUnits();
     /**
@@ -3563,16 +3654,19 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The bytes for units.
      */
     com.google.protobuf.ByteString
         getUnitsBytes();
 
     /**
      * <code>string comment = 6;</code>
+     * @return The comment.
      */
     java.lang.String getComment();
     /**
      * <code>string comment = 6;</code>
+     * @return The bytes for comment.
      */
     com.google.protobuf.ByteString
         getCommentBytes();
@@ -3583,19 +3677,24 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
     long getOffset();
 
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
     java.util.List<java.lang.Float> getValuesList();
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     int getValuesCount();
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     float getValues(int index);
 
@@ -3605,6 +3704,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
     java.util.List<java.lang.Integer> getSizeHintList();
     /**
@@ -3613,6 +3713,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     int getSizeHintCount();
     /**
@@ -3621,13 +3722,15 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     int getSizeHint(int index);
   }
   /**
    * Protobuf type {@code Messages.Vector32}
    */
-  public  static final class Vector32 extends
+  public static final class Vector32 extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Vector32)
       Vector32OrBuilder {
@@ -3656,138 +3759,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Vector32(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              components_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              interleaved_ = input.readBool();
-              break;
-            }
-            case 34: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 42: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              units_ = s;
-              break;
-            }
-            case 50: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              comment_ = s;
-              break;
-            }
-            case 72: {
-
-              offset_ = input.readUInt64();
-              break;
-            }
-            case 85: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                values_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              values_.addFloat(input.readFloat());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                values_ = newFloatList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                values_.addFloat(input.readFloat());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 88: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              sizeHint_.addInt(input.readUInt32());
-              break;
-            }
-            case 90: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                sizeHint_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          values_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          sizeHint_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Vector32_descriptor;
@@ -3805,7 +3776,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -3820,7 +3793,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -3839,7 +3814,9 @@ public final class Vector {
     private int components_;
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
+    @java.lang.Override
     public int getComponents() {
       return components_;
     }
@@ -3848,7 +3825,9 @@ public final class Vector {
     private boolean interleaved_;
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
+    @java.lang.Override
     public boolean getInterleaved() {
       return interleaved_;
     }
@@ -3857,19 +3836,24 @@ public final class Vector {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -3882,7 +3866,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The units.
      */
+    @java.lang.Override
     public java.lang.String getUnits() {
       java.lang.Object ref = units_;
       if (ref instanceof java.lang.String) {
@@ -3901,7 +3887,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The bytes for units.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getUnitsBytes() {
       java.lang.Object ref = units_;
@@ -3920,7 +3908,9 @@ public final class Vector {
     private volatile java.lang.Object comment_;
     /**
      * <code>string comment = 6;</code>
+     * @return The comment.
      */
+    @java.lang.Override
     public java.lang.String getComment() {
       java.lang.Object ref = comment_;
       if (ref instanceof java.lang.String) {
@@ -3935,7 +3925,9 @@ public final class Vector {
     }
     /**
      * <code>string comment = 6;</code>
+     * @return The bytes for comment.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCommentBytes() {
       java.lang.Object ref = comment_;
@@ -3958,7 +3950,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
+    @java.lang.Override
     public long getOffset() {
       return offset_;
     }
@@ -3967,19 +3961,24 @@ public final class Vector {
     private com.google.protobuf.Internal.FloatList values_;
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Float>
         getValuesList() {
       return values_;
     }
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     public int getValuesCount() {
       return values_.size();
     }
     /**
      * <code>repeated float values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     public float getValues(int index) {
       return values_.getFloat(index);
@@ -3994,7 +3993,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getSizeHintList() {
       return sizeHint_;
@@ -4005,6 +4006,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     public int getSizeHintCount() {
       return sizeHint_.size();
@@ -4015,6 +4017,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     public int getSizeHint(int index) {
       return sizeHint_.getInt(index);
@@ -4036,7 +4040,7 @@ public final class Vector {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (components_ != 0) {
@@ -4048,10 +4052,10 @@ public final class Vector {
       if (revision_ != null) {
         output.writeMessage(4, getRevision());
       }
-      if (!getUnitsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(units_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 5, units_);
       }
-      if (!getCommentBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comment_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 6, comment_);
       }
       if (offset_ != 0L) {
@@ -4071,7 +4075,7 @@ public final class Vector {
       for (int i = 0; i < sizeHint_.size(); i++) {
         output.writeUInt32NoTag(sizeHint_.getInt(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -4080,7 +4084,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (components_ != 0) {
@@ -4095,10 +4099,10 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, getRevision());
       }
-      if (!getUnitsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(units_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, units_);
       }
-      if (!getCommentBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comment_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, comment_);
       }
       if (offset_ != 0L) {
@@ -4130,7 +4134,7 @@ public final class Vector {
         }
         sizeHintMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -4166,7 +4170,7 @@ public final class Vector {
           .equals(other.getValuesList())) return false;
       if (!getSizeHintList()
           .equals(other.getSizeHintList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -4203,7 +4207,7 @@ public final class Vector {
         hash = (37 * hash) + SIZE_HINT_FIELD_NUMBER;
         hash = (53 * hash) + getSizeHintList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -4320,18 +4324,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Vector32.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -4498,7 +4497,7 @@ public final class Vector {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -4513,17 +4512,99 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Vector32 parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                components_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                interleaved_ = input.readBool();
+
+                break;
+              } // case 24
+              case 34: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 34
+              case 42: {
+                units_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 42
+              case 50: {
+                comment_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 50
+              case 72: {
+                offset_ = input.readUInt64();
+
+                break;
+              } // case 72
+              case 85: {
+                float v = input.readFloat();
+                ensureValuesIsMutable();
+                values_.addFloat(v);
+                break;
+              } // case 85
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureValuesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  values_.addFloat(input.readFloat());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              case 88: {
+                int v = input.readUInt32();
+                ensureSizeHintIsMutable();
+                sizeHint_.addInt(v);
+                break;
+              } // case 88
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSizeHintIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  sizeHint_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Vector32) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -4531,6 +4612,7 @@ public final class Vector {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -4546,6 +4628,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -4562,6 +4645,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -4575,6 +4660,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -4584,6 +4670,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -4600,12 +4688,16 @@ public final class Vector {
       private int components_ ;
       /**
        * <code>uint32 components = 2;</code>
+       * @return The components.
        */
+      @java.lang.Override
       public int getComponents() {
         return components_;
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @param value The components to set.
+       * @return This builder for chaining.
        */
       public Builder setComponents(int value) {
         
@@ -4615,6 +4707,7 @@ public final class Vector {
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComponents() {
         
@@ -4626,12 +4719,16 @@ public final class Vector {
       private boolean interleaved_ ;
       /**
        * <code>bool interleaved = 3;</code>
+       * @return The interleaved.
        */
+      @java.lang.Override
       public boolean getInterleaved() {
         return interleaved_;
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @param value The interleaved to set.
+       * @return This builder for chaining.
        */
       public Builder setInterleaved(boolean value) {
         
@@ -4641,6 +4738,7 @@ public final class Vector {
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInterleaved() {
         
@@ -4654,12 +4752,14 @@ public final class Vector {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -4773,6 +4873,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return The units.
        */
       public java.lang.String getUnits() {
         java.lang.Object ref = units_;
@@ -4792,6 +4893,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return The bytes for units.
        */
       public com.google.protobuf.ByteString
           getUnitsBytes() {
@@ -4812,6 +4914,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @param value The units to set.
+       * @return This builder for chaining.
        */
       public Builder setUnits(
           java.lang.String value) {
@@ -4829,6 +4933,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUnits() {
         
@@ -4842,6 +4947,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @param value The bytes for units to set.
+       * @return This builder for chaining.
        */
       public Builder setUnitsBytes(
           com.google.protobuf.ByteString value) {
@@ -4858,6 +4965,7 @@ public final class Vector {
       private java.lang.Object comment_ = "";
       /**
        * <code>string comment = 6;</code>
+       * @return The comment.
        */
       public java.lang.String getComment() {
         java.lang.Object ref = comment_;
@@ -4873,6 +4981,7 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @return The bytes for comment.
        */
       public com.google.protobuf.ByteString
           getCommentBytes() {
@@ -4889,6 +4998,8 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @param value The comment to set.
+       * @return This builder for chaining.
        */
       public Builder setComment(
           java.lang.String value) {
@@ -4902,6 +5013,7 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComment() {
         
@@ -4911,6 +5023,8 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @param value The bytes for comment to set.
+       * @return This builder for chaining.
        */
       public Builder setCommentBytes(
           com.google.protobuf.ByteString value) {
@@ -4931,7 +5045,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return The offset.
        */
+      @java.lang.Override
       public long getOffset() {
         return offset_;
       }
@@ -4941,6 +5057,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
        */
       public Builder setOffset(long value) {
         
@@ -4954,6 +5072,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOffset() {
         
@@ -4971,6 +5090,7 @@ public final class Vector {
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @return A list containing the values.
        */
       public java.util.List<java.lang.Float>
           getValuesList() {
@@ -4979,18 +5099,24 @@ public final class Vector {
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @return The count of values.
        */
       public int getValuesCount() {
         return values_.size();
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The values at the given index.
        */
       public float getValues(int index) {
         return values_.getFloat(index);
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The values to set.
+       * @return This builder for chaining.
        */
       public Builder setValues(
           int index, float value) {
@@ -5001,6 +5127,8 @@ public final class Vector {
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @param value The values to add.
+       * @return This builder for chaining.
        */
       public Builder addValues(float value) {
         ensureValuesIsMutable();
@@ -5010,6 +5138,8 @@ public final class Vector {
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @param values The values to add.
+       * @return This builder for chaining.
        */
       public Builder addAllValues(
           java.lang.Iterable<? extends java.lang.Float> values) {
@@ -5021,6 +5151,7 @@ public final class Vector {
       }
       /**
        * <code>repeated float values = 10 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearValues() {
         values_ = emptyFloatList();
@@ -5042,6 +5173,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return A list containing the sizeHint.
        */
       public java.util.List<java.lang.Integer>
           getSizeHintList() {
@@ -5054,6 +5186,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return The count of sizeHint.
        */
       public int getSizeHintCount() {
         return sizeHint_.size();
@@ -5064,6 +5197,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The sizeHint at the given index.
        */
       public int getSizeHint(int index) {
         return sizeHint_.getInt(index);
@@ -5074,6 +5209,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The sizeHint to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeHint(
           int index, int value) {
@@ -5088,6 +5226,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param value The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addSizeHint(int value) {
         ensureSizeHintIsMutable();
@@ -5101,6 +5241,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param values The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSizeHint(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -5116,6 +5258,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeHint() {
         sizeHint_ = emptyIntList();
@@ -5156,7 +5299,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Vector32(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -5182,30 +5336,36 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
     int getComponents();
 
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
     boolean getInterleaved();
 
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -5219,6 +5379,7 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The units.
      */
     java.lang.String getUnits();
     /**
@@ -5227,16 +5388,19 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The bytes for units.
      */
     com.google.protobuf.ByteString
         getUnitsBytes();
 
     /**
      * <code>string comment = 6;</code>
+     * @return The comment.
      */
     java.lang.String getComment();
     /**
      * <code>string comment = 6;</code>
+     * @return The bytes for comment.
      */
     com.google.protobuf.ByteString
         getCommentBytes();
@@ -5247,19 +5411,24 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
     long getOffset();
 
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
     java.util.List<java.lang.Double> getValuesList();
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     int getValuesCount();
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     double getValues(int index);
 
@@ -5269,6 +5438,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
     java.util.List<java.lang.Integer> getSizeHintList();
     /**
@@ -5277,6 +5447,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     int getSizeHintCount();
     /**
@@ -5285,13 +5456,15 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     int getSizeHint(int index);
   }
   /**
    * Protobuf type {@code Messages.Vector64}
    */
-  public  static final class Vector64 extends
+  public static final class Vector64 extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Vector64)
       Vector64OrBuilder {
@@ -5320,138 +5493,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Vector64(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              components_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              interleaved_ = input.readBool();
-              break;
-            }
-            case 34: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 42: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              units_ = s;
-              break;
-            }
-            case 50: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              comment_ = s;
-              break;
-            }
-            case 72: {
-
-              offset_ = input.readUInt64();
-              break;
-            }
-            case 81: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                values_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              values_.addDouble(input.readDouble());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                values_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                values_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 88: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              sizeHint_.addInt(input.readUInt32());
-              break;
-            }
-            case 90: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                sizeHint_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          values_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          sizeHint_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Vector64_descriptor;
@@ -5469,7 +5510,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -5484,7 +5527,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -5503,7 +5548,9 @@ public final class Vector {
     private int components_;
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
+    @java.lang.Override
     public int getComponents() {
       return components_;
     }
@@ -5512,7 +5559,9 @@ public final class Vector {
     private boolean interleaved_;
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
+    @java.lang.Override
     public boolean getInterleaved() {
       return interleaved_;
     }
@@ -5521,19 +5570,24 @@ public final class Vector {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -5546,7 +5600,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The units.
      */
+    @java.lang.Override
     public java.lang.String getUnits() {
       java.lang.Object ref = units_;
       if (ref instanceof java.lang.String) {
@@ -5565,7 +5621,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string units = 5;</code>
+     * @return The bytes for units.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getUnitsBytes() {
       java.lang.Object ref = units_;
@@ -5584,7 +5642,9 @@ public final class Vector {
     private volatile java.lang.Object comment_;
     /**
      * <code>string comment = 6;</code>
+     * @return The comment.
      */
+    @java.lang.Override
     public java.lang.String getComment() {
       java.lang.Object ref = comment_;
       if (ref instanceof java.lang.String) {
@@ -5599,7 +5659,9 @@ public final class Vector {
     }
     /**
      * <code>string comment = 6;</code>
+     * @return The bytes for comment.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getCommentBytes() {
       java.lang.Object ref = comment_;
@@ -5622,7 +5684,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
+    @java.lang.Override
     public long getOffset() {
       return offset_;
     }
@@ -5631,19 +5695,24 @@ public final class Vector {
     private com.google.protobuf.Internal.DoubleList values_;
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getValuesList() {
       return values_;
     }
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     public int getValuesCount() {
       return values_.size();
     }
     /**
      * <code>repeated double values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     public double getValues(int index) {
       return values_.getDouble(index);
@@ -5658,7 +5727,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getSizeHintList() {
       return sizeHint_;
@@ -5669,6 +5740,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     public int getSizeHintCount() {
       return sizeHint_.size();
@@ -5679,6 +5751,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     public int getSizeHint(int index) {
       return sizeHint_.getInt(index);
@@ -5700,7 +5774,7 @@ public final class Vector {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (components_ != 0) {
@@ -5712,10 +5786,10 @@ public final class Vector {
       if (revision_ != null) {
         output.writeMessage(4, getRevision());
       }
-      if (!getUnitsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(units_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 5, units_);
       }
-      if (!getCommentBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comment_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 6, comment_);
       }
       if (offset_ != 0L) {
@@ -5735,7 +5809,7 @@ public final class Vector {
       for (int i = 0; i < sizeHint_.size(); i++) {
         output.writeUInt32NoTag(sizeHint_.getInt(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -5744,7 +5818,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (components_ != 0) {
@@ -5759,10 +5833,10 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, getRevision());
       }
-      if (!getUnitsBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(units_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, units_);
       }
-      if (!getCommentBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(comment_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, comment_);
       }
       if (offset_ != 0L) {
@@ -5794,7 +5868,7 @@ public final class Vector {
         }
         sizeHintMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -5830,7 +5904,7 @@ public final class Vector {
           .equals(other.getValuesList())) return false;
       if (!getSizeHintList()
           .equals(other.getSizeHintList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -5867,7 +5941,7 @@ public final class Vector {
         hash = (37 * hash) + SIZE_HINT_FIELD_NUMBER;
         hash = (53 * hash) + getSizeHintList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -5984,18 +6058,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Vector64.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -6162,7 +6231,7 @@ public final class Vector {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -6177,17 +6246,99 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Vector64 parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                components_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                interleaved_ = input.readBool();
+
+                break;
+              } // case 24
+              case 34: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 34
+              case 42: {
+                units_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 42
+              case 50: {
+                comment_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 50
+              case 72: {
+                offset_ = input.readUInt64();
+
+                break;
+              } // case 72
+              case 81: {
+                double v = input.readDouble();
+                ensureValuesIsMutable();
+                values_.addDouble(v);
+                break;
+              } // case 81
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureValuesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  values_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              case 88: {
+                int v = input.readUInt32();
+                ensureSizeHintIsMutable();
+                sizeHint_.addInt(v);
+                break;
+              } // case 88
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSizeHintIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  sizeHint_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Vector64) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -6195,6 +6346,7 @@ public final class Vector {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -6210,6 +6362,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -6226,6 +6379,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -6239,6 +6394,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -6248,6 +6404,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -6264,12 +6422,16 @@ public final class Vector {
       private int components_ ;
       /**
        * <code>uint32 components = 2;</code>
+       * @return The components.
        */
+      @java.lang.Override
       public int getComponents() {
         return components_;
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @param value The components to set.
+       * @return This builder for chaining.
        */
       public Builder setComponents(int value) {
         
@@ -6279,6 +6441,7 @@ public final class Vector {
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComponents() {
         
@@ -6290,12 +6453,16 @@ public final class Vector {
       private boolean interleaved_ ;
       /**
        * <code>bool interleaved = 3;</code>
+       * @return The interleaved.
        */
+      @java.lang.Override
       public boolean getInterleaved() {
         return interleaved_;
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @param value The interleaved to set.
+       * @return This builder for chaining.
        */
       public Builder setInterleaved(boolean value) {
         
@@ -6305,6 +6472,7 @@ public final class Vector {
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInterleaved() {
         
@@ -6318,12 +6486,14 @@ public final class Vector {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -6437,6 +6607,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return The units.
        */
       public java.lang.String getUnits() {
         java.lang.Object ref = units_;
@@ -6456,6 +6627,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return The bytes for units.
        */
       public com.google.protobuf.ByteString
           getUnitsBytes() {
@@ -6476,6 +6648,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @param value The units to set.
+       * @return This builder for chaining.
        */
       public Builder setUnits(
           java.lang.String value) {
@@ -6493,6 +6667,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearUnits() {
         
@@ -6506,6 +6681,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string units = 5;</code>
+       * @param value The bytes for units to set.
+       * @return This builder for chaining.
        */
       public Builder setUnitsBytes(
           com.google.protobuf.ByteString value) {
@@ -6522,6 +6699,7 @@ public final class Vector {
       private java.lang.Object comment_ = "";
       /**
        * <code>string comment = 6;</code>
+       * @return The comment.
        */
       public java.lang.String getComment() {
         java.lang.Object ref = comment_;
@@ -6537,6 +6715,7 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @return The bytes for comment.
        */
       public com.google.protobuf.ByteString
           getCommentBytes() {
@@ -6553,6 +6732,8 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @param value The comment to set.
+       * @return This builder for chaining.
        */
       public Builder setComment(
           java.lang.String value) {
@@ -6566,6 +6747,7 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComment() {
         
@@ -6575,6 +6757,8 @@ public final class Vector {
       }
       /**
        * <code>string comment = 6;</code>
+       * @param value The bytes for comment to set.
+       * @return This builder for chaining.
        */
       public Builder setCommentBytes(
           com.google.protobuf.ByteString value) {
@@ -6595,7 +6779,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return The offset.
        */
+      @java.lang.Override
       public long getOffset() {
         return offset_;
       }
@@ -6605,6 +6791,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
        */
       public Builder setOffset(long value) {
         
@@ -6618,6 +6806,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOffset() {
         
@@ -6635,6 +6824,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @return A list containing the values.
        */
       public java.util.List<java.lang.Double>
           getValuesList() {
@@ -6643,18 +6833,24 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @return The count of values.
        */
       public int getValuesCount() {
         return values_.size();
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The values at the given index.
        */
       public double getValues(int index) {
         return values_.getDouble(index);
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The values to set.
+       * @return This builder for chaining.
        */
       public Builder setValues(
           int index, double value) {
@@ -6665,6 +6861,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @param value The values to add.
+       * @return This builder for chaining.
        */
       public Builder addValues(double value) {
         ensureValuesIsMutable();
@@ -6674,6 +6872,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @param values The values to add.
+       * @return This builder for chaining.
        */
       public Builder addAllValues(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -6685,6 +6885,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 10 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearValues() {
         values_ = emptyDoubleList();
@@ -6706,6 +6907,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return A list containing the sizeHint.
        */
       public java.util.List<java.lang.Integer>
           getSizeHintList() {
@@ -6718,6 +6920,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return The count of sizeHint.
        */
       public int getSizeHintCount() {
         return sizeHint_.size();
@@ -6728,6 +6931,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The sizeHint at the given index.
        */
       public int getSizeHint(int index) {
         return sizeHint_.getInt(index);
@@ -6738,6 +6943,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The sizeHint to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeHint(
           int index, int value) {
@@ -6752,6 +6960,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param value The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addSizeHint(int value) {
         ensureSizeHintIsMutable();
@@ -6765,6 +6975,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @param values The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSizeHint(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -6780,6 +6992,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 size_hint = 11 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeHint() {
         sizeHint_ = emptyIntList();
@@ -6820,7 +7033,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Vector64(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -6846,24 +7070,30 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
     java.util.List<java.lang.Integer> getSizeHintList();
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     int getSizeHintCount();
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     int getSizeHint(int index);
 
@@ -6873,6 +7103,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @return A list containing the indices.
      */
     java.util.List<java.lang.Integer> getIndicesList();
     /**
@@ -6881,6 +7112,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @return The count of indices.
      */
     int getIndicesCount();
     /**
@@ -6889,28 +7121,36 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The indices at the given index.
      */
     int getIndices(int index);
 
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @return A list containing the values.
      */
     java.util.List<java.lang.Double> getValuesList();
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @return The count of values.
      */
     int getValuesCount();
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     double getValues(int index);
 
     /**
      * <code>.Messages.Extrema bounds = 5;</code>
+     * @return Whether the bounds field is set.
      */
     boolean hasBounds();
     /**
      * <code>.Messages.Extrema bounds = 5;</code>
+     * @return The bounds.
      */
     Messages.Vector.Extrema getBounds();
     /**
@@ -6921,7 +7161,7 @@ public final class Vector {
   /**
    * Protobuf type {@code Messages.SparseMatrix}
    */
-  public  static final class SparseMatrix extends
+  public static final class SparseMatrix extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.SparseMatrix)
       SparseMatrixOrBuilder {
@@ -6949,135 +7189,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private SparseMatrix(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              sizeHint_.addInt(input.readUInt32());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                sizeHint_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                sizeHint_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 24: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                indices_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              indices_.addInt(input.readUInt32());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                indices_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                indices_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 33: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                values_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              values_.addDouble(input.readDouble());
-              break;
-            }
-            case 34: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                values_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                values_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 42: {
-              Messages.Vector.Extrema.Builder subBuilder = null;
-              if (bounds_ != null) {
-                subBuilder = bounds_.toBuilder();
-              }
-              bounds_ = input.readMessage(Messages.Vector.Extrema.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(bounds_);
-                bounds_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          sizeHint_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          indices_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          values_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_SparseMatrix_descriptor;
@@ -7095,7 +7206,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -7110,7 +7223,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -7129,19 +7244,24 @@ public final class Vector {
     private com.google.protobuf.Internal.IntList sizeHint_;
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @return A list containing the sizeHint.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getSizeHintList() {
       return sizeHint_;
     }
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @return The count of sizeHint.
      */
     public int getSizeHintCount() {
       return sizeHint_.size();
     }
     /**
      * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The sizeHint at the given index.
      */
     public int getSizeHint(int index) {
       return sizeHint_.getInt(index);
@@ -7156,7 +7276,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @return A list containing the indices.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getIndicesList() {
       return indices_;
@@ -7167,6 +7289,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @return The count of indices.
      */
     public int getIndicesCount() {
       return indices_.size();
@@ -7177,6 +7300,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 indices = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The indices at the given index.
      */
     public int getIndices(int index) {
       return indices_.getInt(index);
@@ -7187,19 +7312,24 @@ public final class Vector {
     private com.google.protobuf.Internal.DoubleList values_;
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @return A list containing the values.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getValuesList() {
       return values_;
     }
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @return The count of values.
      */
     public int getValuesCount() {
       return values_.size();
     }
     /**
      * <code>repeated double values = 4 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     public double getValues(int index) {
       return values_.getDouble(index);
@@ -7210,19 +7340,24 @@ public final class Vector {
     private Messages.Vector.Extrema bounds_;
     /**
      * <code>.Messages.Extrema bounds = 5;</code>
+     * @return Whether the bounds field is set.
      */
+    @java.lang.Override
     public boolean hasBounds() {
       return bounds_ != null;
     }
     /**
      * <code>.Messages.Extrema bounds = 5;</code>
+     * @return The bounds.
      */
+    @java.lang.Override
     public Messages.Vector.Extrema getBounds() {
       return bounds_ == null ? Messages.Vector.Extrema.getDefaultInstance() : bounds_;
     }
     /**
      * <code>.Messages.Extrema bounds = 5;</code>
      */
+    @java.lang.Override
     public Messages.Vector.ExtremaOrBuilder getBoundsOrBuilder() {
       return getBounds();
     }
@@ -7242,7 +7377,7 @@ public final class Vector {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (getSizeHintList().size() > 0) {
@@ -7269,7 +7404,7 @@ public final class Vector {
       if (bounds_ != null) {
         output.writeMessage(5, getBounds());
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -7278,7 +7413,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       {
@@ -7324,7 +7459,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, getBounds());
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -7352,7 +7487,7 @@ public final class Vector {
         if (!getBounds()
             .equals(other.getBounds())) return false;
       }
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -7381,7 +7516,7 @@ public final class Vector {
         hash = (37 * hash) + BOUNDS_FIELD_NUMBER;
         hash = (53 * hash) + getBounds().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -7498,18 +7633,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.SparseMatrix.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -7661,7 +7791,7 @@ public final class Vector {
         if (other.hasBounds()) {
           mergeBounds(other.getBounds());
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -7676,17 +7806,90 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.SparseMatrix parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                int v = input.readUInt32();
+                ensureSizeHintIsMutable();
+                sizeHint_.addInt(v);
+                break;
+              } // case 16
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureSizeHintIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  sizeHint_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 24: {
+                int v = input.readUInt32();
+                ensureIndicesIsMutable();
+                indices_.addInt(v);
+                break;
+              } // case 24
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureIndicesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  indices_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 33: {
+                double v = input.readDouble();
+                ensureValuesIsMutable();
+                values_.addDouble(v);
+                break;
+              } // case 33
+              case 34: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureValuesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  values_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 34
+              case 42: {
+                input.readMessage(
+                    getBoundsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 42
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.SparseMatrix) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -7694,6 +7897,7 @@ public final class Vector {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -7709,6 +7913,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -7725,6 +7930,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -7738,6 +7945,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -7747,6 +7955,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -7769,6 +7979,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @return A list containing the sizeHint.
        */
       public java.util.List<java.lang.Integer>
           getSizeHintList() {
@@ -7777,18 +7988,24 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @return The count of sizeHint.
        */
       public int getSizeHintCount() {
         return sizeHint_.size();
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The sizeHint at the given index.
        */
       public int getSizeHint(int index) {
         return sizeHint_.getInt(index);
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The sizeHint to set.
+       * @return This builder for chaining.
        */
       public Builder setSizeHint(
           int index, int value) {
@@ -7799,6 +8016,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @param value The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addSizeHint(int value) {
         ensureSizeHintIsMutable();
@@ -7808,6 +8027,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @param values The sizeHint to add.
+       * @return This builder for chaining.
        */
       public Builder addAllSizeHint(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -7819,6 +8040,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 size_hint = 2 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearSizeHint() {
         sizeHint_ = emptyIntList();
@@ -7840,6 +8062,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @return A list containing the indices.
        */
       public java.util.List<java.lang.Integer>
           getIndicesList() {
@@ -7852,6 +8075,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @return The count of indices.
        */
       public int getIndicesCount() {
         return indices_.size();
@@ -7862,6 +8086,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The indices at the given index.
        */
       public int getIndices(int index) {
         return indices_.getInt(index);
@@ -7872,6 +8098,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The indices to set.
+       * @return This builder for chaining.
        */
       public Builder setIndices(
           int index, int value) {
@@ -7886,6 +8115,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @param value The indices to add.
+       * @return This builder for chaining.
        */
       public Builder addIndices(int value) {
         ensureIndicesIsMutable();
@@ -7899,6 +8130,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @param values The indices to add.
+       * @return This builder for chaining.
        */
       public Builder addAllIndices(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -7914,6 +8147,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 indices = 3 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearIndices() {
         indices_ = emptyIntList();
@@ -7931,6 +8165,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @return A list containing the values.
        */
       public java.util.List<java.lang.Double>
           getValuesList() {
@@ -7939,18 +8174,24 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @return The count of values.
        */
       public int getValuesCount() {
         return values_.size();
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The values at the given index.
        */
       public double getValues(int index) {
         return values_.getDouble(index);
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The values to set.
+       * @return This builder for chaining.
        */
       public Builder setValues(
           int index, double value) {
@@ -7961,6 +8202,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @param value The values to add.
+       * @return This builder for chaining.
        */
       public Builder addValues(double value) {
         ensureValuesIsMutable();
@@ -7970,6 +8213,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @param values The values to add.
+       * @return This builder for chaining.
        */
       public Builder addAllValues(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -7981,6 +8226,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double values = 4 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearValues() {
         values_ = emptyDoubleList();
@@ -7994,12 +8240,14 @@ public final class Vector {
           Messages.Vector.Extrema, Messages.Vector.Extrema.Builder, Messages.Vector.ExtremaOrBuilder> boundsBuilder_;
       /**
        * <code>.Messages.Extrema bounds = 5;</code>
+       * @return Whether the bounds field is set.
        */
       public boolean hasBounds() {
         return boundsBuilder_ != null || bounds_ != null;
       }
       /**
        * <code>.Messages.Extrema bounds = 5;</code>
+       * @return The bounds.
        */
       public Messages.Vector.Extrema getBounds() {
         if (boundsBuilder_ == null) {
@@ -8138,7 +8386,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SparseMatrix(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -8168,6 +8427,7 @@ public final class Vector {
      * </pre>
      *
      * <code>string pk = 1;</code>
+     * @return The pk.
      */
     java.lang.String getPk();
     /**
@@ -8176,6 +8436,7 @@ public final class Vector {
      * </pre>
      *
      * <code>string pk = 1;</code>
+     * @return The bytes for pk.
      */
     com.google.protobuf.ByteString
         getPkBytes();
@@ -8186,11 +8447,13 @@ public final class Vector {
      * </pre>
      *
      * <code>uint32 op = 2;</code>
+     * @return The op.
      */
     int getOp();
 
     /**
      * <code>double value = 3;</code>
+     * @return The value.
      */
     double getValue();
 
@@ -8200,6 +8463,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @return A list containing the algorithms.
      */
     java.util.List<java.lang.String>
         getAlgorithmsList();
@@ -8209,6 +8473,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @return The count of algorithms.
      */
     int getAlgorithmsCount();
     /**
@@ -8217,6 +8482,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @param index The index of the element to return.
+     * @return The algorithms at the given index.
      */
     java.lang.String getAlgorithms(int index);
     /**
@@ -8225,33 +8492,43 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the algorithms at the given index.
      */
     com.google.protobuf.ByteString
         getAlgorithmsBytes(int index);
 
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @return A list containing the failedNodes.
      */
     java.util.List<java.lang.Integer> getFailedNodesList();
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @return The count of failedNodes.
      */
     int getFailedNodesCount();
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The failedNodes at the given index.
      */
     int getFailedNodes(int index);
 
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @return A list containing the failedValues.
      */
     java.util.List<java.lang.Double> getFailedValuesList();
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @return The count of failedValues.
      */
     int getFailedValuesCount();
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The failedValues at the given index.
      */
     double getFailedValues(int index);
   }
@@ -8262,7 +8539,7 @@ public final class Vector {
    *
    * Protobuf type {@code Messages.Rule}
    */
-  public  static final class Rule extends
+  public static final class Rule extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Rule)
       RuleOrBuilder {
@@ -8290,120 +8567,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Rule(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              pk_ = s;
-              break;
-            }
-            case 16: {
-
-              op_ = input.readUInt32();
-              break;
-            }
-            case 25: {
-
-              value_ = input.readDouble();
-              break;
-            }
-            case 34: {
-              java.lang.String s = input.readStringRequireUtf8();
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                algorithms_ = new com.google.protobuf.LazyStringArrayList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              algorithms_.add(s);
-              break;
-            }
-            case 40: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                failedNodes_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              failedNodes_.addInt(input.readUInt32());
-              break;
-            }
-            case 42: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                failedNodes_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                failedNodes_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 49: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                failedValues_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              failedValues_.addDouble(input.readDouble());
-              break;
-            }
-            case 50: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                failedValues_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                failedValues_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          algorithms_ = algorithms_.getUnmodifiableView();
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          failedNodes_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          failedValues_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Rule_descriptor;
@@ -8425,7 +8588,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string pk = 1;</code>
+     * @return The pk.
      */
+    @java.lang.Override
     public java.lang.String getPk() {
       java.lang.Object ref = pk_;
       if (ref instanceof java.lang.String) {
@@ -8444,7 +8609,9 @@ public final class Vector {
      * </pre>
      *
      * <code>string pk = 1;</code>
+     * @return The bytes for pk.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getPkBytes() {
       java.lang.Object ref = pk_;
@@ -8467,7 +8634,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint32 op = 2;</code>
+     * @return The op.
      */
+    @java.lang.Override
     public int getOp() {
       return op_;
     }
@@ -8476,7 +8645,9 @@ public final class Vector {
     private double value_;
     /**
      * <code>double value = 3;</code>
+     * @return The value.
      */
+    @java.lang.Override
     public double getValue() {
       return value_;
     }
@@ -8489,6 +8660,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @return A list containing the algorithms.
      */
     public com.google.protobuf.ProtocolStringList
         getAlgorithmsList() {
@@ -8500,6 +8672,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @return The count of algorithms.
      */
     public int getAlgorithmsCount() {
       return algorithms_.size();
@@ -8510,6 +8683,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @param index The index of the element to return.
+     * @return The algorithms at the given index.
      */
     public java.lang.String getAlgorithms(int index) {
       return algorithms_.get(index);
@@ -8520,6 +8695,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated string algorithms = 4;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the algorithms at the given index.
      */
     public com.google.protobuf.ByteString
         getAlgorithmsBytes(int index) {
@@ -8530,19 +8707,24 @@ public final class Vector {
     private com.google.protobuf.Internal.IntList failedNodes_;
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @return A list containing the failedNodes.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getFailedNodesList() {
       return failedNodes_;
     }
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @return The count of failedNodes.
      */
     public int getFailedNodesCount() {
       return failedNodes_.size();
     }
     /**
      * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The failedNodes at the given index.
      */
     public int getFailedNodes(int index) {
       return failedNodes_.getInt(index);
@@ -8553,19 +8735,24 @@ public final class Vector {
     private com.google.protobuf.Internal.DoubleList failedValues_;
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @return A list containing the failedValues.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getFailedValuesList() {
       return failedValues_;
     }
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @return The count of failedValues.
      */
     public int getFailedValuesCount() {
       return failedValues_.size();
     }
     /**
      * <code>repeated double failed_values = 6 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The failedValues at the given index.
      */
     public double getFailedValues(int index) {
       return failedValues_.getDouble(index);
@@ -8587,13 +8774,13 @@ public final class Vector {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getPkBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(pk_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, pk_);
       }
       if (op_ != 0) {
         output.writeUInt32(2, op_);
       }
-      if (value_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(value_) != 0) {
         output.writeDouble(3, value_);
       }
       for (int i = 0; i < algorithms_.size(); i++) {
@@ -8613,7 +8800,7 @@ public final class Vector {
       for (int i = 0; i < failedValues_.size(); i++) {
         output.writeDoubleNoTag(failedValues_.getDouble(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -8622,14 +8809,14 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getPkBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(pk_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, pk_);
       }
       if (op_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(2, op_);
       }
-      if (value_ != 0D) {
+      if (java.lang.Double.doubleToRawLongBits(value_) != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(3, value_);
       }
@@ -8666,7 +8853,7 @@ public final class Vector {
         }
         failedValuesMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -8694,7 +8881,7 @@ public final class Vector {
           .equals(other.getFailedNodesList())) return false;
       if (!getFailedValuesList()
           .equals(other.getFailedValuesList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -8724,7 +8911,7 @@ public final class Vector {
         hash = (37 * hash) + FAILED_VALUES_FIELD_NUMBER;
         hash = (53 * hash) + getFailedValuesList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -8845,18 +9032,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Rule.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -9006,7 +9188,7 @@ public final class Vector {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -9021,17 +9203,83 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Rule parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                pk_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                op_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 25: {
+                value_ = input.readDouble();
+
+                break;
+              } // case 25
+              case 34: {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureAlgorithmsIsMutable();
+                algorithms_.add(s);
+                break;
+              } // case 34
+              case 40: {
+                int v = input.readUInt32();
+                ensureFailedNodesIsMutable();
+                failedNodes_.addInt(v);
+                break;
+              } // case 40
+              case 42: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureFailedNodesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  failedNodes_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 42
+              case 49: {
+                double v = input.readDouble();
+                ensureFailedValuesIsMutable();
+                failedValues_.addDouble(v);
+                break;
+              } // case 49
+              case 50: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureFailedValuesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  failedValues_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 50
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Rule) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -9043,6 +9291,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string pk = 1;</code>
+       * @return The pk.
        */
       public java.lang.String getPk() {
         java.lang.Object ref = pk_;
@@ -9062,6 +9311,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string pk = 1;</code>
+       * @return The bytes for pk.
        */
       public com.google.protobuf.ByteString
           getPkBytes() {
@@ -9082,6 +9332,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string pk = 1;</code>
+       * @param value The pk to set.
+       * @return This builder for chaining.
        */
       public Builder setPk(
           java.lang.String value) {
@@ -9099,6 +9351,7 @@ public final class Vector {
        * </pre>
        *
        * <code>string pk = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearPk() {
         
@@ -9112,6 +9365,8 @@ public final class Vector {
        * </pre>
        *
        * <code>string pk = 1;</code>
+       * @param value The bytes for pk to set.
+       * @return This builder for chaining.
        */
       public Builder setPkBytes(
           com.google.protobuf.ByteString value) {
@@ -9132,7 +9387,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 op = 2;</code>
+       * @return The op.
        */
+      @java.lang.Override
       public int getOp() {
         return op_;
       }
@@ -9142,6 +9399,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 op = 2;</code>
+       * @param value The op to set.
+       * @return This builder for chaining.
        */
       public Builder setOp(int value) {
         
@@ -9155,6 +9414,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 op = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOp() {
         
@@ -9166,12 +9426,16 @@ public final class Vector {
       private double value_ ;
       /**
        * <code>double value = 3;</code>
+       * @return The value.
        */
+      @java.lang.Override
       public double getValue() {
         return value_;
       }
       /**
        * <code>double value = 3;</code>
+       * @param value The value to set.
+       * @return This builder for chaining.
        */
       public Builder setValue(double value) {
         
@@ -9181,6 +9445,7 @@ public final class Vector {
       }
       /**
        * <code>double value = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearValue() {
         
@@ -9202,6 +9467,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @return A list containing the algorithms.
        */
       public com.google.protobuf.ProtocolStringList
           getAlgorithmsList() {
@@ -9213,6 +9479,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @return The count of algorithms.
        */
       public int getAlgorithmsCount() {
         return algorithms_.size();
@@ -9223,6 +9490,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param index The index of the element to return.
+       * @return The algorithms at the given index.
        */
       public java.lang.String getAlgorithms(int index) {
         return algorithms_.get(index);
@@ -9233,6 +9502,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the algorithms at the given index.
        */
       public com.google.protobuf.ByteString
           getAlgorithmsBytes(int index) {
@@ -9244,6 +9515,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param index The index to set the value at.
+       * @param value The algorithms to set.
+       * @return This builder for chaining.
        */
       public Builder setAlgorithms(
           int index, java.lang.String value) {
@@ -9261,6 +9535,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param value The algorithms to add.
+       * @return This builder for chaining.
        */
       public Builder addAlgorithms(
           java.lang.String value) {
@@ -9278,6 +9554,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param values The algorithms to add.
+       * @return This builder for chaining.
        */
       public Builder addAllAlgorithms(
           java.lang.Iterable<java.lang.String> values) {
@@ -9293,6 +9571,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAlgorithms() {
         algorithms_ = com.google.protobuf.LazyStringArrayList.EMPTY;
@@ -9306,6 +9585,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated string algorithms = 4;</code>
+       * @param value The bytes of the algorithms to add.
+       * @return This builder for chaining.
        */
       public Builder addAlgorithmsBytes(
           com.google.protobuf.ByteString value) {
@@ -9328,6 +9609,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @return A list containing the failedNodes.
        */
       public java.util.List<java.lang.Integer>
           getFailedNodesList() {
@@ -9336,18 +9618,24 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @return The count of failedNodes.
        */
       public int getFailedNodesCount() {
         return failedNodes_.size();
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The failedNodes at the given index.
        */
       public int getFailedNodes(int index) {
         return failedNodes_.getInt(index);
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The failedNodes to set.
+       * @return This builder for chaining.
        */
       public Builder setFailedNodes(
           int index, int value) {
@@ -9358,6 +9646,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @param value The failedNodes to add.
+       * @return This builder for chaining.
        */
       public Builder addFailedNodes(int value) {
         ensureFailedNodesIsMutable();
@@ -9367,6 +9657,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @param values The failedNodes to add.
+       * @return This builder for chaining.
        */
       public Builder addAllFailedNodes(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -9378,6 +9670,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 failed_nodes = 5 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearFailedNodes() {
         failedNodes_ = emptyIntList();
@@ -9395,6 +9688,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @return A list containing the failedValues.
        */
       public java.util.List<java.lang.Double>
           getFailedValuesList() {
@@ -9403,18 +9697,24 @@ public final class Vector {
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @return The count of failedValues.
        */
       public int getFailedValuesCount() {
         return failedValues_.size();
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The failedValues at the given index.
        */
       public double getFailedValues(int index) {
         return failedValues_.getDouble(index);
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The failedValues to set.
+       * @return This builder for chaining.
        */
       public Builder setFailedValues(
           int index, double value) {
@@ -9425,6 +9725,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @param value The failedValues to add.
+       * @return This builder for chaining.
        */
       public Builder addFailedValues(double value) {
         ensureFailedValuesIsMutable();
@@ -9434,6 +9736,8 @@ public final class Vector {
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @param values The failedValues to add.
+       * @return This builder for chaining.
        */
       public Builder addAllFailedValues(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -9445,6 +9749,7 @@ public final class Vector {
       }
       /**
        * <code>repeated double failed_values = 6 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearFailedValues() {
         failedValues_ = emptyDoubleList();
@@ -9485,7 +9790,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Rule(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -9511,30 +9827,36 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>string owner = 2;</code>
+     * @return The owner.
      */
     java.lang.String getOwner();
     /**
      * <code>string owner = 2;</code>
+     * @return The bytes for owner.
      */
     com.google.protobuf.ByteString
         getOwnerBytes();
 
     /**
      * <code>.Messages.Revision revision = 3;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 3;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -9548,6 +9870,7 @@ public final class Vector {
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
     int getLengthUnits();
 
@@ -9626,7 +9949,7 @@ public final class Vector {
   /**
    * Protobuf type {@code Messages.Record64}
    */
-  public  static final class Record64 extends
+  public static final class Record64 extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Record64)
       Record64OrBuilder {
@@ -9655,110 +9978,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Record64(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 18: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              owner_ = s;
-              break;
-            }
-            case 26: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 64: {
-
-              lengthUnits_ = input.readUInt32();
-              break;
-            }
-            case 74: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                requirements_ = new java.util.ArrayList<Messages.Vector.Rule>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              requirements_.add(
-                  input.readMessage(Messages.Vector.Rule.parser(), extensionRegistry));
-              break;
-            }
-            case 82: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                data_ = new java.util.ArrayList<Messages.Vector.Vector64>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              data_.add(
-                  input.readMessage(Messages.Vector.Vector64.parser(), extensionRegistry));
-              break;
-            }
-            case 90: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                matrix_ = new java.util.ArrayList<Messages.Vector.SparseMatrix>();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              matrix_.add(
-                  input.readMessage(Messages.Vector.SparseMatrix.parser(), extensionRegistry));
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          requirements_ = java.util.Collections.unmodifiableList(requirements_);
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          data_ = java.util.Collections.unmodifiableList(data_);
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          matrix_ = java.util.Collections.unmodifiableList(matrix_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Record64_descriptor;
@@ -9776,7 +9995,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -9791,7 +10012,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -9810,7 +10033,9 @@ public final class Vector {
     private volatile java.lang.Object owner_;
     /**
      * <code>string owner = 2;</code>
+     * @return The owner.
      */
+    @java.lang.Override
     public java.lang.String getOwner() {
       java.lang.Object ref = owner_;
       if (ref instanceof java.lang.String) {
@@ -9825,7 +10050,9 @@ public final class Vector {
     }
     /**
      * <code>string owner = 2;</code>
+     * @return The bytes for owner.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getOwnerBytes() {
       java.lang.Object ref = owner_;
@@ -9844,19 +10071,24 @@ public final class Vector {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 3;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 3;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 3;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -9869,7 +10101,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint32 length_units = 8;</code>
+     * @return The lengthUnits.
      */
+    @java.lang.Override
     public int getLengthUnits() {
       return lengthUnits_;
     }
@@ -9879,12 +10113,14 @@ public final class Vector {
     /**
      * <code>repeated .Messages.Rule requirements = 9;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.Rule> getRequirementsList() {
       return requirements_;
     }
     /**
      * <code>repeated .Messages.Rule requirements = 9;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.RuleOrBuilder> 
         getRequirementsOrBuilderList() {
       return requirements_;
@@ -9892,18 +10128,21 @@ public final class Vector {
     /**
      * <code>repeated .Messages.Rule requirements = 9;</code>
      */
+    @java.lang.Override
     public int getRequirementsCount() {
       return requirements_.size();
     }
     /**
      * <code>repeated .Messages.Rule requirements = 9;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Rule getRequirements(int index) {
       return requirements_.get(index);
     }
     /**
      * <code>repeated .Messages.Rule requirements = 9;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RuleOrBuilder getRequirementsOrBuilder(
         int index) {
       return requirements_.get(index);
@@ -9914,12 +10153,14 @@ public final class Vector {
     /**
      * <code>repeated .Messages.Vector64 data = 10;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.Vector64> getDataList() {
       return data_;
     }
     /**
      * <code>repeated .Messages.Vector64 data = 10;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.Vector64OrBuilder> 
         getDataOrBuilderList() {
       return data_;
@@ -9927,18 +10168,21 @@ public final class Vector {
     /**
      * <code>repeated .Messages.Vector64 data = 10;</code>
      */
+    @java.lang.Override
     public int getDataCount() {
       return data_.size();
     }
     /**
      * <code>repeated .Messages.Vector64 data = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Vector64 getData(int index) {
       return data_.get(index);
     }
     /**
      * <code>repeated .Messages.Vector64 data = 10;</code>
      */
+    @java.lang.Override
     public Messages.Vector.Vector64OrBuilder getDataOrBuilder(
         int index) {
       return data_.get(index);
@@ -9949,12 +10193,14 @@ public final class Vector {
     /**
      * <code>repeated .Messages.SparseMatrix matrix = 11;</code>
      */
+    @java.lang.Override
     public java.util.List<Messages.Vector.SparseMatrix> getMatrixList() {
       return matrix_;
     }
     /**
      * <code>repeated .Messages.SparseMatrix matrix = 11;</code>
      */
+    @java.lang.Override
     public java.util.List<? extends Messages.Vector.SparseMatrixOrBuilder> 
         getMatrixOrBuilderList() {
       return matrix_;
@@ -9962,18 +10208,21 @@ public final class Vector {
     /**
      * <code>repeated .Messages.SparseMatrix matrix = 11;</code>
      */
+    @java.lang.Override
     public int getMatrixCount() {
       return matrix_.size();
     }
     /**
      * <code>repeated .Messages.SparseMatrix matrix = 11;</code>
      */
+    @java.lang.Override
     public Messages.Vector.SparseMatrix getMatrix(int index) {
       return matrix_.get(index);
     }
     /**
      * <code>repeated .Messages.SparseMatrix matrix = 11;</code>
      */
+    @java.lang.Override
     public Messages.Vector.SparseMatrixOrBuilder getMatrixOrBuilder(
         int index) {
       return matrix_.get(index);
@@ -9993,10 +10242,10 @@ public final class Vector {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
-      if (!getOwnerBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(owner_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, owner_);
       }
       if (revision_ != null) {
@@ -10014,7 +10263,7 @@ public final class Vector {
       for (int i = 0; i < matrix_.size(); i++) {
         output.writeMessage(11, matrix_.get(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -10023,10 +10272,10 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
-      if (!getOwnerBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(owner_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, owner_);
       }
       if (revision_ != null) {
@@ -10049,7 +10298,7 @@ public final class Vector {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(11, matrix_.get(i));
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -10081,7 +10330,7 @@ public final class Vector {
           .equals(other.getDataList())) return false;
       if (!getMatrixList()
           .equals(other.getMatrixList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -10114,7 +10363,7 @@ public final class Vector {
         hash = (37 * hash) + MATRIX_FIELD_NUMBER;
         hash = (53 * hash) + getMatrixList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -10231,21 +10480,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Record64.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getRequirementsFieldBuilder();
-          getDataFieldBuilder();
-          getMatrixFieldBuilder();
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -10264,22 +10505,25 @@ public final class Vector {
 
         if (requirementsBuilder_ == null) {
           requirements_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000001);
         } else {
+          requirements_ = null;
           requirementsBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000001);
         if (dataBuilder_ == null) {
           data_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
         } else {
+          data_ = null;
           dataBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000002);
         if (matrixBuilder_ == null) {
           matrix_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
         } else {
+          matrix_ = null;
           matrixBuilder_.clear();
         }
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -10482,7 +10726,7 @@ public final class Vector {
             }
           }
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -10497,17 +10741,91 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Record64 parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 18: {
+                owner_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 18
+              case 26: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 26
+              case 64: {
+                lengthUnits_ = input.readUInt32();
+
+                break;
+              } // case 64
+              case 74: {
+                Messages.Vector.Rule m =
+                    input.readMessage(
+                        Messages.Vector.Rule.parser(),
+                        extensionRegistry);
+                if (requirementsBuilder_ == null) {
+                  ensureRequirementsIsMutable();
+                  requirements_.add(m);
+                } else {
+                  requirementsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 74
+              case 82: {
+                Messages.Vector.Vector64 m =
+                    input.readMessage(
+                        Messages.Vector.Vector64.parser(),
+                        extensionRegistry);
+                if (dataBuilder_ == null) {
+                  ensureDataIsMutable();
+                  data_.add(m);
+                } else {
+                  dataBuilder_.addMessage(m);
+                }
+                break;
+              } // case 82
+              case 90: {
+                Messages.Vector.SparseMatrix m =
+                    input.readMessage(
+                        Messages.Vector.SparseMatrix.parser(),
+                        extensionRegistry);
+                if (matrixBuilder_ == null) {
+                  ensureMatrixIsMutable();
+                  matrix_.add(m);
+                } else {
+                  matrixBuilder_.addMessage(m);
+                }
+                break;
+              } // case 90
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Record64) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -10515,6 +10833,7 @@ public final class Vector {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -10530,6 +10849,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -10546,6 +10866,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -10559,6 +10881,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -10568,6 +10891,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -10584,6 +10909,7 @@ public final class Vector {
       private java.lang.Object owner_ = "";
       /**
        * <code>string owner = 2;</code>
+       * @return The owner.
        */
       public java.lang.String getOwner() {
         java.lang.Object ref = owner_;
@@ -10599,6 +10925,7 @@ public final class Vector {
       }
       /**
        * <code>string owner = 2;</code>
+       * @return The bytes for owner.
        */
       public com.google.protobuf.ByteString
           getOwnerBytes() {
@@ -10615,6 +10942,8 @@ public final class Vector {
       }
       /**
        * <code>string owner = 2;</code>
+       * @param value The owner to set.
+       * @return This builder for chaining.
        */
       public Builder setOwner(
           java.lang.String value) {
@@ -10628,6 +10957,7 @@ public final class Vector {
       }
       /**
        * <code>string owner = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOwner() {
         
@@ -10637,6 +10967,8 @@ public final class Vector {
       }
       /**
        * <code>string owner = 2;</code>
+       * @param value The bytes for owner to set.
+       * @return This builder for chaining.
        */
       public Builder setOwnerBytes(
           com.google.protobuf.ByteString value) {
@@ -10655,12 +10987,14 @@ public final class Vector {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 3;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 3;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -10774,7 +11108,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return The lengthUnits.
        */
+      @java.lang.Override
       public int getLengthUnits() {
         return lengthUnits_;
       }
@@ -10784,6 +11120,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @param value The lengthUnits to set.
+       * @return This builder for chaining.
        */
       public Builder setLengthUnits(int value) {
         
@@ -10797,6 +11135,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint32 length_units = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearLengthUnits() {
         
@@ -11557,7 +11896,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Record64(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -11583,30 +11933,36 @@ public final class Vector {
 
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
     java.lang.String getName();
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
     com.google.protobuf.ByteString
         getNameBytes();
 
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
     int getComponents();
 
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
     boolean getInterleaved();
 
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
     boolean hasRevision();
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
     Messages.Vector.Revision getRevision();
     /**
@@ -11620,26 +11976,31 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
     long getOffset();
 
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
     java.util.List<java.lang.Integer> getValuesList();
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     int getValuesCount();
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     int getValues(int index);
   }
   /**
    * Protobuf type {@code Messages.UIndices}
    */
-  public  static final class UIndices extends
+  public static final class UIndices extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.UIndices)
       UIndicesOrBuilder {
@@ -11665,102 +12026,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private UIndices(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              name_ = s;
-              break;
-            }
-            case 16: {
-
-              components_ = input.readUInt32();
-              break;
-            }
-            case 24: {
-
-              interleaved_ = input.readBool();
-              break;
-            }
-            case 34: {
-              Messages.Vector.Revision.Builder subBuilder = null;
-              if (revision_ != null) {
-                subBuilder = revision_.toBuilder();
-              }
-              revision_ = input.readMessage(Messages.Vector.Revision.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(revision_);
-                revision_ = subBuilder.buildPartial();
-              }
-
-              break;
-            }
-            case 72: {
-
-              offset_ = input.readUInt64();
-              break;
-            }
-            case 80: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                values_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              values_.addInt(input.readUInt32());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                values_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                values_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          values_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_UIndices_descriptor;
@@ -11778,7 +12043,9 @@ public final class Vector {
     private volatile java.lang.Object name_;
     /**
      * <code>string name = 1;</code>
+     * @return The name.
      */
+    @java.lang.Override
     public java.lang.String getName() {
       java.lang.Object ref = name_;
       if (ref instanceof java.lang.String) {
@@ -11793,7 +12060,9 @@ public final class Vector {
     }
     /**
      * <code>string name = 1;</code>
+     * @return The bytes for name.
      */
+    @java.lang.Override
     public com.google.protobuf.ByteString
         getNameBytes() {
       java.lang.Object ref = name_;
@@ -11812,7 +12081,9 @@ public final class Vector {
     private int components_;
     /**
      * <code>uint32 components = 2;</code>
+     * @return The components.
      */
+    @java.lang.Override
     public int getComponents() {
       return components_;
     }
@@ -11821,7 +12092,9 @@ public final class Vector {
     private boolean interleaved_;
     /**
      * <code>bool interleaved = 3;</code>
+     * @return The interleaved.
      */
+    @java.lang.Override
     public boolean getInterleaved() {
       return interleaved_;
     }
@@ -11830,19 +12103,24 @@ public final class Vector {
     private Messages.Vector.Revision revision_;
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return Whether the revision field is set.
      */
+    @java.lang.Override
     public boolean hasRevision() {
       return revision_ != null;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
+     * @return The revision.
      */
+    @java.lang.Override
     public Messages.Vector.Revision getRevision() {
       return revision_ == null ? Messages.Vector.Revision.getDefaultInstance() : revision_;
     }
     /**
      * <code>.Messages.Revision revision = 4;</code>
      */
+    @java.lang.Override
     public Messages.Vector.RevisionOrBuilder getRevisionOrBuilder() {
       return getRevision();
     }
@@ -11855,7 +12133,9 @@ public final class Vector {
      * </pre>
      *
      * <code>uint64 offset = 9;</code>
+     * @return The offset.
      */
+    @java.lang.Override
     public long getOffset() {
       return offset_;
     }
@@ -11864,19 +12144,24 @@ public final class Vector {
     private com.google.protobuf.Internal.IntList values_;
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @return A list containing the values.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getValuesList() {
       return values_;
     }
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @return The count of values.
      */
     public int getValuesCount() {
       return values_.size();
     }
     /**
      * <code>repeated uint32 values = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The values at the given index.
      */
     public int getValues(int index) {
       return values_.getInt(index);
@@ -11898,7 +12183,7 @@ public final class Vector {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
       }
       if (components_ != 0) {
@@ -11920,7 +12205,7 @@ public final class Vector {
       for (int i = 0; i < values_.size(); i++) {
         output.writeUInt32NoTag(values_.getInt(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -11929,7 +12214,7 @@ public final class Vector {
       if (size != -1) return size;
 
       size = 0;
-      if (!getNameBytes().isEmpty()) {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
       }
       if (components_ != 0) {
@@ -11962,7 +12247,7 @@ public final class Vector {
         }
         valuesMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -11992,7 +12277,7 @@ public final class Vector {
           != other.getOffset()) return false;
       if (!getValuesList()
           .equals(other.getValuesList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -12021,7 +12306,7 @@ public final class Vector {
         hash = (37 * hash) + VALUES_FIELD_NUMBER;
         hash = (53 * hash) + getValuesList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -12138,18 +12423,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.UIndices.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -12285,7 +12565,7 @@ public final class Vector {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -12300,17 +12580,73 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.UIndices parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+
+                break;
+              } // case 10
+              case 16: {
+                components_ = input.readUInt32();
+
+                break;
+              } // case 16
+              case 24: {
+                interleaved_ = input.readBool();
+
+                break;
+              } // case 24
+              case 34: {
+                input.readMessage(
+                    getRevisionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+
+                break;
+              } // case 34
+              case 72: {
+                offset_ = input.readUInt64();
+
+                break;
+              } // case 72
+              case 80: {
+                int v = input.readUInt32();
+                ensureValuesIsMutable();
+                values_.addInt(v);
+                break;
+              } // case 80
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureValuesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  values_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.UIndices) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -12318,6 +12654,7 @@ public final class Vector {
       private java.lang.Object name_ = "";
       /**
        * <code>string name = 1;</code>
+       * @return The name.
        */
       public java.lang.String getName() {
         java.lang.Object ref = name_;
@@ -12333,6 +12670,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return The bytes for name.
        */
       public com.google.protobuf.ByteString
           getNameBytes() {
@@ -12349,6 +12687,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
        */
       public Builder setName(
           java.lang.String value) {
@@ -12362,6 +12702,7 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearName() {
         
@@ -12371,6 +12712,8 @@ public final class Vector {
       }
       /**
        * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
        */
       public Builder setNameBytes(
           com.google.protobuf.ByteString value) {
@@ -12387,12 +12730,16 @@ public final class Vector {
       private int components_ ;
       /**
        * <code>uint32 components = 2;</code>
+       * @return The components.
        */
+      @java.lang.Override
       public int getComponents() {
         return components_;
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @param value The components to set.
+       * @return This builder for chaining.
        */
       public Builder setComponents(int value) {
         
@@ -12402,6 +12749,7 @@ public final class Vector {
       }
       /**
        * <code>uint32 components = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearComponents() {
         
@@ -12413,12 +12761,16 @@ public final class Vector {
       private boolean interleaved_ ;
       /**
        * <code>bool interleaved = 3;</code>
+       * @return The interleaved.
        */
+      @java.lang.Override
       public boolean getInterleaved() {
         return interleaved_;
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @param value The interleaved to set.
+       * @return This builder for chaining.
        */
       public Builder setInterleaved(boolean value) {
         
@@ -12428,6 +12780,7 @@ public final class Vector {
       }
       /**
        * <code>bool interleaved = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearInterleaved() {
         
@@ -12441,12 +12794,14 @@ public final class Vector {
           Messages.Vector.Revision, Messages.Vector.Revision.Builder, Messages.Vector.RevisionOrBuilder> revisionBuilder_;
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return Whether the revision field is set.
        */
       public boolean hasRevision() {
         return revisionBuilder_ != null || revision_ != null;
       }
       /**
        * <code>.Messages.Revision revision = 4;</code>
+       * @return The revision.
        */
       public Messages.Vector.Revision getRevision() {
         if (revisionBuilder_ == null) {
@@ -12560,7 +12915,9 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return The offset.
        */
+      @java.lang.Override
       public long getOffset() {
         return offset_;
       }
@@ -12570,6 +12927,8 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
        */
       public Builder setOffset(long value) {
         
@@ -12583,6 +12942,7 @@ public final class Vector {
        * </pre>
        *
        * <code>uint64 offset = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearOffset() {
         
@@ -12600,6 +12960,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @return A list containing the values.
        */
       public java.util.List<java.lang.Integer>
           getValuesList() {
@@ -12608,18 +12969,24 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @return The count of values.
        */
       public int getValuesCount() {
         return values_.size();
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The values at the given index.
        */
       public int getValues(int index) {
         return values_.getInt(index);
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The values to set.
+       * @return This builder for chaining.
        */
       public Builder setValues(
           int index, int value) {
@@ -12630,6 +12997,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @param value The values to add.
+       * @return This builder for chaining.
        */
       public Builder addValues(int value) {
         ensureValuesIsMutable();
@@ -12639,6 +13008,8 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @param values The values to add.
+       * @return This builder for chaining.
        */
       public Builder addAllValues(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -12650,6 +13021,7 @@ public final class Vector {
       }
       /**
        * <code>repeated uint32 values = 10 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearValues() {
         values_ = emptyIntList();
@@ -12690,7 +13062,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new UIndices(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
@@ -12720,6 +13103,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @return A list containing the elementIndices.
      */
     java.util.List<java.lang.Integer> getElementIndicesList();
     /**
@@ -12728,6 +13112,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @return The count of elementIndices.
      */
     int getElementIndicesCount();
     /**
@@ -12736,6 +13121,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementIndices at the given index.
      */
     int getElementIndices(int index);
 
@@ -12745,6 +13132,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @return A list containing the elementTypes.
      */
     java.util.List<java.lang.Integer> getElementTypesList();
     /**
@@ -12753,6 +13141,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @return The count of elementTypes.
      */
     int getElementTypesCount();
     /**
@@ -12761,6 +13150,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementTypes at the given index.
      */
     int getElementTypes(int index);
 
@@ -12770,6 +13161,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @return A list containing the elementIds.
      */
     java.util.List<java.lang.Integer> getElementIdsList();
     /**
@@ -12778,6 +13170,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @return The count of elementIds.
      */
     int getElementIdsCount();
     /**
@@ -12786,6 +13179,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementIds at the given index.
      */
     int getElementIds(int index);
 
@@ -12795,6 +13190,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @return A list containing the nodeIndices.
      */
     java.util.List<java.lang.Integer> getNodeIndicesList();
     /**
@@ -12803,6 +13199,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @return The count of nodeIndices.
      */
     int getNodeIndicesCount();
     /**
@@ -12811,6 +13208,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The nodeIndices at the given index.
      */
     int getNodeIndices(int index);
 
@@ -12820,6 +13219,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @return A list containing the elementCenters.
      */
     java.util.List<java.lang.Double> getElementCentersList();
     /**
@@ -12828,6 +13228,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @return The count of elementCenters.
      */
     int getElementCentersCount();
     /**
@@ -12836,6 +13237,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementCenters at the given index.
      */
     double getElementCenters(int index);
 
@@ -12845,6 +13248,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @return A list containing the elementMeasures.
      */
     java.util.List<java.lang.Double> getElementMeasuresList();
     /**
@@ -12853,6 +13257,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @return The count of elementMeasures.
      */
     int getElementMeasuresCount();
     /**
@@ -12861,13 +13266,15 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementMeasures at the given index.
      */
     double getElementMeasures(int index);
   }
   /**
    * Protobuf type {@code Messages.Elements}
    */
-  public  static final class Elements extends
+  public static final class Elements extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:Messages.Elements)
       ElementsOrBuilder {
@@ -12897,188 +13304,6 @@ public final class Vector {
     getUnknownFields() {
       return this.unknownFields;
     }
-    private Elements(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 8: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                elementIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              elementIndices_.addInt(input.readUInt32());
-              break;
-            }
-            case 10: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) != 0) && input.getBytesUntilLimit() > 0) {
-                elementIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementIndices_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 16: {
-              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
-                elementTypes_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              elementTypes_.addInt(input.readUInt32());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
-                elementTypes_ = newIntList();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementTypes_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 24: {
-              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
-                elementIds_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              elementIds_.addInt(input.readInt32());
-              break;
-            }
-            case 26: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000004) != 0) && input.getBytesUntilLimit() > 0) {
-                elementIds_ = newIntList();
-                mutable_bitField0_ |= 0x00000004;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementIds_.addInt(input.readInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 32: {
-              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
-                nodeIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              nodeIndices_.addInt(input.readUInt32());
-              break;
-            }
-            case 34: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000008) != 0) && input.getBytesUntilLimit() > 0) {
-                nodeIndices_ = newIntList();
-                mutable_bitField0_ |= 0x00000008;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                nodeIndices_.addInt(input.readUInt32());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 81: {
-              if (!((mutable_bitField0_ & 0x00000010) != 0)) {
-                elementCenters_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              elementCenters_.addDouble(input.readDouble());
-              break;
-            }
-            case 82: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000010) != 0) && input.getBytesUntilLimit() > 0) {
-                elementCenters_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000010;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementCenters_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            case 89: {
-              if (!((mutable_bitField0_ & 0x00000020) != 0)) {
-                elementMeasures_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              elementMeasures_.addDouble(input.readDouble());
-              break;
-            }
-            case 90: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000020) != 0) && input.getBytesUntilLimit() > 0) {
-                elementMeasures_ = newDoubleList();
-                mutable_bitField0_ |= 0x00000020;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                elementMeasures_.addDouble(input.readDouble());
-              }
-              input.popLimit(limit);
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) != 0)) {
-          elementIndices_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000002) != 0)) {
-          elementTypes_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000004) != 0)) {
-          elementIds_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000008) != 0)) {
-          nodeIndices_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000010) != 0)) {
-          elementCenters_.makeImmutable(); // C
-        }
-        if (((mutable_bitField0_ & 0x00000020) != 0)) {
-          elementMeasures_.makeImmutable(); // C
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
       return Messages.Vector.internal_static_Messages_Elements_descriptor;
@@ -13100,7 +13325,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @return A list containing the elementIndices.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getElementIndicesList() {
       return elementIndices_;
@@ -13111,6 +13338,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @return The count of elementIndices.
      */
     public int getElementIndicesCount() {
       return elementIndices_.size();
@@ -13121,6 +13349,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementIndices at the given index.
      */
     public int getElementIndices(int index) {
       return elementIndices_.getInt(index);
@@ -13135,7 +13365,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @return A list containing the elementTypes.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getElementTypesList() {
       return elementTypes_;
@@ -13146,6 +13378,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @return The count of elementTypes.
      */
     public int getElementTypesCount() {
       return elementTypes_.size();
@@ -13156,6 +13389,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 element_types = 2 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementTypes at the given index.
      */
     public int getElementTypes(int index) {
       return elementTypes_.getInt(index);
@@ -13170,7 +13405,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @return A list containing the elementIds.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getElementIdsList() {
       return elementIds_;
@@ -13181,6 +13418,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @return The count of elementIds.
      */
     public int getElementIdsCount() {
       return elementIds_.size();
@@ -13191,6 +13429,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated int32 element_ids = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementIds at the given index.
      */
     public int getElementIds(int index) {
       return elementIds_.getInt(index);
@@ -13205,7 +13445,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @return A list containing the nodeIndices.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Integer>
         getNodeIndicesList() {
       return nodeIndices_;
@@ -13216,6 +13458,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @return The count of nodeIndices.
      */
     public int getNodeIndicesCount() {
       return nodeIndices_.size();
@@ -13226,6 +13469,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The nodeIndices at the given index.
      */
     public int getNodeIndices(int index) {
       return nodeIndices_.getInt(index);
@@ -13240,7 +13485,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @return A list containing the elementCenters.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getElementCentersList() {
       return elementCenters_;
@@ -13251,6 +13498,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @return The count of elementCenters.
      */
     public int getElementCentersCount() {
       return elementCenters_.size();
@@ -13261,6 +13509,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_centers = 10 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementCenters at the given index.
      */
     public double getElementCenters(int index) {
       return elementCenters_.getDouble(index);
@@ -13275,7 +13525,9 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @return A list containing the elementMeasures.
      */
+    @java.lang.Override
     public java.util.List<java.lang.Double>
         getElementMeasuresList() {
       return elementMeasures_;
@@ -13286,6 +13538,7 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @return The count of elementMeasures.
      */
     public int getElementMeasuresCount() {
       return elementMeasures_.size();
@@ -13296,6 +13549,8 @@ public final class Vector {
      * </pre>
      *
      * <code>repeated double element_measures = 11 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The elementMeasures at the given index.
      */
     public double getElementMeasures(int index) {
       return elementMeasures_.getDouble(index);
@@ -13359,7 +13614,7 @@ public final class Vector {
       for (int i = 0; i < elementMeasures_.size(); i++) {
         output.writeDoubleNoTag(elementMeasures_.getDouble(i));
       }
-      unknownFields.writeTo(output);
+      getUnknownFields().writeTo(output);
     }
 
     @java.lang.Override
@@ -13446,7 +13701,7 @@ public final class Vector {
         }
         elementMeasuresMemoizedSerializedSize = dataSize;
       }
-      size += unknownFields.getSerializedSize();
+      size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -13473,7 +13728,7 @@ public final class Vector {
           .equals(other.getElementCentersList())) return false;
       if (!getElementMeasuresList()
           .equals(other.getElementMeasuresList())) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
 
@@ -13508,7 +13763,7 @@ public final class Vector {
         hash = (37 * hash) + ELEMENT_MEASURES_FIELD_NUMBER;
         hash = (53 * hash) + getElementMeasuresList().hashCode();
       }
-      hash = (29 * hash) + unknownFields.hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -13625,18 +13880,13 @@ public final class Vector {
 
       // Construct using Messages.Vector.Elements.newBuilder()
       private Builder() {
-        maybeForceBuilderInitialization();
+
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
+
       }
       @java.lang.Override
       public Builder clear() {
@@ -13818,7 +14068,7 @@ public final class Vector {
           }
           onChanged();
         }
-        this.mergeUnknownFields(other.unknownFields);
+        this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
       }
@@ -13833,17 +14083,126 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        Messages.Vector.Elements parsedMessage = null;
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
         try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                int v = input.readUInt32();
+                ensureElementIndicesIsMutable();
+                elementIndices_.addInt(v);
+                break;
+              } // case 8
+              case 10: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementIndicesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementIndices_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 10
+              case 16: {
+                int v = input.readUInt32();
+                ensureElementTypesIsMutable();
+                elementTypes_.addInt(v);
+                break;
+              } // case 16
+              case 18: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementTypesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementTypes_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 18
+              case 24: {
+                int v = input.readInt32();
+                ensureElementIdsIsMutable();
+                elementIds_.addInt(v);
+                break;
+              } // case 24
+              case 26: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementIdsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementIds_.addInt(input.readInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 26
+              case 32: {
+                int v = input.readUInt32();
+                ensureNodeIndicesIsMutable();
+                nodeIndices_.addInt(v);
+                break;
+              } // case 32
+              case 34: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureNodeIndicesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  nodeIndices_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 34
+              case 81: {
+                double v = input.readDouble();
+                ensureElementCentersIsMutable();
+                elementCenters_.addDouble(v);
+                break;
+              } // case 81
+              case 82: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementCentersIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementCenters_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 82
+              case 89: {
+                double v = input.readDouble();
+                ensureElementMeasuresIsMutable();
+                elementMeasures_.addDouble(v);
+                break;
+              } // case 89
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureElementMeasuresIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  elementMeasures_.addDouble(input.readDouble());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (Messages.Vector.Elements) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
+          onChanged();
+        } // finally
         return this;
       }
       private int bitField0_;
@@ -13861,6 +14220,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @return A list containing the elementIndices.
        */
       public java.util.List<java.lang.Integer>
           getElementIndicesList() {
@@ -13873,6 +14233,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @return The count of elementIndices.
        */
       public int getElementIndicesCount() {
         return elementIndices_.size();
@@ -13883,6 +14244,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The elementIndices at the given index.
        */
       public int getElementIndices(int index) {
         return elementIndices_.getInt(index);
@@ -13893,6 +14256,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The elementIndices to set.
+       * @return This builder for chaining.
        */
       public Builder setElementIndices(
           int index, int value) {
@@ -13907,6 +14273,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @param value The elementIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addElementIndices(int value) {
         ensureElementIndicesIsMutable();
@@ -13920,6 +14288,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @param values The elementIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementIndices(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -13935,6 +14305,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_indices = 1 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementIndices() {
         elementIndices_ = emptyIntList();
@@ -13956,6 +14327,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @return A list containing the elementTypes.
        */
       public java.util.List<java.lang.Integer>
           getElementTypesList() {
@@ -13968,6 +14340,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @return The count of elementTypes.
        */
       public int getElementTypesCount() {
         return elementTypes_.size();
@@ -13978,6 +14351,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The elementTypes at the given index.
        */
       public int getElementTypes(int index) {
         return elementTypes_.getInt(index);
@@ -13988,6 +14363,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The elementTypes to set.
+       * @return This builder for chaining.
        */
       public Builder setElementTypes(
           int index, int value) {
@@ -14002,6 +14380,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @param value The elementTypes to add.
+       * @return This builder for chaining.
        */
       public Builder addElementTypes(int value) {
         ensureElementTypesIsMutable();
@@ -14015,6 +14395,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @param values The elementTypes to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementTypes(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -14030,6 +14412,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 element_types = 2 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementTypes() {
         elementTypes_ = emptyIntList();
@@ -14051,6 +14434,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @return A list containing the elementIds.
        */
       public java.util.List<java.lang.Integer>
           getElementIdsList() {
@@ -14063,6 +14447,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @return The count of elementIds.
        */
       public int getElementIdsCount() {
         return elementIds_.size();
@@ -14073,6 +14458,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The elementIds at the given index.
        */
       public int getElementIds(int index) {
         return elementIds_.getInt(index);
@@ -14083,6 +14470,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The elementIds to set.
+       * @return This builder for chaining.
        */
       public Builder setElementIds(
           int index, int value) {
@@ -14097,6 +14487,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @param value The elementIds to add.
+       * @return This builder for chaining.
        */
       public Builder addElementIds(int value) {
         ensureElementIdsIsMutable();
@@ -14110,6 +14502,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @param values The elementIds to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementIds(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -14125,6 +14519,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated int32 element_ids = 3 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementIds() {
         elementIds_ = emptyIntList();
@@ -14146,6 +14541,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @return A list containing the nodeIndices.
        */
       public java.util.List<java.lang.Integer>
           getNodeIndicesList() {
@@ -14158,6 +14554,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @return The count of nodeIndices.
        */
       public int getNodeIndicesCount() {
         return nodeIndices_.size();
@@ -14168,6 +14565,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The nodeIndices at the given index.
        */
       public int getNodeIndices(int index) {
         return nodeIndices_.getInt(index);
@@ -14178,6 +14577,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The nodeIndices to set.
+       * @return This builder for chaining.
        */
       public Builder setNodeIndices(
           int index, int value) {
@@ -14192,6 +14594,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @param value The nodeIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addNodeIndices(int value) {
         ensureNodeIndicesIsMutable();
@@ -14205,6 +14609,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @param values The nodeIndices to add.
+       * @return This builder for chaining.
        */
       public Builder addAllNodeIndices(
           java.lang.Iterable<? extends java.lang.Integer> values) {
@@ -14220,6 +14626,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated uint32 node_indices = 4 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearNodeIndices() {
         nodeIndices_ = emptyIntList();
@@ -14241,6 +14648,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @return A list containing the elementCenters.
        */
       public java.util.List<java.lang.Double>
           getElementCentersList() {
@@ -14253,6 +14661,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @return The count of elementCenters.
        */
       public int getElementCentersCount() {
         return elementCenters_.size();
@@ -14263,6 +14672,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The elementCenters at the given index.
        */
       public double getElementCenters(int index) {
         return elementCenters_.getDouble(index);
@@ -14273,6 +14684,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The elementCenters to set.
+       * @return This builder for chaining.
        */
       public Builder setElementCenters(
           int index, double value) {
@@ -14287,6 +14701,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @param value The elementCenters to add.
+       * @return This builder for chaining.
        */
       public Builder addElementCenters(double value) {
         ensureElementCentersIsMutable();
@@ -14300,6 +14716,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @param values The elementCenters to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementCenters(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -14315,6 +14733,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_centers = 10 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementCenters() {
         elementCenters_ = emptyDoubleList();
@@ -14336,6 +14755,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @return A list containing the elementMeasures.
        */
       public java.util.List<java.lang.Double>
           getElementMeasuresList() {
@@ -14348,6 +14768,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @return The count of elementMeasures.
        */
       public int getElementMeasuresCount() {
         return elementMeasures_.size();
@@ -14358,6 +14779,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The elementMeasures at the given index.
        */
       public double getElementMeasures(int index) {
         return elementMeasures_.getDouble(index);
@@ -14368,6 +14791,9 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The elementMeasures to set.
+       * @return This builder for chaining.
        */
       public Builder setElementMeasures(
           int index, double value) {
@@ -14382,6 +14808,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @param value The elementMeasures to add.
+       * @return This builder for chaining.
        */
       public Builder addElementMeasures(double value) {
         ensureElementMeasuresIsMutable();
@@ -14395,6 +14823,8 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @param values The elementMeasures to add.
+       * @return This builder for chaining.
        */
       public Builder addAllElementMeasures(
           java.lang.Iterable<? extends java.lang.Double> values) {
@@ -14410,6 +14840,7 @@ public final class Vector {
        * </pre>
        *
        * <code>repeated double element_measures = 11 [packed = true];</code>
+       * @return This builder for chaining.
        */
       public Builder clearElementMeasures() {
         elementMeasures_ = emptyDoubleList();
@@ -14450,7 +14881,18 @@ public final class Vector {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new Elements(input, extensionRegistry);
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
       }
     };
 
