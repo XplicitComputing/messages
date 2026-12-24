@@ -151,7 +151,7 @@ Serialized data can then be transmitted over file-and-wire to another computer s
 ```
 std::ifstream infile(path); // create an input file stream
 Messages::Vector64 msg; // create an empty message container
-msg.ParseFromIStream(&infile); // de-serialize binary file to fill message
+msg.ParseFromIstream(&infile); // de-serialize binary file to fill message
 infile.close(); // finish the file and release resource
 ```
 
