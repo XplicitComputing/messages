@@ -155,9 +155,9 @@ msg.ParseFromIstream(&infile); // de-serialize binary file to fill message
 infile.close(); // finish the file and release resource
 ```
 
-### 1.5. editor apps (for convenience)
+### 1.5. app ecosystem
 
-Bundled LLM-generated XC-file editors demonstrate compatible app generation leveraging the open schema. These editors can be a useful tools for viewing and editing XCS, XCG, XCO, and XCM files, but they barely touches the possibilities of human interaction and machine automation. We are starting to explore the possibilities; we encourage everyone to play around; you will likely discover something new everyone can do!
+The few bundled LLM-generated apps demonstrate the ease of leveraging the XC schema. These apps are just a few tools for XC files and they barely explore the possibilities of human interaction and machine automation given a well-defined schema. AHI Hyperspace (app hypervisor) makes launching these apps even easier; we encourage everyone to play around -- you'll likely discover something new!
 
 Python apps require the Protobuf plug installed:
 ```
