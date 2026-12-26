@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- index.html — minesweeper3d client (M3 + UI completion). Classic scripts only: runs from file:// or any static host.
+     Conventions: fold/unfold x-fastest, state as Element::Id int16 bands (game.js == grid_core.py). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>minefield3d — XC conventions demo</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d12; color: #cfd6e4;
+               font: 13px/1.5 "SF Mono", Consolas, monospace; }
+  #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .panel { position: absolute; top: 12px; left: 12px; padding: 10px 14px; border-radius: 8px;
+           background: rgba(13,16,24,0.82); border: 1px solid #2a3040; max-width: 380px; }
+  .panel h1 { font-size: 14px; margin: 0 0 6px; color: #e8edf7; letter-spacing: 0.5px; }
+  #status { white-space: pre-wrap; color: #9fb0cc; min-height: 2.6em; }
+  .row { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button, select { background: #1b2130; color: #cfd6e4; border: 1px solid #39415a; border-radius: 5px;
+                   padding: 3px 10px; font: inherit; cursor: pointer; }
+  button:hover { background: #263048; }
+  button.active { background: #7a2c1e; border-color: #b0503a; color: #ffd9cc; }   /* flag mode on */
+  button:disabled { opacity: 0.4; cursor: default; }
+  input[type=range] { width: 130px; accent-color: #6f86ff; }
+  .help { position: absolute; bottom: 10px; left: 12px; color: #5d6a84; max-width: 700px; }
+  #banner { position: absolute; top: 38%; width: 100%; text-align: center; font-size: 24px;
+            display: none; text-shadow: 0 2px 12px #000; pointer-events: none; letter-spacing: 1px; }
+  kbd { background:#1b2130; border:1px solid #39415a; border-radius:3px; padding:0 5px; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div class="panel">
+  <h1>minefield3d <span style="color:#5d6a84">· id-field ray-marcher</span></h1>
+  <div id="status">booting…</div>
+  <div id="diag" style="color:#5d6a84;font-size:11px;margin-top:2px"></div>
+  <div class="row"><span id="clock" style="color:#7f8db0">--:--</span></div>
+  <div class="row">
+    <button id="newGame">New game (R)</button>
+    <select id="boardSize" title="cells per axis">
+      <option value="6">6³</option>
+      <option value="8" selected>8³</option>
+      <option value="10">10³</option>
+      <option value="12">12³</option>
+    </select>
+  </div>
+  <div class="row">
+    <button id="flagMode">Flag mode: off (F)</button>
+    <button id="revealBoard" disabled title="after game over: open all safe cells to inspect mines">Reveal board</button>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="clipOn"> slice</label>
+    <input type="range" id="clipZ" min="0" max="8" value="8" step="1" title="keep layers p.z ≤ val·h">
+  </div>
+</div>
+
+<div id="banner"></div>
+
+<div class="help">
+  drag&nbsp;orbit · wheel&nbsp;zoom · <kbd>click</kbd>&nbsp;reveal · <kbd>right-click</kbd>/<kbd>shift+click</kbd>/<kbd>F</kbd>&nbsp;flag ·
+  <kbd>R</kbd>&nbsp;new game · <kbd>PgUp</kbd>/<kbd>PgDn</kbd>&nbsp;step slice layers.<br>
+  state = Element::Id bands: 0 hidden · k+1 open(count k) · 1000 flag · 1001/1002 mine/crater —
+  digits render on cavity walls adjacent to opened cells. <code>?demo=1</code> loads the Python-exported
+  snapshot (read-only); <code>?diag=1</code> adds a GL diagnostics line + center-pixel probe.
+</div>
+
+<script src="game.js"></script>      <!-- logic core: conventions + gameplay + DDA pick (node-tested) -->
+<script src="renderer.js"></script>  <!-- WebGL2 ray-marcher: R16UI id texture, boundary-clamped stepping -->
+<script src="app.js"></script>       <!-- UI wiring: camera, picking, flag mode, slice controls, status -->
+</body>
+</html>

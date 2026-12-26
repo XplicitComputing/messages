@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<!-- xc-world editor -- interactive planet workshop over XC-Messages implicit shapes.
+
+     Data model: the nested Messages::Shape tree (as a plain JS object in proto shape) is
+     the source of truth; every edit mutates it and re-flattens through XCWSDF.flattenTopology,
+     then re-uploads the RGBA32F program texture -- no shader recompiles, live preview.
+
+     Exports write real interchange assets: .xcg via the hand-rolled wire codec (parity-
+     tested against google.protobuf), .xcs as System JSON (house rule: JSON for System only),
+     and .xco Vector64 fields with size_hint always populated (HANDOFF Issue B discipline).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xc-world editor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #cfd6e4;
+               font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #wrap { display: flex; height: 100%; }
+  #side { width: 340px; min-width: 340px; overflow-y: auto; border-right: 1px solid #232a36;
+          padding: 10px 12px; box-sizing: border-box; }
+  #main { flex: 1; display: flex; flex-direction: column; }
+  #view { flex: 1; width: 100%; display: block; cursor: grab; touch-action: none; }
+  footer { padding: 5px 12px; border-top: 1px solid #232a36; color: #7d8aa0;
+           display: flex; gap: 16px; }
+  h2 { font-size: 12px; margin: 14px 0 6px; color: #e8edf6; text-transform: uppercase;
+       letter-spacing: 0.08em; border-bottom: 1px solid #232a36; padding-bottom: 3px; }
+  h2:first-child { margin-top: 0; }
+  label.row { display: flex; justify-content: space-between; align-items: center;
+              gap: 8px; margin: 3px 0; }
+  label.row > span { color: #93a1b8; }
+  input[type=number], input[type=text], select {
+      background: #151b26; color: #cfd6e4; border: 1px solid #2a3444; border-radius: 4px;
+      padding: 2px 6px; font: inherit; width: 96px; }
+  input[type=range] { width: 130px; }
+  button { background: #1b2534; color: #cfd6e4; border: 1px solid #2a3444; border-radius: 4px;
+           padding: 4px 10px; font: inherit; cursor: pointer; }
+  button:hover { background: #243147; }
+  button.warn { border-color: #5a3038; color: #e6a0aa; }
+  #featlist { max-height: 220px; overflow-y: auto; border: 1px solid #232a36; border-radius: 4px;
+              margin: 4px 0; }
+  .frow { padding: 2px 8px; cursor: pointer; white-space: nowrap; }
+  .frow:hover { background: #16202e; }
+  .frow.sel { background: #1d3a5c; color: #dbe7ff; }
+  .hint { color: #66738a; margin: 4px 0; }
+  #err { color: #e6a0aa; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="side">
+    <h2>World generator</h2>
+    <label class="row"><span>seed</span><input type="text" id="g_seed" value="editor-demo"></label>
+    <label class="row"><span>continents</span><input type="number" id="g_cont" min="0" max="12" value="4"></label>
+    <label class="row"><span>mountain chains</span><input type="number" id="g_mnt" min="0" max="16" value="5"></label>
+    <label class="row"><span>craters</span><input type="number" id="g_crater" min="0" max="24" value="6"></label>
+    <label class="row"><span>canyons</span><input type="number" id="g_canyon" min="0" max="12" value="3"></label>
+    <label class="row"><span>boulders</span><input type="number" id="g_bld" min="0" max="48" value="12"></label>
+    <label class="row"><span>relief (frac of R)</span><input type="range" id="g_relief"
+         min="0.005" max="0.12" step="0.005" value="0.035">
+         <b id="g_relief_v">0.035</b></label>
+    <button id="btn_gen">Generate world</button>
+    <span class="hint">deterministic: same seed+params rebuild byte-identically in Python too</span>
+
+    <h2>View</h2>
+    <label class="row"><span>march steps</span><input type="range" id="v_steps"
+         min="48" max="320" step="8" value="160"></label>
+    <label class="row"><span>sun azimuth</span><input type="range" id="v_sunaz"
+         min="-3.14" max="3.14" step="0.05" value="0.9"></label>
+    <label class="row"><span>water</span><input type="checkbox" id="v_water" checked></label>
+
+    <h2>Shape tree</h2>
+    <div id="featlist"></div>
+    <div id="inspector"></div>
+    <button id="btn_add_sphere">+ sphere leaf</button>
+    <button id="btn_del" class="warn">delete selected</button>
+
+    <h2>Assets</h2>
+    <label class="row"><span>load .xcg</span><input type="file" id="in_xcg" accept=".xcg"></label>
+    <label class="row"><span>sample dirs (.xco)</span><input type="number" id="e_dirs"
+         min="256" max="65536" step="256" value="8192"></label>
+    <button id="btn_xcg">export .xcg</button>
+    <button id="btn_xcs">export .xcs</button><br><br>
+    <button id="btn_sr">export SurfaceRadius.xco</button><br>
+    <button id="btn_biome">export Biome.xco</button>
+    <div id="err"></div>
+  </div>
+  <div id="main">
+    <canvas id="view"></canvas>
+    <footer>
+      <span id="status">booting…</span>
+      <span style="flex:1"></span>
+      <span id="fps"></span>
+    </footer>
+  </div>
+</div>
+
+<script src="shader.js"></script>
+<script src="xcw_sdf.js"></script>
+<script src="xcw_proto.js"></script>
+<script src="xcw_gen.js"></script>
+<script src="xcw_view.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const OP_NAMES = { 60: "SPHERE2", 65: "CAPSULE4", 70: "ELLIPSOID3", 95: "TORUS3",
+                     50: "CUBOID2", 28: "PLANE3", 160: "UNION", 161: "SMOOTH_UNION",
+                     162: "SUBTRACT", 164: "DIFFERENCE", 166: "INTERSECT", 170: "XOR" };
+
+  const state = {
+    topo: null, prog: null, refs: [], sel: -1,
+    seaR: 6371000.0, seed: "editor-demo"
+  };
+  let view = null;
+
+  function err(msg) { $("err").textContent = msg ? String(msg) : ""; }
+
+  // ---- tree plumbing ---------------------------------------------------------
+  // post-order walk mirroring XCWSDF.flattenTopology, recording the nested Shape ref of
+  // every program node so inspector edits mutate the source-of-truth tree in place.
+  function collectRefs(shape, refs) {
+    const kids = (shape.dependencies || []).map(d => collectRefs(d, refs));
+    const idx = refs.length;
+    refs.push({ shape: shape, deps: kids });
+    return idx;
+  }
+
+  function rebuild() {
+    state.prog = XCWSDF.flattenTopology(state.topo);
+    state.refs = [];
+    collectRefs(state.topo.implicit_shape, state.refs);
+    if (state.sel >= state.prog.nodes.length) state.sel = -1;
+    view.upload(state.prog, state.seaR);
+    renderList();
+    renderInspector();
+    $("status").textContent = state.prog.nodes.length + " nodes · sea radius "
+                            + (state.seaR / 1e3).toFixed(0) + " km · seed " + state.seed;
+  }
+
+  function baseSeaRadius(prog) {
+    let best = 0;
+    for (const nd of prog.nodes) {
+      if (!nd.deps.length && nd.op === 60 &&
+          Math.hypot(nd.center[0], nd.center[1], nd.center[2]) < 1e-6 * Math.max(1, nd.value)) {
+        best = Math.max(best, nd.value);
+      }
+    }
+    return best;
+  }
+
+  function renderList() {
+    const el = $("featlist");
+    el.textContent = "";
+    state.prog.nodes.forEach((nd, i) => {
+      const row = document.createElement("div");
+      row.className = "frow" + (i === state.sel ? " sel" : "");
+      const name = OP_NAMES[nd.op] || (nd.op < 128 ? "op" + nd.op : "OP" + nd.op);
+      const leaf = !nd.deps.length;
+      row.textContent = "#" + i + "  " + name + "  "
+                      + (leaf ? "r/val=" + fmt(nd.value) : "k=" + fmt(nd.value));
+      row.addEventListener("click", () => { state.sel = i; renderList(); renderInspector(); });
+      el.appendChild(row);
+    });
+  }
+
+  function fmt(v) {
+    const a = Math.abs(v);
+    if (a >= 1e6 || (a > 0 && a < 1e-3)) return v.toExponential(3);
+    return Number(v.toFixed(4)).toString();
+  }
+
+  function renderInspector() {
+    const box = $("inspector");
+    box.textContent = "";
+    if (state.sel < 0) { box.innerHTML = '<div class="hint">select a node above</div>'; return; }
+    const nd = state.prog.nodes[state.sel];
+    const ref = state.refs[state.sel].shape;
+    const leaf = !nd.deps.length;
+
+    function numRow(label, get, set) {
+      const lab = document.createElement("label");
+      lab.className = "row";
+      const sp = document.createElement("span"); sp.textContent = label;
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.step = "any"; inp.value = String(get());
+      inp.addEventListener("change", () => {
+        const v = parseFloat(inp.value);
+        if (isFinite(v)) { set(v); rebuild(); }
+      });
+      lab.appendChild(sp); lab.appendChild(inp);
+      box.appendChild(lab);
+    }
+
+    if (leaf) {
+      const selOp = document.createElement("select");
+      for (const [code, name] of Object.entries(OP_NAMES)) {
+        if (+code >= 128) continue;
+        const o = document.createElement("option");
+        o.value = code; o.textContent = name;
+        if (+code === nd.op) o.selected = true;
+        selOp.appendChild(o);
+      }
+      selOp.addEventListener("change", () => { ref.opcode = +selOp.value; rebuild(); });
+      const lab0 = document.createElement("label");
+      lab0.className = "row";
+      const sp0 = document.createElement("span"); sp0.textContent = "primitive";
+      lab0.appendChild(sp0); lab0.appendChild(selOp);
+      box.appendChild(lab0);
+
+      numRow("center x [m]", () => nd.center[0], v => { refCenter(0, v); });
+      numRow("center y [m]", () => nd.center[1], v => { refCenter(1, v); });
+      numRow("center z [m]", () => nd.center[2], v => { refCenter(2, v); });
+      numRow(nd.op === 60 ? "radius [m]" : (nd.op >= 128 ? "k" : "value"),
+             () => nd.value, v => { ref.value = v; });
+      for (let pi = 0; pi < 4; pi++) {
+        numRow("params[" + pi + "]", () => (nd.params || [])[pi] || 0,
+               v => { if (!setParam(pi, v)) err("no ShapeParams arena -- add one via export/import"); });
+      }
+    } else {
+      const name = OP_NAMES[nd.op] || "OP" + nd.op;
+      box.innerHTML = '<div class="hint">operator ' + name
+                    + (nd.deps.length === 2 ? " (deps #" + nd.deps[0] + ", #" + nd.deps[1] + ")"
+                                            : "") + "</div>";
+      numRow("k / value", () => nd.value, v => { ref.value = v; });
+    }
+  }
+
+  function refCenter(axis, meters) {
+    // keep the NODE1 arena row in sync with the flattened center
+    const ei = state.refs[state.sel].shape.element_index | 0;
+    const ec = state.topo.nodes.element_centers;
+    if (ec && ec.length >= 3 * (ei + 1)) { ec[3 * ei + axis] = meters; }
+  }
+  function setParam(pi, v) {
+    // write straight into the ShapeParams arena row indexed by element_index
+    const ei = state.refs[state.sel].shape.element_index | 0;
+    if (!state.topo.data || !state.topo.data.data) return false;
+    const vecs = state.topo.data.data.filter(x => x.name === "ShapeParams");
+    if (!vecs.length) return false;
+    const vec = vecs[0];
+    const comp = vec.components || 8;
+    const off = ei * comp + pi;
+    while (vec.values.length <= off) vec.values.push(0);
+    vec.values[off] = v;
+    if (vec.size_hint && vec.size_hint.length === 2) {
+      vec.size_hint = [Math.floor(vec.values.length / comp), comp];
+    }
+    return true;
+  }
+
+  // ---- add / delete ------------------------------------------------------------
+  function appendNodeRow(center, params8) {
+    const topo = state.topo;
+    if (!topo.nodes.element_types) { topo.nodes.element_types = []; topo.nodes.element_ids = [];
+                                     topo.nodes.element_centers = []; }
+    topo.nodes.element_types.push(1);
+    topo.nodes.element_ids.push(0);
+    topo.nodes.element_centers.push(center[0], center[1], center[2]);
+    if (params8) {
+      if (!topo.data) topo.data = { name: "world_shape_params", length_units: 0, data: [] };
+      let vec = topo.data.data.find(v => v.name === "ShapeParams");
+      if (!vec) { vec = { name: "ShapeParams", components: 8, interleaved: false, units: "",
+                          values: [], size_hint: [] }; topo.data.data.push(vec); }
+      const rows = vec.values.length / (vec.components || 8);
+      while (vec.values.length < (rows + 1) * 8) vec.values.push(0);
+      for (let i = 0; i < 8 && i < params8.length; i++) {
+        vec.values[rows * 8 + i] = params8[i];
+      }
+      vec.size_hint = [vec.values.length / 8, vec.components || 8];
+    } else if (topo.data) {
+      let vec = topo.data.data.find(v => v.name === "ShapeParams");
+      if (vec) { const rows = vec.values.length / 8;
+                 for (let i = 0; i < 8; i++) vec.values.push(0);
+                 vec.size_hint = [rows + 1, 8]; }
+    }
+    return topo.nodes.element_types.length - 1;
+  }
+
+  function addSphere() {
+    const R = state.seaR;
+    let dir = [0.3, 0.5, 0.8];
+    if (state.sel >= 0) {
+      const nd = state.prog.nodes[state.sel];
+      const c = nd.center || [1, 0, 0];
+      const n = Math.hypot(c[0], c[1], c[2]) || 1;
+      dir = [c[0] / n, c[1] / n, c[2] / n];
+    } else {
+      const z = Math.random() * 2 - 1, phi = Math.random() * 2 * Math.PI;
+      const r = Math.sqrt(Math.max(0, 1 - z * z));
+      dir = [r * Math.cos(phi), z, r * Math.sin(phi)];
+    }
+    const radius = R * 0.06;
+    const center = [dir[0] * R * 1.02, dir[1] * R * 1.02, dir[2] * R * 1.02];
+    const ei = appendNodeRow(center, null);
+    const leaf = { opcode: 60, value: radius, element_index: ei, dependencies: [] };
+    const oldRoot = state.topo.implicit_shape;
+    state.topo.implicit_shape = {
+      opcode: 161, value: 0.25 * radius, element_index: 0,
+      dependencies: [oldRoot, leaf]
+    };
+    rebuild();
+    err("");
+  }
+
+  function prune(shape, deletedSet) {
+    // Deleted leaves vanish; operators left with a single operand collapse onto it,
+    // operators left with none vanish (their parent collapses in turn).
+    const kids = (shape.dependencies || [])
+      .map(d => prune(d, deletedSet)).filter(Boolean);
+    if (deletedSet.has(shape)) return kids.length === 0 ? null : kids[0];
+    const origN = (shape.dependencies || []).length;
+    if (origN > 0 && kids.length < origN) {
+      return kids.length === 1 ? kids[0] : null;   // collapse or vanish
+    }
+    if (origN === 0) return shape;
+    return { opcode: shape.opcode, value: shape.value,
+             element_index: shape.element_index, dependencies: kids };
+  }
+
+  function deleteSelected() {
+    if (state.sel < 0) { err("nothing selected"); return; }
+    const nd = state.prog.nodes[state.sel];
+    if (nd.deps.length > 0) {
+      err("only primitive leaves can be deleted (operators stay as structure)");
+      return;
+    }
+    const target = state.refs[state.sel].shape;
+    const c = nd.center || [0, 0, 0];
+    if (Math.hypot(c[0], c[1], c[2]) < 1e-9 && nd.op === 60) {
+      err("refusing to delete the base sphere (sea-level reference)");
+      return;
+    }
+    const deleted = new Set([target]);
+    // mark operators that lose their last operand, iteratively
+    let changed = true;
+    while (changed) {
+      changed = false;
+      (function walk(s) {
+        for (const d of (s.dependencies || [])) if (!deleted.has(d)) walk(d);
+        const alive = (s.dependencies || []).filter(d => !deleted.has(d));
+        if ((s.dependencies || []).length > 0 && alive.length === 0 && !deleted.has(s)) {
+          deleted.add(s); changed = true;
+        }
+      })(state.topo.implicit_shape);
+    }
+    const root = prune(state.topo.implicit_shape, deleted);
+    if (!root) { err("deletion would empty the world"); return; }
+    state.topo.implicit_shape = root;
+    state.sel = -1;
+    rebuild();
+    err("");
+  }
+
+  // ---- exports -------------------------------------------------------------------
+  function download(name, bytes, mime) {
+    const blob = new Blob([bytes], { type: mime || "application/octet-stream" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  function exportXcg() {
+    download((state.topo.name || "world") + ".xcg", XCWPROTO.writeTopology(state.topo));
+    err("");
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function exportSurfaceRadius() {
+    const N = Math.max(256, Math.min(65536, $("e_dirs").value | 0));
+    const R = state.seaR;
+    const dirs = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * ((i + 0.5) / N);
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = golden * i;
+      dirs.push(Math.cos(th) * r, y, Math.sin(th) * r);
+    }
+    const radii = XCWSDF.surfaceRadius(state.prog, dirs, R * 0.9, R * 1.35, 64);
+    const vec = { name: "SurfaceRadius", components: 1, units: "m", interleaved: false,
+                  values: Array.from(radii), size_hint: [N, 1],
+                  comment: "radial surface distance; sea level = base sphere radius" };
+    download("SurfaceRadius.xco", XCWPROTO.writeVector64(vec));
+    err("");
+  }
+
+  function exportBiome() {
+    const N = Math.max(256, Math.min(65536, $("e_dirs").value | 0));
+    const R = state.seaR;
+    const relief = view.state.reliefNorm * R;
+    const dirs = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * ((i + 0.5) / N);
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = golden * i;
+      dirs.push(Math.cos(th) * r, y, Math.sin(th) * r);
+    }
+    const radii = XCWSDF.surfaceRadius(state.prog, dirs, R * 0.9, R * 1.35, 64);
+    const values = [];
+    for (let i = 0; i < N; i++) {
+      const elev = radii[i] - R;
+      const latw = Math.abs(dirs[3 * i + 1]);
+      let wWater = elev <= 0 ? 1 : 0;
+      let veg = smoothstep(-1000, 3000, elev)
+              * (1 - smoothstep(0.55, 0.85, latw))
+              * (1 - smoothstep(0.6 * relief, 1.2 * relief, elev));
+      let ice = Math.max(smoothstep(0.70, 0.95, latw),
+                         smoothstep(0.8 * relief, 1.4 * relief, elev)) * (elev > -500 ? 1 : 0)
+              + (elev <= 0 ? smoothstep(0.85, 1.0, latw) : 0);
+      const wVeg = Math.max(veg, 0) * (elev > 0 ? 1 : 0);
+      let tot = wWater + wVeg + ice;
+      if (!(tot > 0)) tot = 1;
+      values.push(wWater / tot, wVeg / tot, ice / tot);
+    }
+    const vec = { name: "Biome", components: 3, units: "", interleaved: false,
+                  values: values, size_hint: [N, 3],
+                  comment: "biome weights [water, vegetation, ice], sum=1" };
+    download("Biome.xco", XCWPROTO.writeVector64(vec));
+    err("");
+  }
+
+  function exportXcs() {
+    const R = state.seaR;
+    const lim = R * 1.6;
+    const doc = {
+      meta: {
+        name: "world_" + state.seed,
+        sys_info: "xc-world editor session; seed=" + state.seed,
+        revision: { major_rev: 1, minor_rev: 0 },
+        length_units: 0, geometric_length_units: 0,
+        bounds: { dims: 3, min: [-lim, -lim, -lim], max: [lim, lim, lim],
+                  is_set: true, coordinate_space: 0 },
+        appearance: { mode: 3, color: [0.35, 0.55, 0.95], alpha: 1.0, visible: true }
+      },
+      referenced_files: [(state.topo.name || "world") + ".xcg"],
+      physical_constants: {
+        name: "world_physics", length_units: 0,
+        data: [
+          { name: "Gravity", components: 1, units: "m s^-2", values: [9.80665], size_hint: [1, 1] },
+          { name: "SeaLevelRadius", components: 1, units: "m", values: [R], size_hint: [1, 1],
+            comment: "base sphere radius; water renders at this radius" }
+        ]
+      },
+      notes: ["seed=" + state.seed,
+              "edited in xc-world editor; regenerate deterministically with matching seed+params"]
+    };
+    download((state.topo.name || "world") + ".xcs",
+             new TextEncoder().encode(JSON.stringify(doc, null, 2) + "\n"), "application/json");
+    err("");
+  }
+
+  // ---- wiring ----------------------------------------------------------------------
+  function generate() {
+    state.seed = $("g_seed").value || "editor-demo";
+    const relief = parseFloat($("g_relief").value);
+    const override = {
+      relief_frac: [relief, relief],
+      continents: $("g_cont").value | 0,
+      mountain_chains: $("g_mnt").value | 0,
+      craters: $("g_crater").value | 0,
+      canyons: $("g_canyon").value | 0,
+      boulders: $("g_bld").value | 0
+    };
+    const { topo, meta } = XCWGEN.generateWorld(state.seed, override);
+    state.topo = topo;
+    state.seaR = meta.radius_m;
+    view.state.reliefNorm = relief;
+    rebuild();
+    err("");
+  }
+
+  function boot() {
+    try {
+      view = XCWVIEW.create($("view"), { steps: 160 });
+    } catch (e) { err(e.message); return; }
+    $("g_relief_v").textContent = $("g_relief").value;
+    $("g_relief").addEventListener("input", () => {
+      $("g_relief_v").textContent = $("g_relief").value;
+    });
+    $("btn_gen").addEventListener("click", generate);
+    $("v_steps").addEventListener("input", () => { view.state.steps = $("v_steps").value | 0; });
+    $("v_sunaz").addEventListener("input", () => { view.state.sunAz = parseFloat($("v_sunaz").value); });
+    $("v_water").addEventListener("change", () => { view.state.showWater = $("v_water").checked; });
+    $("btn_add_sphere").addEventListener("click", addSphere);
+    $("btn_del").addEventListener("click", deleteSelected);
+    $("btn_xcg").addEventListener("click", exportXcg);
+    $("btn_xcs").addEventListener("click", exportXcs);
+    $("btn_sr").addEventListener("click", exportSurfaceRadius);
+    $("btn_biome").addEventListener("click", exportBiome);
+    $("in_xcg").addEventListener("change", (ev) => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      f.arrayBuffer().then((buf) => {
+        try {
+          state.topo = XCWPROTO.parseTopology(new Uint8Array(buf));
+          const prog = XCWSDF.flattenTopology(state.topo);
+          state.seaR = baseSeaRadius(prog) || 6371000.0;
+          state.sel = -1;
+          rebuild();
+          err("");
+        } catch (e2) { err("import: " + e2.message); }
+      });
+    });
+
+    generate();
+
+    let frames = 0, lastT = performance.now();
+    function loop() {
+      view.resize();
+      if (state.prog) view.render();
+      frames++;
+      const now = performance.now();
+      if (now - lastT > 500) {
+        $("fps").textContent = Math.round(frames * 1000 / (now - lastT)) + " fps";
+        frames = 0; lastT = now;
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- xc-world viewer -- offline SDF ray-march test cell.
+
+     Why a marcher and not a rasteriser: pixel-parallel sphere tracing of the implicit
+     shape tree is what spatial.proto's Topology.implicit_shape was designed for (see
+     apps/simulation/xc-testbed README), and it costs one fragment shader -- no mesh,
+     no normals buffer, exact silhouettes at any zoom.
+
+     No server, no bundler: classic <script> tags only, so this page runs from file://
+     exactly like the xc-testbed web cell. The default world is generated in-browser by
+     the deterministic JS generator mirror; load any .xcg with the file picker.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xc-world -- planet viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #cfd6e4;
+               font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #wrap { display: flex; flex-direction: column; height: 100%; }
+  header { padding: 8px 14px; border-bottom: 1px solid #232a36; display: flex;
+           gap: 14px; align-items: baseline; }
+  header h1 { font-size: 14px; margin: 0; color: #e8edf6; font-weight: 600; }
+  header .sub { color: #7d8aa0; }
+  #view { flex: 1; width: 100%; display: block; cursor: grab; touch-action: none; }
+  footer { padding: 6px 14px; border-top: 1px solid #232a36; color: #7d8aa0;
+           display: flex; gap: 18px; }
+  input[type=file] { color: #cfd6e4; }
+  button, input[type=number], select { background: #151b26; color: #cfd6e4;
+      border: 1px solid #2a3444; border-radius: 4px; padding: 3px 8px; font: inherit; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>xc-world viewer</h1>
+    <span class="sub">WebGL2 sphere tracing of Topology.implicit_shape &middot; drag to orbit, wheel to zoom</span>
+    <span style="flex:1"></span>
+    <label>load .xcg <input type="file" id="loadXcg" accept=".xcg"></label>
+  </header>
+  <canvas id="view"></canvas>
+  <footer>
+    <span id="status">booting…</span>
+    <span style="flex:1"></span>
+    <span id="fps"></span>
+  </footer>
+</div>
+
+<script src="shader.js"></script>
+<script src="xcw_sdf.js"></script>
+<script src="xcw_proto.js"></script>
+<script src="xcw_gen.js"></script>
+<script src="xcw_view.js"></script>
+<script>
+(function () {
+  "use strict";
+  const canvas = document.getElementById("view");
+  const statusEl = document.getElementById("status");
+  const fpsEl = document.getElementById("fps");
+
+  let view, program, seaR = 6371000.0;
+
+  function baseSeaRadius(prog) {
+    // largest SPHERE2 leaf centred at the origin == the base/sea-level sphere
+    let best = 0;
+    for (const nd of prog.nodes) {
+      if (!nd.deps.length && nd.op === 60 &&
+          Math.hypot(nd.center[0], nd.center[1], nd.center[2]) < 1e-6 * Math.max(1, nd.value)) {
+        best = Math.max(best, nd.value);
+      }
+    }
+    return best;
+  }
+
+  function loadProgram(prog, radiusM) {
+    program = prog;
+    seaR = radiusM || baseSeaRadius(prog) || 6371000.0;
+    view.upload(prog, seaR);
+    statusEl.textContent = prog.nodes.length + " operator/primitive nodes · sea radius "
+                         + (seaR / 1e3).toFixed(0) + " km";
+  }
+
+  function boot() {
+    try {
+      view = XCWVIEW.create(canvas, { steps: 160 });
+    } catch (err) {
+      statusEl.textContent = "error: " + err.message;
+      return;
+    }
+    const params = new URLSearchParams(location.search);
+    const seed = params.get("seed") || "viewer-demo";
+    const { topo, meta } = XCWGEN.generateWorld(seed);
+    loadProgram(XCWSDF.flattenTopology(topo), meta.radius_m);
+
+    document.getElementById("loadXcg").addEventListener("change", (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      file.arrayBuffer().then((buf) => {
+        try {
+          const t = XCWPROTO.parseTopology(new Uint8Array(buf));
+          loadProgram(XCWSDF.flattenTopology(t), baseSeaRadius(XCWSDF.flattenTopology(t)));
+        } catch (err) {
+          statusEl.textContent = "import error: " + err.message;
+        }
+      });
+    });
+
+    let frames = 0, lastT = performance.now();
+    function loop() {
+      view.resize();
+      if (program) view.render();
+      frames++;
+      const now = performance.now();
+      if (now - lastT > 500) {
+        fpsEl.textContent = Math.round(frames * 1000 / (now - lastT)) + " fps";
+        frames = 0; lastT = now;
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+=== xc-world test suite ===
+--- sdf formula pins
+== hard operators: hand-computed vectors from sdfops.h ==
+  pass  UNION = min
+  pass  SUBTRACT(a,b) = max(-a,b)  ('b minus a')
+  pass  DIFFERENCE(a,b) = max(a,-b)  ('a minus b')
+  pass  SUBTRACT and DIFFERENCE are mirrors (not equal)
+  pass  INTERSECT = max
+  pass  XOR = max(min,-max)
+  pass  INVERT/SHELL/THICKEN/THIN
+  pass  mix is the sdfops.h order h*v1+(1-h)*v2
+== SMOOTH_UNION: standard soft-min, k = width ==
+  pass  k->small approaches hard min
+  pass  deviation grows with k (swelling)
+  pass  smin <= min everywhere (outward swelling bound)
+== pinned sdfops.h quirks (measured on a dense grid) ==
+  pass  SMOOTH_DIFFERENCE converges to DIFFERENCE as k->inf (inverse-k)
+  pass  QUIRK: SMOOTH_INTERSECT converges to UNION (min), not intersect
+  pass  QUIRK: SMOOTH_SUBTRACT blend floor diverges as k->0 (never a soft subtract)
+== primitives ==
+  pass  sphere exact |p|-r (second point is inside: negative)
+  pass  capsule: interior projection gives -r
+  pass  capsule: beyond endpoint b gives |p-b|-r
+  pass  cuboid corner outside
+  pass  plane signed distance
+== tree evaluation ==
+  pass  tree eval matches analytic smin
+  pass  flatten/eval parity to machine precision
+  pass  post-order invariant (deps < self)
+
+test_sdf_formulas: all checks passed
+    [ok] sdf formula pins
+--- asset discipline
+== units parser (Issue A convention) ==
+  pass  [m] -> m
+  pass  bare m stays m
+  pass  bracketed compound equals bare
+  pass  [ ] and '' are dimensionless
+  pass  garbage units raise
+== determinism: same seed -> byte-identical package ==
+  pass  byte-identical world_asset.xcg
+  pass  byte-identical SurfaceRadius.xco
+  pass  byte-identical Biome.xco
+  pass  xcs byte-identical
+  pass  different seed -> different geometry
+== validate gate ==
+  pass  generated package validates clean
+== size_hint discipline (Issue B) ==
+  pass  writer refuses size_hint-less Vector64
+  pass  reader rejects size_hint mismatch
+  pass  round-trip values intact
+== field sampling sanity ==
+  pass  SurfaceRadius size_hint matches values
+  pass  elevations within relief budget
+  pass  biome rows sum to 1
+  pass  biome weights non-negative
+== xcs System JSON ==
+  pass  appearance mode is implicit ray (3)
+  pass  references the geometry file
+  pass  physical constants carry Gravity + SeaLevelRadius
+  pass  gravity is SI standard
+
+test_assets: all checks passed
+    [ok] asset discipline
+--- determinism (byte-identical xcg)
+    [ok] determinism (byte-identical xcg)
+--- determinism (byte-identical SurfaceRadius.xco)
+    [ok] determinism (byte-identical SurfaceRadius.xco)
+--- validate gate exits 0
+validate: PASS (no findings)
+    [ok] validate gate exits 0
+--- info dumps tree
+topology : world_suite-seed  (ndim=3, nodes=92)
+info     : xc-world generated planet; seed=suite-seed; generator v1.0; length units: metres (enum 0)
+tree     : 183 flattened nodes, post-order verified
+                      SPHERE2 x 89
+    [ok] info dumps tree
+--- py<->js evaluator + generator parity
+== evaluator parity vs python reference ==
+  pass  distances agree to 1e-9 relative (max 4.08e-14 at #466)
+== generator parity vs python reference ==
+  pass  node count identical (183 vs 183)
+  pass  tree structure identical (opcodes + dependency graph)
+  pass  parameters agree to 1e-9 relative (max 3.94e-16)
+
+parity_test: all checks passed
+    [ok] py<->js evaluator + generator parity
+--- codec round-trip (py->js->py)
+codec: parsed 92 NODE1 rows; implicit_shape opcode 161; re-wrote _runs/js_out.xcg
+codec_check: parses semantically identical
+    [ok] codec round-trip (py->js->py)
+--- render-preview smoke
+rendered 4319/14400 rays hit (30.0%) -> _runs/smoke.png
+    [ok] render-preview smoke
+--- web assets present
+    [ok] web assets present
+
+run_tests: ALL PASS (exit 0)

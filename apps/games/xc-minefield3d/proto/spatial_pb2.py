@@ -1,0 +1,1 @@
+../../../../bindings/python/spatial_pb2.py

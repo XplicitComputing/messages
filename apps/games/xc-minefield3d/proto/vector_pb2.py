@@ -1,0 +1,1 @@
+../../../../bindings/python/vector_pb2.py

@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "name": "minesweeper_board",
+    "bounds": {
+      "dims": 3,
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "isSet": true
+    },
+    "appearance": {
+      "mode": 3,
+      "color": [
+        0.62,
+        0.66,
+        0.72
+      ],
+      "alpha": 1.0,
+      "visible": true
+    },
+    "properties": [
+      "cell.id"
+    ],
+    "lengthUnits": 1,
+    "geometricLengthUnits": 1
+  },
+  "camera": {
+    "subject": [
+      0.03,
+      0.03,
+      0.03
+    ],
+    "offset": [
+      0.0,
+      0.024,
+      0.108
+    ],
+    "angle": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "magnification": 1.0,
+    "timeConstant": 0.1,
+    "znear": 0.003,
+    "zfar": 1.2,
+    "aov": 0.6981317,
+    "perspective": true,
+    "smooth": true,
+    "orbit": true
+  },
+  "slice_variables": {
+    "intNames": [
+      "slice.axis",
+      "slice.side"
+    ],
+    "intValues": [
+      2,
+      1
+    ],
+    "intDescriptions": [
+      "clip axis 0/1/2 [-]",
+      "keep sign of {n.p >= f0} [-]"
+    ],
+    "boolNames": [
+      "slice.enabled"
+    ],
+    "boolValues": [
+      false
+    ],
+    "boolDescriptions": [
+      "section clip active [-]"
+    ],
+    "doubleNames": [
+      "slice.offset"
+    ],
+    "doubleValues": [
+      0.03
+    ],
+    "doubleDescriptions": [
+      "clip plane position [m]"
+    ]
+  }
+}

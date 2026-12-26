@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XCMessages Editor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Toolbar: the menu-bar/toolbar actions of the Tkinter original. -->
+  <header id="toolbar">
+    <div class="tool-group">
+      <button id="btn-new"    title="Start a blank message (asks for root type)">New</button>
+      <button id="btn-open"   title="Open an .xcs/.xcg/.xcm/.xco/.pb/.json file">Open…</button>
+      <button id="btn-save"   title="Save (Ctrl+S)">Save</button>
+      <button id="btn-saveas" title="Save to a new path or format">Save As…</button>
+      <button id="btn-scan"   title="Scan file dependencies and completeness">References</button>
+    </div>
+    <span id="format-badge" class="badge">format: new</span>
+    <div class="tool-group">
+      <button id="btn-about" title="About this editor">About</button>
+      <button id="btn-quit"  title="Stop the editor server">Quit</button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb trail: click any chip to jump back up the navigation stack. -->
+  <nav id="breadcrumb" aria-label="navigation path"></nav>
+
+  <!-- Field list (left) | field editor (right), draggable splitter between. -->
+  <main id="split">
+    <section id="tree-panel" aria-label="fields of the current message">
+      <table id="field-table">
+        <thead>
+          <tr><th class="col-name">Field</th><th class="col-type">Type</th><th class="col-value">Value</th></tr>
+        </thead>
+        <tbody id="field-rows"></tbody>
+      </table>
+    </section>
+
+    <div id="splitter" role="separator" aria-orientation="vertical" title="Drag to resize panels"></div>
+
+    <section id="editor-panel" aria-label="field editor">
+      <div id="editor-hint" class="hint"></div>
+      <div id="editor-body" hidden></div>
+    </section>
+  </main>
+
+  <!-- Status bar: location | format | modified (parity with the Tkinter original). -->
+  <footer id="statusbar">
+    <span id="status-text">Connecting…</span>
+    <span id="base-dir" class="muted"></span>
+  </footer>
+
+  <!-- Modals and toasts mount here. -->
+  <div id="modal-root" hidden></div>
+  <div id="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

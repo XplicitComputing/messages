@@ -2,9 +2,17 @@
 """
 make_screenshots -- generate the deck screenshots headlessly.
 
-xc-editor-gui is a Tkinter app, so every image is a real window capture:
-the script boots a virtual X screen, opens the editor on a sample file and
-grabs the root window with Pillow. Display resolution order:
+LEGACY: this script captures the *Tkinter* build of xc-editor-gui, which has
+since been rewritten as a Python back-end + browser front-end. Running it now
+would grab an empty X screen (the editor no longer opens a window); the
+generator for the web UI needs a headless-browser capture tool this repo does
+not yet ship. The committed screenshots/ remain authoritative, and the Tkinter
+source is recoverable from git history.
+
+Historical behavior: xc-editor-gui was a Tkinter app, so every image was a
+real window capture -- the script booted a virtual X screen, opened the editor
+on a sample file and grabbed the root window with Pillow. Display resolution
+order:
 
   1. --display N / $XC_SHOT_DISPLAY   use it as-is
   2. Xvfb on PATH                     boot -screen 0 1280x820x24
