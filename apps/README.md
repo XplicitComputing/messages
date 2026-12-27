@@ -16,12 +16,17 @@ python3 xc-hypervisor.py --apps-root /path/to/messages/apps
 ```
 
 Pure standard library — no install step, no dependencies. Home in the
-repository: `apps/xc-hypervisor/` (promoted to the top level of `apps/`).
-Run it in place with no arguments:
+repository: `apps/xc-hypervisor.py`, promoted to the top level of `apps/`
+beside `index.html`. Run it in place with no arguments:
 
 ```bash
-cd messages/apps/xc-hypervisor && python3 xc-hypervisor.py
+cd messages/apps && python3 xc-hypervisor.py
 ```
+
+The deck reads its own checkout, so it always knows when that checkout last
+changed: the footer reports **last update** — the HEAD commit date where git is
+present, else the newest mtime among the deck's files (hover for the exact
+instant and which of the two it is).
 
 ## What it does
 
@@ -41,12 +46,29 @@ cd messages/apps/xc-hypervisor && python3 xc-hypervisor.py
   filmstrip of thumbnails underneath; click any thumbnail to switch, click
   the preview (or a thumbnail's zoom) for the full-size lightbox where
   ←/→ browse shots and Esc closes.
+* **Working directory.** Every launch has one, and the deck shows it above the
+  command bar: an editable path plus a listing of what that directory holds.
+  XC-Messages files are tagged with their schema (`concept`, `spatial`,
+  `vector`, `meta`) — click a folder to enter it, click a file to drop its name
+  into the command. The default is the app's own directory; **USE** applies a
+  new one (relative paths resolve against the app directory), **APP DIR**
+  restores the default. While a custom directory is active the field turns
+  amber. This matters because no AHI app calls `chdir`: each resolves its file
+  arguments against the process cwd, so this choice decides which files are
+  operated upon. Choices are per-app and session-only — nothing is written to
+  disk.
 * **Execution.** The command bar is pre-filled with a sensible first-run
-  command per app and fully editable. Commands run with the app directory as
-  working directory — exactly as in a terminal. Output streams into an
-  in-panel console; exit codes follow the platform Status semantics used by
-  every AHI app: **0 Complete** (green), **3 Warning** (amber), anything else
-  **Error** (red).
+  command per app and fully editable. Commands run in the working directory
+  above — exactly as in a terminal, where you would `cd` first; the console
+  echoes `cd <dir> && <command>` so every transcript records what it touched.
+  Output streams into an in-panel console; exit codes follow the platform
+  Status semantics used by every AHI app: **0 Complete** (green),
+  **3 Warning** (amber), anything else **Error** (red).
+* **Provenance.** The footer carries the last-update date of this checkout
+  (git HEAD by default), with relative age at a glance and the exact instant on
+  hover. Each file chip in the working-directory listing carries its own size
+  and last-modified stamp, so "what will be operated upon" and "when it last
+  changed" are read off the same row.
 * **Navigation.** Search box, category chips, ←/→ keys, carousel arrows;
   tiles scroll-snap and the focused tile centers itself.
 
@@ -55,8 +77,11 @@ cd messages/apps/xc-hypervisor && python3 xc-hypervisor.py
 | route | meaning |
 |---|---|
 | `GET /api/apps` | manifest: title, tagline, category, path, entry, default command, screenshots, README |
-| `POST /api/run` `{id, command}` | launch; returns `run_id` |
-| `GET /api/run/<id>` | `{done, exit_code, output}` snapshot (output buffered to 256 KB) |
+| `GET /api/status` | `{updated: {iso, source}, apps, root}` — provenance stamp behind the footer date (`source`: `git`, `files`, or `unknown`) |
+| `GET /api/cwd?id=<app-id>` | working directory + whether it deviates from the app dir + bounded file listing (schema-tagged) |
+| `POST /api/cwd` `{id, path}` | change the working directory; empty `path` restores the app's own. Relative paths resolve against the app dir |
+| `POST /api/run` `{id, command}` | launch in that app's working directory; returns `run_id` and `cwd` |
+| `GET /api/run/<id>` | `{done, exit_code, command, cwd, output}` snapshot (output buffered to 256 KB) |
 | `DELETE /api/run/<id>` | terminate a running command |
 | `GET /media/<app-id>/<relpath>` | traversal-safe image serving inside the apps tree |
 
@@ -103,10 +128,15 @@ Requires: Python 3.10+, `pyte`, `Pillow` (and `Xvfb`/Xorg for the GUI editor).
 ## Notes
 
 * The server binds to 127.0.0.1 only; commands execute with your user
-  privileges — point `--apps-root` at a trusted checkout.
+  privileges — point `--apps-root` at a trusted checkout. Working directories
+  add no new exposure: the command bar already runs arbitrary commands, and
+  directory listings are capped at 400 entries.
 * `--apps-root` resolution order: explicit flag > `$XC_APPS_ROOT` >
-  derived from the deck's position when it sits directly under a directory
-  named `apps` (the promoted layout) > `./apps` relative to the cwd.
+  derived from the deck's position when it sits under a directory named `apps`
+  (promoted flat as `apps/xc-hypervisor.py`, or promoted into its own
+  `apps/<deck>/`) > `./apps` relative to the cwd.
+* The deck never lists itself: that is `discover(self_dir=HERE)`, independent of
+  how the apps root above is resolved.
 * GUI apps (xc-editor, xc-viz) launch fine from the deck; their windows open
   on the desktop while the console shows whatever they print.
 * Curated first-run commands live in `DEFAULT_COMMANDS` (xc-hypervisor.py);

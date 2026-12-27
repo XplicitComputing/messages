@@ -16,8 +16,12 @@ Design notes
   becomes the category. New apps appear without code changes.
 * Execution mirrors the platform Status semantics used across the AHI apps:
   exit 0 = Complete, exit 3 = Warning, anything else = Error.
-* The server binds to loopback only; commands run with the app directory
-  as working directory, exactly as a user in a terminal would.
+* Every launch has an explicit working directory -- the app's own directory
+  by default, or any project directory the user points it at. Apps resolve
+  their file arguments against the process cwd (none of them chdir), so that
+  choice decides which files are operated upon.
+* The server binds to loopback only; commands run with your user privileges,
+  exactly as a user in a terminal would.
 """
 
 from __future__ import annotations
@@ -32,9 +36,10 @@ import sys
 import threading
 import uuid
 import webbrowser
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 HERE = Path(__file__).resolve().parent
 UI_FILE = HERE / "index.html"
@@ -118,8 +123,15 @@ def _screenshots(app_dir: Path) -> list[str]:
     return shots[:8]
 
 
+# A leading underscore marks internals -- shared libraries, build scratch -- using
+# the same convention the schema itself uses for _system_data and _geometry_data.
+# Such directories are never apps, however many .py files they happen to hold.
+def _is_internal(name: str) -> bool:
+    return name.startswith(".") or name.startswith("_")
+
+
 def _is_app(d: Path) -> bool:
-    return d.is_dir() and not d.name.startswith(".") and (
+    return d.is_dir() and not _is_internal(d.name) and (
         (d / "README.md").is_file() or any(d.glob("*.py")))
 
 
@@ -134,7 +146,7 @@ def discover(apps_root: Path, self_dir: Path | None = None) -> list[dict]:
     if not apps_root.is_dir():
         return apps
     for entry in sorted(apps_root.iterdir()):
-        if entry.name.startswith("."):
+        if _is_internal(entry.name):
             continue
         if entry.is_file():
             continue
@@ -167,6 +179,130 @@ def discover(apps_root: Path, self_dir: Path | None = None) -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+# workspace: the directory a command runs in -- i.e. what it operates upon
+# --------------------------------------------------------------------------
+
+# XC-Messages file kinds, per the schema's own extensions (docs Section I)
+XC_EXTS = {".xcs": "concept", ".xcg": "spatial",
+           ".xco": "vector",  ".xcm": "meta"}
+LIST_LIMIT = 400          # entries retained per directory listing
+
+
+def _list_dir(path: Path, limit: int = LIST_LIMIT) -> dict:
+    """Inventory a working directory: what a launch here would operate upon.
+
+    Directories sort first; XC-Messages files carry their schema tag so the
+    deck can highlight them. Listings are bounded to keep JSON small."""
+    try:
+        kids = sorted(path.iterdir(), key=lambda p: (p.is_file(), p.name.lower()))
+    except OSError as exc:
+        return {"entries": [], "truncated": False,
+                "error": f"cannot list directory: {exc}"}
+    entries, truncated = [], False
+    for kid in kids:
+        if len(entries) >= limit:
+            truncated = True
+            break
+        try:
+            st = kid.stat()
+            is_dir = kid.is_dir()
+            entries.append({
+                "name": kid.name,
+                "dir": is_dir,
+                "size": 0 if is_dir else st.st_size,   # [bytes]
+                "mtime": int(st.st_mtime),             # [s since epoch]
+                "schema": XC_EXTS.get(kid.suffix.lower()),
+            })
+        except OSError:
+            continue                                   # vanished mid-listing
+    return {"entries": entries, "truncated": truncated}
+
+
+class Workdirs:
+    """Per-app working directory; the app's own directory is the default.
+
+    Overrides are session state held in memory -- nothing is written to disk,
+    and restarting the deck restores every app to its own directory."""
+
+    def __init__(self, apps: list[dict]):
+        self._home = {a["id"]: Path(a["path"]) for a in apps}
+        self._chosen: dict[str, Path] = {}
+        self._lock = threading.Lock()
+
+    def get(self, app_id: str) -> Path | None:
+        """Effective working directory, or None for an unknown app."""
+        with self._lock:
+            return self._chosen.get(app_id) or self._home.get(app_id)
+
+    def set(self, app_id: str, raw: str | None) -> tuple[dict, int]:
+        """Point an app at a new directory; empty/None restores the default.
+
+        Relative paths resolve against the app's own directory. Returns the
+        same (payload, status) pair as describe(), so one code path answers."""
+        if app_id not in self._home:
+            return {"error": "unknown app"}, 404
+        home = self._home[app_id]
+        with self._lock:
+            if not (raw or "").strip():
+                self._chosen.pop(app_id, None)         # back to the app directory
+            else:
+                target = Path(raw.strip()).expanduser()
+                if not target.is_absolute():           # relative: against home
+                    target = home / target
+                target = target.resolve()
+                if not target.is_dir():
+                    return {"error": f"not a directory: {target}"}, 400
+                self._chosen[app_id] = target
+        return self.describe(app_id)
+
+    def describe(self, app_id: str) -> tuple[dict, int]:
+        """(payload, status) for the API: cwd + whether it deviates + listing."""
+        home = self._home.get(app_id)
+        if home is None:
+            return {"error": "unknown app"}, 404
+        cwd = self.get(app_id)
+        assert cwd is not None                         # home exists => cwd does
+        payload = {"id": app_id, "cwd": str(cwd),
+                   "is_default": cwd == home}
+        return {**payload, **_list_dir(cwd)}, 200
+
+
+# --------------------------------------------------------------------------
+# provenance: when the tree on screen last changed -- one truth, shown once
+# --------------------------------------------------------------------------
+
+def _git_stamp(apps_root: Path) -> str | None:
+    """Committer date of HEAD as ISO-8601, or None outside a git work tree.
+
+    Git is the authority on when an XC-Messages checkout last changed; it also
+    survives tarballs that lost their mtimes."""
+    try:
+        done = subprocess.run(["git", "-C", str(apps_root), "log", "-1",
+                               "--format=%cI"],
+                              capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() or None if done.returncode == 0 else None
+
+
+def _last_update(apps_root: Path) -> dict:
+    """When this deck's content was last updated.
+
+    Git first; an extracted bundle with no history falls back to the newest mtime
+    of the deck's own files. `source` lets the UI say which truth it holds."""
+    iso = _git_stamp(apps_root)
+    if iso:
+        return {"iso": iso, "source": "git"}
+    mine = [p for p in (UI_FILE, Path(__file__)) if p.is_file()]
+    newest = max((p.stat().st_mtime for p in mine), default=None)  # [s since epoch]
+    if newest is None:
+        return {"iso": None, "source": "unknown"}
+    iso = (datetime.fromtimestamp(newest, tz=timezone.utc)
+           .astimezone().isoformat(timespec="seconds"))
+    return {"iso": iso, "source": "files"}
+
+
+# --------------------------------------------------------------------------
 # execution: a small process registry with bounded output buffers
 # --------------------------------------------------------------------------
 
@@ -179,9 +315,10 @@ class RunRegistry:
         self._runs: dict[str, dict] = {}
         self._lock = threading.Lock()
 
-    def start(self, app: dict, command: str) -> dict:
+    def start(self, app: dict, command: str, cwd: Path | None = None) -> dict:
+        """Launch `command` in the given working directory (app dir by default)."""
         run_id = uuid.uuid4().hex[:12]
-        cwd = Path(app["path"])
+        cwd = cwd or Path(app["path"])
         try:
             argv = shlex.split(command, posix=(os.name != "nt"))
         except ValueError as exc:
@@ -201,13 +338,13 @@ class RunRegistry:
         except OSError as exc:
             return {"error": f"launch failed: {exc}"}
 
-        run = {"proc": proc, "command": command, "chunks": [],
+        run = {"proc": proc, "command": command, "cwd": str(cwd), "chunks": [],
                "size": 0, "done": False, "exit_code": None}
         with self._lock:
             self._runs[run_id] = run
         threading.Thread(target=self._pump, args=(run_id, proc),
                          daemon=True).start()
-        return {"run_id": run_id}
+        return {"run_id": run_id, "cwd": str(cwd)}
 
     def _pump(self, run_id: str, proc: subprocess.Popen) -> None:
         run = self._runs[run_id]
@@ -228,7 +365,7 @@ class RunRegistry:
             if run is None:
                 return None
             return {"done": run["done"], "exit_code": run["exit_code"],
-                    "command": run["command"],
+                    "command": run["command"], "cwd": run["cwd"],
                     "output": "".join(run["chunks"])}
 
     def stop(self, run_id: str) -> bool:
@@ -244,7 +381,9 @@ class RunRegistry:
 # HTTP surface: one JSON API + the single-panel UI
 # --------------------------------------------------------------------------
 
-def make_handler(apps: list[dict], runs: RunRegistry):
+def make_handler(apps: list[dict], runs: RunRegistry, workdirs: Workdirs,
+                 updated: dict, apps_root: Path):
+    """Build the request handler; `updated` is the deck's provenance stamp."""
     by_id = {a["id"]: a for a in apps}
 
     class Handler(BaseHTTPRequestHandler):
@@ -266,6 +405,14 @@ def make_handler(apps: list[dict], runs: RunRegistry):
             route = urlparse(self.path).path
             if route == "/api/apps":
                 return self._json(apps)
+            if route == "/api/status":
+                # deck-level facts for the footer: provenance and scope
+                return self._json({"updated": updated, "apps": len(apps), "root": str(apps_root)})
+            if route == "/api/cwd":
+                # app ids carry slashes, so they travel as a query parameter
+                asked = parse_qs(urlparse(self.path).query).get("id", [""])[0]
+                payload, code = workdirs.describe(asked)
+                return self._json(payload, code)
             if route.startswith("/api/run/"):
                 snap = runs.snapshot(route.rsplit("/", 1)[-1])
                 return self._json(snap or {"error": "unknown run"},
@@ -278,18 +425,23 @@ def make_handler(apps: list[dict], runs: RunRegistry):
 
         def do_POST(self):
             route = urlparse(self.path).path
-            if route != "/api/run":
+            if route not in ("/api/run", "/api/cwd"):
                 return self._send(404, b"not found", "text/plain")
             length = int(self.headers.get("Content-Length", 0))
             try:
                 body = json.loads(self.rfile.read(length) or b"{}")
             except json.JSONDecodeError:
                 return self._json({"error": "bad json"}, 400)
+            if route == "/api/cwd":
+                # an empty path restores the app's own directory
+                payload, code = workdirs.set(body.get("id", ""), body.get("path"))
+                return self._json(payload, code)
             app = by_id.get(body.get("id", ""))
             if app is None:
                 return self._json({"error": "unknown app"}, 404)
+            # the working directory decides which files this launch operates on
             command = (body.get("command") or app["default_command"]).strip()
-            result = runs.start(app, command)
+            result = runs.start(app, command, workdirs.get(app["id"]))
             self._json(result, 200 if "run_id" in result else 400)
 
         def do_DELETE(self):
@@ -327,16 +479,23 @@ def make_handler(apps: list[dict], runs: RunRegistry):
 
 
 def _default_apps_root() -> Path:
-    """Resolution order: $XC_APPS_ROOT, then the promoted layout.
+    """Resolution order: $XC_APPS_ROOT, then the deck's position, else ./apps.
 
-    A deck promoted to apps/xc-hypervisor/ implies its own parent is the
-    apps root; otherwise fall back to ./apps relative to the cwd."""
+    The deck is promoted into apps/ in either of two shapes -- a bare file at
+    apps/xc-hypervisor.py (HERE *is* the apps root) or its own directory at
+    apps/<deck>/ (the parent is). Both are recognised; anything else falls back
+    to ./apps relative to the cwd, as documented.
+
+    Self-exclusion is a separate concern and lives in discover(self_dir=HERE):
+    this function only decides which tree to scan."""
     env = os.environ.get("XC_APPS_ROOT")
     if env:
         return Path(env).expanduser().resolve()
-    if HERE.parent.name == "":  # promoted: <repo>/apps/<deck>/
+    if HERE.name == "apps":            # promoted flat: <repo>/apps/xc-hypervisor.py
+        return HERE
+    if HERE.parent.name == "apps":     # promoted dir:  <repo>/apps/<deck>/
         return HERE.parent
-    return Path("")
+    return Path.cwd() / "apps"         # deck copied elsewhere: documented fallback
 
 
 def main() -> int:
@@ -359,15 +518,18 @@ def main() -> int:
     if not apps:
         print(f"warning: no apps discovered under {apps_root}", file=sys.stderr)
     runs = RunRegistry()
+    workdirs = Workdirs(apps)
+    updated = _last_update(apps_root)      # resolved once; it cannot drift mid-session
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port),
-                                     make_handler(apps, runs))
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(apps, runs, workdirs, updated, apps_root))
     except OSError as exc:
         print(f"error: cannot bind 127.0.0.1:{args.port} ({exc}); "
               f"is another deck already running?", file=sys.stderr)
         return 1
     url = f"http://127.0.0.1:{args.port}"
-    print(f"xc-hypervisor: {len(apps)} app(s) from {apps_root}")
+    stamp = (updated["iso"] or "unknown").replace("T", " ")[:16]
+    print(f"xc-hypervisor: {len(apps)} app(s) from {apps_root}"
+          f"  [updated {stamp} via {updated['source']}]")
     for a in apps:
         print(f"  [{a['category']}] {a['title']}")
     print(f"deck: {url}  (ctrl-c to stop)")

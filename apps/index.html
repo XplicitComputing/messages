@@ -125,6 +125,33 @@
   .md th { background: var(--panel-2); color: var(--text); }
   .md img { max-width: 100%; border-radius: var(--r-sm); }
 
+  /* ---- working directory: what a launch operates upon ------------------- */
+  .workdir { display: flex; flex-direction: column; gap: 8px; }
+  .wd-bar { display: flex; gap: 10px; align-items: center; }
+  .wd-label { font-size: 11px; letter-spacing: .2em; color: var(--muted); flex: none; }
+  #cwd {
+    flex: 1; background: #0d1119; color: #d7e3f4; border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 10px 16px; outline: none;
+    font: 12.5px ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  #cwd:focus { border-color: var(--accent); }
+  .workdir.overridden #cwd { border-color: var(--warn); color: var(--warn); }  /* off the app dir */
+  .wd-files {
+    display: flex; gap: 7px; flex-wrap: wrap; max-height: 96px;
+    overflow-y: auto; align-content: flex-start;
+  }
+  .wd-file {
+    font: 11.5px ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; cursor: pointer; white-space: nowrap; transition: all .15s;
+  }
+  .wd-file:hover { color: var(--text); border-color: #35415a; }
+  .wd-file.dir { color: var(--accent-2); }               /* click to descend */
+  .wd-file.xc  {                                          /* an XC-Messages file */
+    color: var(--accent); border-color: #27406b; background: #101a2c;
+  }
+  .wd-note { font-size: 11.5px; color: #4a5568; letter-spacing: .04em; align-self: center; }
+
   /* ---- command console -------------------------------------------------- */
   .console-bar { display: flex; gap: 10px; align-items: stretch; }
   #cmd {
@@ -261,6 +288,18 @@
     </div>
   </section>
 
+  <!-- working directory: the files a launch here would operate upon -->
+  <section class="workdir" id="wdSection">
+    <div class="wd-bar">
+      <span class="wd-label">WORKING&nbsp;DIRECTORY</span>
+      <input id="cwd" type="text" spellcheck="false" autocomplete="off"
+             placeholder="/path/to/project…  (relative paths resolve against the app directory)">
+      <button class="btn btn-ghost" id="cwdSet" title="run commands from this directory">USE</button>
+      <button class="btn btn-ghost" id="cwdReset" title="restore the app's own directory">APP&nbsp;DIR</button>
+    </div>
+    <div class="wd-files" id="cwdFiles"></div>
+  </section>
+
   <!-- command console -->
   <section>
     <div class="console-bar">
@@ -282,6 +321,8 @@
 <footer>
   <span><b>←/→</b> browse apps</span>
   <span><b>Enter</b> in command bar executes</span>
+  <span id="wdHint">working directory: type a path + <b>USE</b>, click a folder to enter, click a file to insert it</span>
+  <span id="updated" style="margin-left:auto;"></span>
 </footer>
 
 <script>
@@ -290,6 +331,8 @@
 /* ---------------------------------------------------------------- state */
 const state = {
   apps: [], filtered: [], focused: null, category: "all", query: "",
+  cwd: null,                        // working directory of the focused app
+  updated: null,                    // provenance stamp for this checkout
   runId: null, pollTimer: null,
 };
 
@@ -311,6 +354,9 @@ const icon = (cat) =>
 
 /* ------------------------------------------------ markdown → HTML panel */
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+/* attribute-safe variant: file names may carry quotes */
+const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+                             .replace(/</g, "&lt;");
 
 function inlineMd(s, mediaBase) {
   s = s
@@ -428,7 +474,12 @@ function focusApp(id) {
   const tile = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
   if (tile) tile.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
-  if (!app) { $("fTitle").textContent = "No apps match"; $("fReadme").innerHTML = ""; $("fPreview").innerHTML = ""; return; }
+  if (!app) {
+    $("fTitle").textContent = "No apps match";
+    $("fReadme").innerHTML = ""; $("fPreview").innerHTML = "";
+    state.cwd = null; renderCwd();
+    return;
+  }
 
   $("fIcon").innerHTML = icon(app.category);
   $("fTitle").textContent = app.title;
@@ -436,6 +487,7 @@ function focusApp(id) {
   $("fCat").textContent = app.category;
   $("cmd").value = app.default_command;
   hideConsole();
+  loadCwd(app.id);                  // show where this app's commands will run
 
   const mediaBase = `/media/${encodeURIComponent(app.id)}/`;
   $("fPreview").innerHTML = app.screenshots.length
@@ -450,6 +502,91 @@ function focusApp(id) {
   $("openRepo").style.display = "inline-flex";
   $("openRepo").onclick = () => window.open(`https://github.com/XplicitComputing/messages/tree/master/apps/${gh ? gh[1] : ""}`, "_blank");
 }
+
+/* --------------------------------------------------- working directory */
+const fmtSize = (b) => b < 1024 ? `${b} B`
+                     : b < 1048576 ? `${(b / 1024).toFixed(0)} KiB`
+                     : `${(b / 1048576).toFixed(1)} MiB`;
+
+/* Date -> "YYYY-MM-DD HH:MM" in the viewer's own zone: unambiguous and sortable,
+   unlike a locale-formatted string. One formatter for every date on screen. */
+const fmtStamp = (d) => {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` +
+         ` ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+function renderCwd() {
+  const c = state.cwd;
+  $("cwd").value = c ? c.cwd : "";
+  $("wdSection").classList.toggle("overridden", !!(c && !c.is_default));
+  if (!c) { $("cwdFiles").innerHTML = `<span class="wd-note">select an app</span>`; return; }
+  if (c.error) {                     // e.g. the chosen directory vanished since
+    $("cwdFiles").innerHTML = `<span class="wd-note" style="color:var(--err)">${esc(c.error)}</span>`;
+    return;
+  }
+
+  const chip = (e) => {
+    const cls = e.dir ? "dir" : (e.schema ? "xc" : "");
+    // tooltip carries the full path, size and last-update instant of this entry
+    const tip = `${c.cwd}/${e.name}\n${e.dir ? "directory" : fmtSize(e.size)}` +
+                ` · updated ${fmtStamp(new Date(e.mtime * 1000))}`;
+    return `<span class="wd-file ${cls}" data-name="${attr(e.name)}" data-dir="${e.dir ? 1 : 0}"` +
+           ` title="${attr(tip)}">${esc(e.name)}</span>`;
+  };
+  const banner = c.is_default
+    ? `<span class="wd-note">app directory (default)</span>`
+    : `<span class="wd-note" style="color:var(--warn)">custom — commands run here</span>`;
+  const dirs  = c.entries.filter(e =>  e.dir).map(chip).join("");
+  const files = c.entries.filter(e => !e.dir).map(chip).join("");
+
+  $("cwdFiles").innerHTML = banner + (dirs + files || `<span class="wd-note">empty directory</span>`);
+  if (c.truncated) $("cwdFiles").insertAdjacentHTML("beforeend",
+    `<span class="wd-note">… listing capped at ${c.entries.length} entries</span>`);
+
+  for (const el of document.querySelectorAll(".wd-file")) {
+    el.onclick = () => el.dataset.dir === "1"
+      ? setCwd(`${c.cwd}/${el.dataset.name}`)     // descend into a folder
+      : useInCommand(el.dataset.name);            // operate upon this file
+  }
+}
+
+async function loadCwd(id) {
+  state.cwd = null; renderCwd();
+  if (!id) return;
+  const res = await fetch(`/api/cwd?id=${encodeURIComponent(id)}`)
+                .then(r => r.json()).catch(() => null);
+  // a slow reply for an app the user has already left must not paint over it
+  if (res && !res.error && state.focused === id) { state.cwd = res; renderCwd(); }
+}
+
+async function setCwd(path) {
+  const app = state.apps.find(a => a.id === state.focused);
+  if (!app) return;
+  let res;
+  try {
+    res = await fetch("/api/cwd", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: app.id, path }),   // "" restores the app directory
+    }).then(r => r.json());
+  } catch (e) { return; }
+  if (res.error) {
+    $("cwdFiles").innerHTML = `<span class="wd-note" style="color:var(--err)">${esc(res.error)}</span>`;
+    return;
+  }
+  state.cwd = res; renderCwd();
+}
+
+/* clicking a file drops its name into the command bar, ready to operate upon */
+function useInCommand(name) {
+  const cmd = $("cmd");
+  if (!cmd.value.includes(name)) cmd.value = `${cmd.value.trim()} ${name}`.trim();
+  cmd.focus();
+}
+
+$("cwdSet").onclick   = () => setCwd($("cwd").value);
+$("cwdReset").onclick = () => setCwd("");
+$("cwd").addEventListener("keydown", e => { if (e.key === "Enter") setCwd(e.target.value); });
 
 /* -------------------------------------------------------------- console */
 function setStatus(kind, text) {
@@ -471,7 +608,8 @@ async function runCommand() {
   if (!app) return;
   hideConsole();
   $("console").classList.add("show");
-  $("console").textContent = `$ ${$("cmd").value}\n`;
+  const wd = state.cwd ? `cd ${state.cwd.cwd} && ` : "";   // record what it touched
+  $("console").textContent = `$ ${wd}${$("cmd").value}\n`;
   setStatus("st-run", "RUNNING");
   $("runBtn").disabled = true; $("stopBtn").style.display = "inline-flex";
 
@@ -491,7 +629,8 @@ async function runCommand() {
   state.pollTimer = setInterval(async () => {
     const snap = await fetch(`/api/run/${state.runId}`).then(r => r.json()).catch(() => null);
     if (!snap || snap.error) return;
-    $("console").textContent = `$ ${snap.command}\n` + snap.output + (snap.done ? "" : "…");
+    const cd = snap.cwd ? `cd ${snap.cwd} && ` : "";
+    $("console").textContent = `$ ${cd}${snap.command}\n` + snap.output + (snap.done ? "" : "…");
     $("console").scrollTop = $("console").scrollHeight;
     if (snap.done) {
       clearInterval(state.pollTimer); state.pollTimer = null;
@@ -524,6 +663,30 @@ document.addEventListener("keydown", e => {
 
 $("search").addEventListener("input", e => { state.query = e.target.value; applyFilter(); });
 
+/* ------------------------------------------------------------- provenance */
+/* "last update": relative age for the eye, exact instant on hover */
+function ago(iso) {
+  const then = new Date(iso), s = (Date.now() - then.getTime()) / 1000;   // [s]
+  if (!(s >= 0)) return "just now";
+  const units = [[86400 * 365, "y"], [86400 * 30, "mo"], [86400, "d"],
+                 [3600, "h"], [60, "min"]];
+  for (const [secs, tag] of units)
+    if (s >= secs) return `${Math.floor(s / secs)} ${tag} ago`;
+  return "just now";
+}
+
+function renderUpdated() {
+  const u = state.updated, el = $("updated");
+  if (!u || !u.iso) { el.textContent = "last update: unknown"; return; }
+  const when = new Date(u.iso), stamp = fmtStamp(when);
+  // day-level headline for the eye; the exact instant and its source on hover
+  el.innerHTML = `last update <b>${stamp.slice(0, 10)}</b> · ${ago(u.iso)}`;
+  const src = u.source === "git" ? "HEAD commit date"
+            : u.source === "files" ? "file mtimes (no git history here)"
+            : "unavailable";
+  el.title = `${stamp} local — ${src}`;
+}
+
 /* ----------------------------------------------------------------- boot */
 (async function boot() {
   try {
@@ -533,6 +696,11 @@ $("search").addEventListener("input", e => { state.query = e.target.value; apply
     return;
   }
   applyFilter();
+  // provenance is decoration, never a gate: report it when it arrives
+  state.updated = await fetch("/api/status")
+                    .then(r => r.json())
+                    .then(s => s.updated).catch(() => null);
+  renderUpdated();
 })();
 </script>
 </body>
