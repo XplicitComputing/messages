@@ -1,0 +1,11 @@
+# Generated C++ for the cross-check only; the repository root stays the source of truth.
+cpp/gen/
+cpp/build/
+
+# Harness scratch. The repo root already ignores *.xcs / *.xcg / *.xco; these are the app's own
+temporarily artefacts so a full test run leaves git status clean.
+_harness.log
+_reread.log
+_crosscheck.xcs
+_selftest.xcs
+__pycache__/
