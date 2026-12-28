@@ -1,0 +1,76 @@
+{
+  "tool": "xc-fatigue",
+  "version": "0.1.0",
+  "status": {
+    "code": 21,
+    "name": "Complete"
+  },
+  "timestamp": "2026-12-27T16:32:31",
+  "inputs": [
+    {
+      "path": "/home/graham/Desktop/AHI/messages-m0/apps/data-tools/xc-fatigue/data/history.xco",
+      "size_bytes": 4070,
+      "sha1": "8e43a1f437053ec04ad9544db73c658472fd685a"
+    },
+    {
+      "path": "/home/graham/Desktop/AHI/messages-m0/apps/data-tools/xc-fatigue/data/sn_curve.xco",
+      "size_bytes": 198,
+      "sha1": "ced3aa4f8e6edb16a437198fd81f494513ee276e"
+    }
+  ],
+  "results": {
+    "damage_per_block": 2.621752971744555e-06,
+    "life_blocks": 381424.1886162847,
+    "method": "goodman",
+    "su_Pa": 900000000.0,
+    "gamma": 0.5,
+    "repeats": 1.0,
+    "scatter": 1.0,
+    "tolerance_Pa": 0.0,
+    "residual": "half",
+    "unassessable": 0,
+    "history_units_raw": "MPa"
+  },
+  "spectrum": [
+    {
+      "range_Pa": 460000000.0,
+      "mean_Pa": 70000000.0,
+      "count": 0.5
+    },
+    {
+      "range_Pa": 410000000.0,
+      "mean_Pa": 85000000.0,
+      "count": 1.0
+    },
+    {
+      "range_Pa": 370000000.0,
+      "mean_Pa": 25000000.0,
+      "count": 0.5
+    },
+    {
+      "range_Pa": 300000000.0,
+      "mean_Pa": 150000000.0,
+      "count": 0.5
+    },
+    {
+      "range_Pa": 270000000.0,
+      "mean_Pa": 75000000.0,
+      "count": 0.5
+    },
+    {
+      "range_Pa": 240000000.0,
+      "mean_Pa": 60000000.0,
+      "count": 0.5
+    },
+    {
+      "range_Pa": 220000000.0,
+      "mean_Pa": 150000000.0,
+      "count": 1.0
+    },
+    {
+      "range_Pa": 180000000.0,
+      "mean_Pa": 90000000.0,
+      "count": 0.5
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# xc-forge spec for xc-fatigue -- the app contract, as generated/validated
+# by apps/app-tools/xc-forge. The app itself lives in this directory; this
+# file records how it was described so a future regeneration stays honest.
+
+name = "xc-fatigue"            # house pattern: xc-<lowercase>
+category = "data-tools"       # becomes apps/data-tools/xc-fatigue in the deck
+
+tagline = "Fatigue & damage reduction from time-history fields"
+
+overview = """
+**xc-fatigue** is a post-solve, pre-certification gate over XC-Messages:
+it rainflow-counts scalar stress histories (Vector64), corrects for mean
+stress (Goodman/Gerber/Walker), applies an explicit interleaved [N, S]
+S-N curve, and accumulates Miner damage. It solves no physics --
+xcompute-server does the heavy work. Zones are derived implicitly from
+Elements.element_ids; explicit zone expressions come from Meta.Visual.
+Reports follow the house envelope (platform status 21/3/1) so xc-ledger
+can ingest them as gate evidence.
+"""
+
+[[command]]
+name = "info"
+help = "history summary (units, samples, extrema)"
+
+[[command]]
+name = "rainflow"
+help = "cycle spectrum only"
+
+[[command]]
+name = "damage"
+help = "Miner damage + life for one block (exit 0/3/1 by thresholds)"
+
+[[command]]
+name = "assess"
+help = "damage with JSON/CSV/Markdown reports and a damage .xco"
+
+[[command]]
+name = "hotspots"
+help = "per-node damage over a mesh, zones derived from element_ids"
