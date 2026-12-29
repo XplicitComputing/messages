@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "name": "jenga_tower",
+    "bounds": {
+      "dims": 3,
+      "min": [
+        -0.3,
+        -0.75,
+        -0.2
+      ],
+      "max": [
+        0.3,
+        0.45,
+        0.2
+      ],
+      "isSet": true
+    },
+    "appearance": {
+      "mode": 3,
+      "color": [
+        0.79,
+        0.62,
+        0.39
+      ],
+      "alpha": 1.0,
+      "visible": true
+    },
+    "properties": [
+      "block.id",
+      "block.state"
+    ],
+    "lengthUnits": 1,
+    "geometricLengthUnits": 1
+  },
+  "camera": {
+    "subject": [
+      0.0,
+      0.2025,
+      0.0
+    ],
+    "offset": [
+      0.53209785195,
+      0.218225,
+      0.53209785195
+    ],
+    "angle": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "magnification": 1.0,
+    "timeConstant": 0.1,
+    "znear": 0.01,
+    "zfar": 10.0,
+    "aov": 0.7330383,
+    "perspective": true,
+    "smooth": true,
+    "orbit": true
+  },
+  "game_variables": {
+    "intNames": [
+      "game.layers",
+      "game.slots_per_layer"
+    ],
+    "intValues": [
+      18,
+      3
+    ],
+    "intDescriptions": [
+      "tower height in layers [-]",
+      "blocks per layer [-]"
+    ],
+    "boolNames": [
+      "game.top_layer_pullable"
+    ],
+    "boolValues": [
+      false
+    ],
+    "boolDescriptions": [
+      "top layer is the building surface [-]"
+    ],
+    "doubleNames": [
+      "block.length_m",
+      "block.width_m",
+      "block.height_m",
+      "physics.gravity_m_s2"
+    ],
+    "doubleValues": [
+      0.15,
+      0.05,
+      0.025,
+      9.81
+    ],
+    "doubleDescriptions": [
+      "long axis [m]",
+      "short axis [m]",
+      "layer thickness [m]",
+      "gravitational acceleration [m/s^2]"
+    ]
+  }
+}

@@ -11,6 +11,13 @@ python3 xc-deepbarron.py sim --ticks 16 --seed 7      # run a world and audit it
 python3 xc-deepbarron.py world --seed 7               # author an asset, mint zones, draw the partition
 python3 xc-deepbarron.py sun                          # insolation across one rotation
 python3 xc-deepbarron.py inspect some_asset.xcg       # validate a foreign asset before trusting it
+python3 xc-deepbarron.py planet                       # generate the 6e6 m demo planet package
+python3 xc-deepbarron.py dig                          # SDF excavation demo: shaft, tunnel, cone
+python3 xc-deepbarron.py prospect --seed 7            # priced survey sweep over minted zones
+python3 xc-deepbarron.py live --ticks 24              # realtime TUI prototype, one frame per tick
+# explore the surface interactively: open web/explorer.html in a browser (WASD + mouse,
+# V toggles first/third person); terrain kernel parity is pinned by tests/
+python3 xc-deepbarron.py render                       # web/world.json for the ray-marched viewer
 ./tests/run_tests.sh                                  # every module's exact-invariant checks
 ```
 
@@ -60,6 +67,16 @@ later: a client that cheats breaks an invariant, and the audit rejects the actio
 | `xdb_thermal.py` | operating envelopes, diffusion, breakdown | diffusion conserves total energy exactly; machines stall before they break |
 | `xdb_solar.py` | rotating planet, insolation field | night is exactly zero; rotation is periodic to the tick |
 | `xdb_grid.py` | per-site solar, storage ceilings, Coupling transmission | delivered plus line losses equals what was sent |
+| `xdb_compute.py` | FLOP/energy/time/credit conversions; priced surveying | constants are declared data; one debit per cell, ground untouched |
+| `xdb_mint.py` | collateralized minting against locked refined mass | every mint backed by a prior lock; unlocks never strand mints |
+| `xdb_haul.py` | Coupling hauling, support Rules, cave-ins | delivered + losses exact; collapse moves mass once per cell |
+| `xdb_excavate.py` | SDF excavation: planet field minus union of drill-bit holes | net field is `max(planet, -hole_union)`; mass = displaced volume x density |
+| `xdb_campaign.py` | opt-in campaign mode as Rules over existing ledgers | verdict replays from the exported `.xcs` alone |
+| `web/` | WebGL2 ray-marched viewer over the same SDF field | Python/JS parity to 1e-9 on planet and net fields |
+| `xdb_planet.py` | xc-world-style demo planet (18 leaves), strata, T/P vs depth, site terrain, water rule | deterministic; loads through `PlanetField`; pressure hand-checked |
+| `xdb_camera.py` | first/third-person and global camera model over the site field | poses are pure functions of player + site |
+| `previews/` | CPU sphere-traced renders of the net field (`make_excavation_previews.py`) | drawn from `net_field` itself, verified non-blank by the generator |
+| `planet_previews/` | global planet, ground-level site, strata profile (`make_planet_previews.py`) | xc-world shading model: biome ramp, AO, water-sphere composite |
 | `cpp/ledger_crosscheck.cpp` | reads a Python-written `.xcs` through libprotobuf | conservation rules match ledger sums in another language |
 
 ## Schema mapping
@@ -88,11 +105,21 @@ outpost), credits it as declared supply events, mines from the site's own accoun
 backlog is visible, and trades double entry.
 
 Progression is live: an ore backlog buys a machine through queued fabrication, and when it comes online the
-same face gets cheaper to cut (18.205 J -> 11.703 J at 20 m with the hydraulic drill). The ladder currently
-holds one recipe; more tiers are the obvious next step.
+same face gets cheaper to cut (18.205 J -> 11.703 J at 20 m with the hydraulic drill). The ladder now holds
+two tiers -- hydraulic drill, then a depth-gated plasma extractor -- each validated on a test specimen
+before installation and exportable as an invention `.xcs`.
 
-Not yet built: the TUI dashboard (M4), the WebGL ray-marched world (M5), promotion to xcompute-server for
-heavy work (M6), and hauling between zones.
+Mining has an SDF field model (`xdb_excavate.py`): the planet is an implicit shape loaded from an
+xc-world `.xcg` or a native asset, digs are drill-bit primitives (cylinder, capsule, sphere, round cone)
+whose union is subtracted from the planet field, and extracted mass comes from displaced volume times a
+declared density. Tunnels are overlapping placements; waste-built structures add solid back with `min()`.
+The ledger sim still prices its face digs through `xdb_mine` -- promoting the sim loop onto the net field
+is the M5 step, not yet done.
+
+Realtime graphics, first steps: `live` runs one TUI frame per tick, and `web/index.html` ray-marches the
+same SDF (planet minus holes) in WebGL2 from `render`-generated `world.json`, with Python/JS parity tests
+guarding drift. Not yet built: a full interactive dashboard over live state, server hosting (M6), and
+multi-agent play.
 
 ## Licence
 

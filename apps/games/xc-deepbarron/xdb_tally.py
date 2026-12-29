@@ -37,6 +37,9 @@ CODE_SEVERITY = {
     "D401": "info",    # key is proposed here, not yet published by xcompute-server
     "T201": "error",   # conservation breach
     "T202": "error",   # negative balance reached an account
+    "T301": "error",   # unbacked / over-collateralised credit mint (xdb_mint)
+    "T302": "error",   # unlock would strand outstanding minted credits (xdb_mint)
+    "T303": "error",   # escrow balance disagrees with lock/unlock record (xdb_mint)
 }
 
 
@@ -92,7 +95,15 @@ def code_of(finding: str) -> str:
 
 @dataclass(frozen=True)
 class Event:
-    """A declared change in supply. Anything that is not a transfer must say why it happened."""
+    """A declared change in supply. Anything that is not a transfer must say why it happened.
+
+    `kind` distinguishes the one ordered stream of declarations from each other: "supply"
+    (mint/burn, counted by expected_total), "mint" (a collateral-backed credit mint, also
+    counted), and non-supply records -- "lock" / "unlock" (collateral moved into or out of
+    escrow) and "terminal" (a campaign outcome). Non-supply kinds move no total, so they must
+    never be counted by expected_total; keeping them in this single ordered list is what lets a
+    re-read replay lock-before-mint ordering instead of guessing it from separate note lists.
+    """
 
     tick: int
     quantity: str
@@ -100,6 +111,8 @@ class Event:
     amount_minor: int
     reason: str
     signed: bool = True          # True mint, False burn
+    kind: str = "supply"
+    collateral_grams: int = 0    # grams of escrow backing a collateral mint; 0 otherwise
 
 
 @dataclass
@@ -234,7 +247,7 @@ class Tally:
         quantity = self._quantity(key)
         total = self.opening.get(quantity.key, 0)
         for event in self.events:
-            if event.quantity != quantity.key:
+            if event.kind not in ("supply", "mint") or event.quantity != quantity.key:
                 continue
             total += event.amount_minor if event.signed else -event.amount_minor
         return total
@@ -277,8 +290,9 @@ class Tally:
                 parts.append(f"  {account}={self.balance(key, account)}")
         for event in self.events:
             sign = "+" if event.signed else "-"
-            parts.append(f"event t{event.tick} {sign}{event.quantity} {event.account} "
-                         f"{event.amount_minor} {event.reason}")
+            parts.append(f"{event.kind} t{event.tick} {sign}{event.quantity} {event.account} "
+                         f"{event.amount_minor} {event.reason}"
+                         + (f" grams={event.collateral_grams}" if event.collateral_grams else ""))
         return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 

@@ -35,6 +35,9 @@ SHOTS = [
     ("04_conservation_audit.png",
      ["python3", "tests/tamper_check.py"],
      "xc-deepbarron: a kilogram that appears from nowhere is an error exit"),
+    ("05_excavation.png",
+     ["python3", "xc-deepbarron.py", "dig"],
+     "xc-deepbarron: digs are drill-bit SDFs subtracted from the planet field"),
 ]
 
 

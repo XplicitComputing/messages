@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xc-deepbarron -- surface explorer (M4/M5 prototype)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
+               font-family: ui-monospace, Menlo, monospace; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #hud { position: fixed; left: 12px; top: 10px; white-space: pre; pointer-events: none;
+         color: #e8eefc; text-shadow: 0 1px 3px #000; font-size: 13px; line-height: 1.5; }
+  #help { position: fixed; right: 12px; bottom: 10px; color: #cdd6ea; font-size: 12px;
+          text-shadow: 0 1px 3px #000; text-align: right; opacity: .9; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud">loading terrain kernel ...</div>
+<div id="help">click to capture mouse &nbsp; WASD move &nbsp; mouse look<br>Q/E turn (no pointer lock) &nbsp; V first/third person &nbsp; Esc release</div>
+<script src="xdb_site.js"></script>
+<script>
+"use strict";
+// Surface explorer: sphere-traces the smooth SiteField heightfield (parity-tested against
+// xdb_planet.py by tests/explorer_parity_test.py) with IQ-style sky, horizon haze and a
+// water plane at up=0. Camera poses mirror xdb_camera.py: first person eye 1.7 m above
+// terrain; third person 6 m behind looking at the player.
+const EYE_HEIGHT_M = 1.7;
+const THIRD_DISTANCE_M = 6.0;
+const WALK_SPEED_M_S = 3.0;
+const WATER_LEVEL_M = 0.0;
+
+const canvas = document.getElementById("view");
+const gl = canvas.getContext("webgl2", { antialias: false });
+if (!gl) { document.getElementById("hud").textContent = "WebGL2 unavailable"; throw new Error("no webgl2"); }
+
+// Player state in site-local coordinates (east, up, north), metres.
+const player = { east: 0.0, north: 0.0, heading: Math.PI / 2, pitch: 0.0 };
+let mode = "first";                    // "first" | "third"
+const keys = new Set();
+
+function terrainHeight(e, n) { return XdbSite.height(e, n); }
+
+function cameraPose() {
+  const ground = terrainHeight(player.east, player.north);
+  if (mode === "first") {
+    const fwd = [Math.cos(player.heading), Math.sin(player.heading)];
+    return { pos: [player.east, ground + EYE_HEIGHT_M, player.north],
+             yaw: player.heading, pitch: player.pitch };
+  }
+  // third person: behind the player along -heading, raised slightly, looking at them
+  const back = THIRD_DISTANCE_M;
+  const px = player.east - Math.cos(player.heading) * back;
+  const pz = player.north - Math.sin(player.heading) * back;
+  const py = terrainHeight(px, pz) + EYE_HEIGHT_M + 1.2;
+  return { pos: [px, py, pz], yaw: player.heading, pitch: player.pitch - 0.15 };
+}
+
+const VERT = `#version 300 es
+void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+              gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+// Heightfield SDF with the same Lipschitz correction as the Python preview renderer:
+// vertical distance divided by sqrt(1+|grad h|^2) so grazing rays cannot overshoot.
+const FRAG = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+uniform vec2 uRes; uniform vec3 uCamPos; uniform vec3 uFwd; uniform vec3 uRight; uniform vec3 uUp;
+uniform float uTanHalf; uniform vec3 uSunDir;
+float height(vec2 en) {
+  float e = en.x, n = en.y;
+  float large = 90.0 * sin(e / 4000.0) * cos(n / 3500.0 - 0.7);
+  float medium = 22.0 * abs(sin(e / 800.0 + 0.4)) * cos(n / 900.0 + 1.9);
+  float small = 4.0 * sin(e / 150.0) * cos(n / 170.0 + 2.1);
+  float nr = 900.0 * exp(-pow((n - 1800.0) / 600.0, 2)) * (0.7 + 0.3 * sin(e / 900.0));
+  float er = 700.0 * exp(-pow((e - 2200.0) / 550.0, 2)) * (0.7 + 0.3 * cos(n / 800.0));
+  return 60.0 + large + medium + small + nr + er;
+}
+float map(vec3 p) {
+  float e = p.x, n = p.z;
+  float eps = 0.5;
+  float gx = (height(vec2(e + eps, n)) - height(vec2(e - eps, n))) / (2.0 * eps);
+  float gz = (height(vec2(e, n + eps)) - height(vec2(e, n - eps))) / (2.0 * eps);
+  return (p.y - height(vec2(e, n))) / sqrt(1.0 + gx * gx + gz * gz);
+}
+vec3 normalAt(vec3 p) {
+  float e = 5e-2; vec2 k = vec2(1.0, -1.0);
+  return normalize(k.xyy * map(p + vec3(e, e, e)) + k.yyx * map(p + vec3(-e, e, -e))
+                 + k.yxy * map(p + vec3(-e, -e, e)) + k.xxx * map(p + vec3(e, -e, -e)));
+}
+vec3 skyColor(vec3 rd) {
+  float t = clamp(0.5 + 0.5 * rd.y, 0.0, 1.0);
+  vec3 sky = mix(vec3(0.74, 0.79, 0.88), vec3(0.16, 0.34, 0.68), t);
+  float cosSun = max(dot(rd, uSunDir), 0.0);
+  return sky + (step(0.9995, cosSun) * 3.0 + 0.25 * pow(cosSun, 8.0)
+                + 0.6 * pow(cosSun, 64.0)) * vec3(1.0, 0.95, 0.85);
+}
+vec3 hazeColor() { return vec3(0.86, 0.87, 0.88); }   // light grey mist, not blue sky
+float toneMap(float x) { x = max(x, 0.0); return (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14); }
+void main() {
+  vec2 uv = (2.0 * gl_FragCoord.xy - uRes) / uRes.y;
+  vec3 rd = normalize(uv.x * uRight + uv.y * uUp + uFwd);
+  vec3 ro = uCamPos;
+  float t = 0.0; bool hit = false;
+  for (int i = 0; i < 200; i++) {
+    vec3 p = ro + rd * t;
+    float d = map(p);
+    if (d < 1e-4) { hit = true; break; }
+    t += 0.9 * max(d, 0.0); if (t > 3000.0) break;
+  }
+  vec3 col;
+  if (!hit) {
+    // horizon haze on miss rays: atmosphere lightens toward rd.y=0 regardless of terrain
+    float mist = exp(-abs(rd.y) * 6.0) * 0.85;
+    col = mix(skyColor(rd), hazeColor(), mist);
+  } else {
+    vec3 p = ro + rd * t; vec3 n = normalAt(p);
+    float ndl = max(dot(n, uSunDir), 0.0);
+    // slope/elevation material ramp (mirrors the Python preview renderer)
+    vec3 grass = vec3(0.34, 0.42, 0.20); vec3 rock = vec3(0.44, 0.41, 0.38);
+    float steep = clamp((0.62 - n.y) * 4.0, 0.0, 1.0);
+    vec3 albedo = mix(grass, rock, steep);
+    if (p.y < 1.5) albedo = mix(albedo, vec3(0.76, 0.70, 0.55), clamp((2.5 - p.y) / 3.0, 0.0, 1.0));
+    float ao = 1.0;
+    for (int i = 1; i <= 4; i++) {
+      float h = 0.3 * pow(2.0, float(i - 1));
+      ao -= 0.26 * max(0.0, h - map(p + n * h)) / h;
+    }
+    ao = clamp(ao, 0.25, 1.0);
+    vec3 key = vec3(1.0, 0.95, 0.85) * 1.3 * ndl;          // diffuse halved per review
+    vec3 ambient = vec3(0.74, 0.79, 0.88) * 0.19 * (0.5 + 0.5 * n.y);
+    col = albedo * (key + ambient * ao);
+    float fog = 1.0 - exp(-pow(t / 2400.0, 1.15));
+    col = mix(col, hazeColor(), fog);
+    // water plane at up=0 over submerged terrain
+    if (rd.y < -1e-6) {
+      float tw = -ro.y / rd.y;
+      vec3 wp = ro + rd * tw;
+      if (tw > 0.0 && tw < t && height(wp.xz) < 0.0) {
+        float fresnel = 0.04 + 0.96 * pow(1.0 - clamp(-rd.y, 0.0, 1.0), 5.0);
+        vec3 water = mix(vec3(0.06, 0.30, 0.34), skyColor(rd), fresnel);
+        float foam = clamp((0.8 + height(wp.xz)) / 0.8, 0.0, 1.0);
+        col = mix(water, vec3(0.92, 0.95, 0.97), foam * (tw < t ? 1.0 : 0.0));
+      }
+    }
+    col = vec3(toneMap(col.r), toneMap(col.g), toneMap(col.b));
+  }
+  fragColor = vec4(col, 1.0);
+`;
+
+function compile(type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+  return sh;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+gl.linkProgram(prog); gl.useProgram(prog);
+const U = name => gl.getUniformLocation(prog, name);
+
+let lastTime = performance.now();
+function frame(now) {
+  const dt = Math.min((now - lastTime) / 1000.0, 0.1);
+  lastTime = now;
+  // movement mirrors xdb_camera.move_player: forward/left/back/right + Q/E turn
+  let moveF = 0, moveR = 0, turn = 0;
+  if (keys.has("w") || keys.has("arrowup")) moveF += 1;
+  if (keys.has("s") || keys.has("arrowdown")) moveF -= 1;
+  if (keys.has("d") || keys.has("arrowright")) moveR += 1;
+  if (keys.has("a") || keys.has("arrowleft")) moveR -= 1;
+  if (keys.has("e")) turn += 1;
+  if (keys.has("q")) turn -= 1;
+  player.heading += turn * Math.PI / 2 * dt;
+  const speed = WALK_SPEED_M_S * (terrainHeight(player.east, player.north) < WATER_LEVEL_M + 0.5 ? 0.4 : 1.0);
+  if (moveF || moveR) {
+    const fwd = [Math.cos(player.heading), Math.sin(player.heading)];
+    const right = [-fwd[1], fwd[0]];
+    player.east += (fwd[0] * moveF + right[0] * moveR) * speed * dt;
+    player.north += (fwd[1] * moveF + right[1] * moveR) * speed * dt;
+  }
+
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  const pose = cameraPose();
+  const cy = Math.cos(pose.yaw), sy = Math.sin(pose.yaw);
+  const cp = Math.cos(pose.pitch), sp = Math.sin(pose.pitch);
+  // site-local (east, up, north) -> shader world axes: x=east, y=up, z=north
+  const fwd = [cp * cy, sp, cp * sy];
+  const right = [-sy, 0, cy];
+  const up = [ -sp * cy, cp, -sp * sy ];
+  gl.uniform2f(U("uRes"), canvas.width, canvas.height);
+  gl.uniform3fv(U("uCamPos"), pose.pos);
+  gl.uniform3fv(U("uFwd"), fwd); gl.uniform3fv(U("uRight"), right); gl.uniform3fv(U("uUp"), up);
+  gl.uniform1f(U("uTanHalf"), Math.tan(Math.PI / 6));
+  const sun = [0.8, 0.35, -0.45]; const sl = Math.hypot(...sun);
+  gl.uniform3fv(U("uSunDir"), sun.map(v => v / sl));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  document.getElementById("hud").textContent =
+    "xc-deepbarron surface explorer (" + mode + " person)\n" +
+    "east " + player.east.toFixed(1) + " m  north " + player.north.toFixed(1) + " m  " +
+    "ground " + terrainHeight(player.east, player.north).toFixed(1) + " m\n" +
+    "heading " + ((player.heading * 180 / Math.PI) % 360).toFixed(0) + " deg";
+  requestAnimationFrame(frame);
+}
+
+addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (k === "v") { mode = mode === "first" ? "third" : "first"; return; }
+  keys.add(k);
+  if (["w","a","s","d","q","e"," ","arrowup","arrowdown","arrowleft","arrowright"].includes(k)) e.preventDefault();
+});
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+canvas.addEventListener("click", () => canvas.requestPointerLock());
+addEventListener("mousemove", e => {
+  if (document.pointerLockElement !== canvas) return;
+  player.heading += e.movementX * 0.0025;
+  player.pitch = Math.max(-1.2, Math.min(1.2, player.pitch - e.movementY * 0.0025));
+});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

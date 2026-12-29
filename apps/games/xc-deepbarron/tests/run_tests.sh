@@ -30,7 +30,8 @@ fi
 
 # Every module carrying self-checks must be listed. xc-testbed learned this the hard way: a module
 # absent from the list fails silently while the suite still prints ALL TESTS PASSED.
-for mod in xdb_units xdb_tally xdb_world xdb_zone xdb_mine xdb_craft xdb_thermal xdb_solar xdb_grid; do
+for mod in xdb_units xdb_tally xdb_world xdb_zone xdb_mine xdb_craft xdb_thermal xdb_solar xdb_grid \
+           xdb_compute xdb_mint xdb_haul xdb_excavate xdb_campaign xdb_planet xdb_camera; do
     echo "--- $mod ---"
     if python3 "$mod.py"; then
         :
@@ -81,6 +82,70 @@ if [ "$a" = "$b" ] && [ -n "$a" ]; then
 else
     echo "FAILED: same seed produced different worlds ($a vs $b)" >&2
     failed=1
+fi
+
+echo "--- campaign mode: terminal verdict recorded and replayable from the .xcs ---"
+if python3 xc-deepbarron.py sim --ticks 24 --seed 7 --campaign --out "$APP/_campaign.xcs" > "$APP/_campaign.log" 2>&1; then
+    grep -q "^campaign: won" "$APP/_campaign.log" \
+        && echo "campaign verdict OK" \
+        || { echo "FAILED: campaign did not report a win" >&2; failed=1; }
+else
+    echo "FAILED: campaign sim exited $?" >&2; failed=1
+fi
+rm -f "$APP/_campaign.xcs" "$APP/_campaign.log"
+
+echo "--- excavation tests (SDF mining model) ---"
+if python3 tests/excavation_tests.py; then
+    :
+else
+    echo "FAILED: excavation tests" >&2
+    failed=1
+fi
+
+echo "--- dig demo: SDF excavation audits clean ---"
+if python3 xc-deepbarron.py dig > /dev/null 2>&1; then
+    echo "dig OK"
+else
+    echo "FAILED: dig exited $?" >&2; failed=1
+fi
+
+echo "--- planet: demo world generation, strata, water rule ---"
+if python3 xc-deepbarron.py planet --out "$APP/_planet_check" > /dev/null 2>&1; then
+    echo "planet OK"
+else
+    echo "FAILED: planet exited $?" >&2; failed=1
+fi
+python3 -c "import shutil; shutil.rmtree('$APP/_planet_check', ignore_errors=True)"
+
+echo "--- planet previews (global, site, strata) ---"
+if python3 make_planet_previews.py > /dev/null 2>&1; then
+    echo "planet previews OK"
+else
+    echo "FAILED: planet preview generation" >&2; failed=1
+fi
+
+echo "--- excavation previews (ray-marched net field) ---"
+if python3 make_excavation_previews.py > /dev/null 2>&1; then
+    echo "previews OK"
+else
+    echo "FAILED: preview generation" >&2; failed=1
+fi
+
+echo "--- prospect: priced survey sweep audits clean ---"
+if python3 xc-deepbarron.py prospect --seed 7 > /dev/null 2>&1; then
+    echo "prospect OK"
+else
+    echo "FAILED: prospect exited $?" >&2; failed=1
+fi
+
+echo "--- WebGL viewer: Python/JS SDF parity and shader wiring ---"
+if ! command -v node >/dev/null 2>&1; then
+    echo "SKIP: no node in this environment (reported, not passed silently)"
+else
+    python3 tests/web_parity_test.py || { echo "FAILED: web parity" >&2; failed=1; }
+    python3 tests/web_static_test.py || { echo "FAILED: web static checks" >&2; failed=1; }
+    python3 tests/explorer_parity_test.py || { echo "FAILED: explorer terrain parity" >&2; failed=1; }
+    python3 tests/explorer_static_test.py || { echo "FAILED: explorer static checks" >&2; failed=1; }
 fi
 
 echo "--- a fabricated kilogram must be caught, not shrugged at ---"

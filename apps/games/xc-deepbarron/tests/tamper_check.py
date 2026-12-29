@@ -45,5 +45,26 @@ if ledger.exit_code() != 1:
     print("FAIL a vanished kilogram was not reported")
     sys.exit(1)
 
+# collateral forgery: a credit mint with no lock behind it must fail the collateral audit
+# even though plain conservation (supply was declared) passes.
+import xdb_mint
+from xdb_tally import Quantity, Tally
+
+collateral = Tally()
+collateral.declare(Quantity("Mass", "kg", 1_000), accounts=("product", xdb_mint.ESCROW_ACCOUNT))
+collateral.declare(Quantity("Credit", "[ ]", 100), accounts=("bank",))
+collateral.fund("Mass", "product", 10.0)
+xdb_mint.lock_collateral(collateral, 1_000)
+xdb_mint.mint_collateralized(collateral, "bank", 250.0)
+if xdb_mint.audit_collateral(collateral):
+    print("FAIL a properly backed mint failed the collateral audit")
+    sys.exit(1)
+collateral.mint("Credit", "bank", 10.0, "admin declaration")   # forged: no lock note
+findings = xdb_mint.audit_collateral(collateral)
+print(f"forged mint -> collateral findings: {[str(f) for f in findings]}")
+if not any(f.code == "T301" for f in findings):
+    print("FAIL a forged credit mint passed the collateral audit")
+    sys.exit(1)
+
 print("tamper_check: all checks passed")
 sys.exit(0)

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- jenga3d — 3D Jenga for the XC-Messages apps ecosystem. WebGL via Three.js
+     (vendored locally under vendor/, no CDN). Logic core: jenga.js (pure, node-tested,
+     Python-mirrored). Host bridge: xcbridge.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jenga3d — XC-Messages WebGL Jenga</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #101318; color: #cfd6e4;
+               font: 13px/1.5 "SF Mono", Consolas, monospace; }
+  #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .panel { position: absolute; top: 12px; left: 12px; padding: 10px 14px; border-radius: 8px;
+           background: rgba(13,16,24,0.85); border: 1px solid #2a3040; max-width: 400px; }
+  .panel h1 { font-size: 14px; margin: 0 0 6px; color: #e8edf7; letter-spacing: 0.5px; }
+  #status { white-space: pre-wrap; color: #9fb0cc; min-height: 2.6em; }
+  #diag { color: #5d6a84; font-size: 11px; margin-top: 2px; }
+  .row { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button, select { background: #1b2130; color: #cfd6e4; border: 1px solid #39415a; border-radius: 5px;
+                   padding: 3px 10px; font: inherit; cursor: pointer; }
+  button:hover { background: #263048; }
+  button.active { background: #7a2c1e; border-color: #b0503a; color: #ffd9cc; }
+  .help { position: absolute; bottom: 10px; left: 12px; color: #5d6a84; max-width: 720px; }
+  #banner { position: absolute; top: 36%; width: 100%; text-align: center; font-size: 26px;
+            display: none; text-shadow: 0 2px 12px #000; pointer-events: none; letter-spacing: 1px; }
+  details { margin-top: 8px; color: #7f8db0; font-size: 11px; max-height: 140px; overflow: auto; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+  kbd { background:#1b2130; border:1px solid #39415a; border-radius:3px; padding:0 5px; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div class="panel">
+  <h1>jenga3d <span style="color:#5d6a84">· WebGL block tower</span></h1>
+  <div id="status">booting…</div>
+  <div id="diag"></div>
+  <div class="row">
+    <button id="newGame">New game (R)</button>
+    <select id="layersSel" title="tower height in layers">
+      <option value="9">9 layers · practice</option>
+      <option value="12">12 layers</option>
+      <option value="18" selected>18 layers · classic 54</option>
+      <option value="24">24 layers · tall</option>
+    </select>
+    <select id="modeSel" title="who plays">
+      <option value="cpu" selected>vs CPU</option>
+      <option value="solo">Solo</option>
+      <option value="2p">2 players (pass &amp; play)</option>
+    </select>
+  </div>
+  <div class="row">
+    <label style="cursor:pointer"><input type="checkbox" id="frictionChk" checked>
+      friction coupling (tribology)</label>
+  </div>
+  <div class="row">
+    <button id="exportBtn">Export snapshot</button>
+    <label style="cursor:pointer"><button id="importBtn" type="button">Import…</button></label>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+  <details><summary>XC event log (xcbridge)</summary><pre id="xclog"></pre></details>
+</div>
+
+<div id="banner"></div>
+
+<div class="help">
+  drag a block sideways to pull it out · release past halfway to take it · then click a glowing slot on top to place it.<br>
+  drag empty space&nbsp;orbit · wheel&nbsp;zoom · <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>&nbsp;place in slot · <kbd>R</kbd>&nbsp;new game.<br>
+  The top layer is the building surface — pull from below it. A block with &lt;40% support drops;
+  if it can only reach the table, the tower falls. URL: <code>?layers=12&amp;mode=2p</code>.
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

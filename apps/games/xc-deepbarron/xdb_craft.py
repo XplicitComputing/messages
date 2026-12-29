@@ -72,6 +72,7 @@ class Recipe:
     efficiency_bps: int               # what the machine is worth once built
     credits: float                    # paid to the market at submission, in whole credits
     stages: tuple[Stage, ...]
+    depth_gate_m: float = 0.0         # face depth [m] that must be reached before installable
 
     @property
     def total_ticks(self) -> int:
@@ -91,9 +92,24 @@ DRILL_T1 = Recipe(
 )
 
 
+DRILL_T2 = Recipe(
+    name="plasma extractor",
+    efficiency_bps=9_200,
+    credits=120.0,
+    depth_gate_m=16.0,                # deep ground only: the gate is a Length Rule, not a level number
+    stages=(
+        Stage("smelt alloy", target="fab_alloy", input_kg=2.4, yield_bps=8_500,
+              energy_j_per_tick=12.0, ticks=3),
+        Stage("mill frame", target="fab_frame", input_kg=1.8, yield_bps=9_000,
+              energy_j_per_tick=15.0, ticks=4),
+        Stage("assemble cell", target="fab_frame", input_kg=0.6, yield_bps=9_500,
+              energy_j_per_tick=18.0, ticks=3),
+    ),
+)
+
 # Progression ladder: each recipe yields a machine whose efficiency the mine then uses. A tuple rather
 # than a dict keeps "what can I afford next" an ordered lookup instead of a search over every recipe.
-PROGRESSION = (DRILL_T1,)
+PROGRESSION = (DRILL_T1, DRILL_T2)
 
 
 @dataclass
@@ -119,13 +135,16 @@ def ensure_accounts(ledger) -> None:
 
 
 def submit(ledger, recipe: Recipe, owner: str = "player",
-           material_source: str = "store") -> Job:
+           material_source: str = "store", current_depth_m: float = 0.0) -> Job:
     """Commit a job's material and fee. Returns the queued job; raises if the player cannot pay.
 
     Every stage's input goes into fabrication escrow at once, so the whole recipe is paid for up front and
     cancellation can return whatever has not been consumed yet. The fee goes to the market as a service
     payment rather than vanishing; neither transfer changes the world's totals.
     """
+    if current_depth_m < recipe.depth_gate_m:
+        raise CraftError(f"{recipe.name} needs a face at {recipe.depth_gate_m:g} m; "
+                         f"the pit is at {current_depth_m:g} m")
     ensure_accounts(ledger)
     needed_kg = sum(stage.input_kg for stage in recipe.stages)
     mass_minor = ledger.quantities["Mass"].to_minor(needed_kg)
@@ -155,6 +174,12 @@ _QUEUE: list[Job] = []
 def _queue_offset(ledger) -> int:
     """Keep submission order canonical without a global counter that could drift between runs."""
     return sum(1 for job in _QUEUE if not job.done)
+
+
+def clear_queue() -> None:
+    """Drop every job in flight. A fresh world starts with no fabrication under way;
+    jobs belong to the world that submitted them, not to the process."""
+    _QUEUE.clear()
 
 
 def pending() -> list[Job]:
@@ -259,6 +284,181 @@ def cancel(ledger, job: Job) -> None:
     if escrow:
         ledger.transfer("Mass", "fab_escrow", job.owner, escrow)
     job.done = True
+
+
+# -- research gate and portable inventions (addendum P3) ------------------------------------------- #
+# An invention is validated before installation and portable afterwards: a test specimen runs the
+# recipe's stage arithmetic on a small charge and must satisfy a declared Rule, then the validated
+# recipe exports as a child System (.xcs) whose efficiency constants ride in Record64 channels.
+# Import re-validates with the same rigour as xdb_world.validate_asset(): units declared,
+# size_hint present, digest matching -- findings, never a silent accept.
+RESEARCH_MIN_YIELD_BPS = 8_000        # every stage must deliver at least this share on a specimen
+SPECIMEN_GRAMS = 500                  # half a kilogram of test charge per stage
+_VALIDATED: dict[str, Recipe] = {}    # recipe_digest -> validated recipe (process-local registry)
+
+
+def recipe_digest(recipe: Recipe) -> str:
+    """Content hash of every field that defines the invention, targets included."""
+    import hashlib
+    parts = [recipe.name, str(recipe.efficiency_bps), repr(recipe.credits),
+             repr(recipe.depth_gate_m)]
+    for stage in recipe.stages:
+        parts.append(f"{stage.name}|{stage.target}|{stage.input_kg!r}|{stage.yield_bps}"
+                     f"|{stage.energy_j_per_tick!r}|{stage.ticks}")
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class ResearchResult:
+    recipe: Recipe
+    validated: bool
+    findings: tuple[str, ...] = ()
+
+
+def run_specimen(recipe: Recipe, specimen_grams: int = SPECIMEN_GRAMS) -> ResearchResult:
+    """Apply the recipe's stage arithmetic to a small specimen and check it against a Rule.
+
+    The split is exactly step()'s integer yield arithmetic (delivered + slag == input), so a
+    specimen that passes predicts what fabrication will do; the Rule is that every stage delivers
+    at least RESEARCH_MIN_YIELD_BPS of its charge. Pure arithmetic: no ledger, no clock.
+    """
+    findings: list[str] = []
+    if not 0 < recipe.efficiency_bps <= 10_000:
+        findings.append(f"efficiency {recipe.efficiency_bps} bps is outside (0, 10000]")
+    for stage in recipe.stages:
+        delivered = specimen_grams * stage.yield_bps // 10_000
+        if delivered + (specimen_grams - delivered) != specimen_grams:
+            findings.append(f"{stage.name}: specimen split does not conserve")
+        if stage.yield_bps < RESEARCH_MIN_YIELD_BPS:
+            findings.append(f"{stage.name}: yield {stage.yield_bps} bps below the "
+                            f"{RESEARCH_MIN_YIELD_BPS} bps research Rule")
+    return ResearchResult(recipe=recipe, validated=not findings, findings=tuple(findings))
+
+
+def research_recipe(recipe: Recipe) -> ResearchResult:
+    """Test a recipe on a specimen; only a passing result enters the validated registry."""
+    result = run_specimen(recipe)
+    if result.validated:
+        _VALIDATED[recipe_digest(recipe)] = recipe
+    return result
+
+
+def is_validated(recipe: Recipe) -> bool:
+    return recipe_digest(recipe) in _VALIDATED
+
+
+def install_recipe(recipe: Recipe) -> Recipe:
+    """Install a validated invention. Unvalidated recipes are refused, not guessed at."""
+    if not is_validated(recipe):
+        raise CraftError(f"{recipe.name} has not passed a test-specimen run; research it first")
+    return recipe
+
+
+def _invention_channel(record, name: str, value: float, units: str, comment: str):
+    import vector_pb2
+    vector = record.data.add()
+    vector.name, vector.units, vector.components = name, units, 1
+    vector.comment = comment
+    vector.values.extend([float(value)])
+    vector.size_hint.extend([1, 1])
+    return vector
+
+
+def export_invention(recipe: Recipe) -> bytes:
+    """Serialise a validated invention as a child System (.xcs). Stage targets ride in notes,
+    because Vector64 holds doubles only; the digest note binds them to the numeric channels."""
+    if not is_validated(recipe):
+        raise CraftError(f"cannot export unvalidated invention {recipe.name!r}")
+    import concept_pb2
+    system = concept_pb2.System()
+    record = system.physical_constants
+    record.name = f"invention:{recipe.name}"
+    record.owner = "xc-deepbarron"
+    record.length_units = 0
+    _invention_channel(record, "Invention|EfficiencyBps", recipe.efficiency_bps, "[ ]",
+                       "machine efficiency in basis points")
+    _invention_channel(record, "Invention|Credits", recipe.credits, "[ ]",
+                       "service fee paid at submission, credits")
+    _invention_channel(record, "Invention|DepthGateM", recipe.depth_gate_m, "m",
+                       "face depth [m] required before installation")
+    for index, stage in enumerate(recipe.stages):
+        _invention_channel(record, f"stage.{index}.input_kg", stage.input_kg, "kg",
+                           f"mass consumed per job by stage {index}")
+        _invention_channel(record, f"stage.{index}.yield_bps", stage.yield_bps, "[ ]",
+                           f"useful share of the charge for stage {index}, basis points")
+        _invention_channel(record, f"stage.{index}.energy_j_per_tick", stage.energy_j_per_tick,
+                           "kg m^2/s^2", f"grid draw while stage {index} runs [J/tick]")
+        _invention_channel(record, f"stage.{index}.ticks", stage.ticks, "[ ]",
+                           f"duration of stage {index}, ticks")
+    for index, stage in enumerate(recipe.stages):
+        system.notes.append(f"stage|{index}|{stage.name}|{stage.target}")
+    system.notes.append(f"validated|{recipe_digest(recipe)}")
+    return system.SerializeToString()
+
+
+def import_invention(data: bytes) -> tuple[Recipe | None, list[str]]:
+    """Validate and rebuild an invention from .xcs bytes. Returns (recipe, findings).
+
+    Any finding means no recipe: unvalidated, malformed or digest-mismatched files are reported,
+    never silently accepted. A clean import registers the recipe as validated.
+    """
+    import concept_pb2
+    system = concept_pb2.System()
+    try:
+        parsed = system.ParseFromString(data)
+    except Exception as error:                    # protobuf raises on corrupt wire format
+        return None, [f"I101 not a parseable System ({error})"]
+    if not parsed or not system.physical_constants.data:
+        return None, ["I101 empty or unparseable invention System"]
+    findings: list[str] = []
+    channels = {}
+    for vector in system.physical_constants.data:
+        if not vector.units:
+            findings.append(f"I103 channel {vector.name!r} declares no units")
+        if list(vector.size_hint) != [1, 1]:
+            findings.append(f"I104 channel {vector.name!r} has no size_hint [1, 1]")
+        channels[vector.name] = vector
+    def scalar(name: str) -> float | None:
+        vector = channels.get(name)
+        if vector is None or len(vector.values) != 1:
+            findings.append(f"I102 missing or mis-shaped channel {name!r}")
+            return None
+        return float(vector.values[0])
+    efficiency = scalar("Invention|EfficiencyBps")
+    credits = scalar("Invention|Credits")
+    gate = scalar("Invention|DepthGateM")
+    if efficiency is not None and not 0 < efficiency <= 10_000:
+        findings.append(f"I102 efficiency {efficiency:g} bps outside (0, 10000]")
+    stages: list[Stage] = []
+    index = 0
+    while f"stage.{index}.input_kg" in channels:
+        values = [scalar(f"stage.{index}.{key}") for key in
+                  ("input_kg", "yield_bps", "energy_j_per_tick", "ticks")]
+        stage_notes = [n for n in system.notes if n.startswith(f"stage|{index}|")]
+        target_note = stage_notes[0].split("|")[-1] if stage_notes else None
+        name_note = stage_notes[0].split("|")[2] if stage_notes else f"stage {index}"
+        if target_note is None or any(v is None for v in values):
+            findings.append(f"I102 stage {index} is incomplete")
+            break
+        try:
+            stages.append(Stage(name_note, target=target_note, input_kg=values[0],
+                                yield_bps=int(values[1]), energy_j_per_tick=values[2],
+                                ticks=int(values[3])))
+        except CraftError as error:
+            findings.append(f"I102 stage {index}: {error}")
+        index += 1
+    if not stages:
+        findings.append("I102 invention declares no stages")
+    validated_notes = [n.split("|", 1)[1] for n in system.notes if n.startswith("validated|")]
+    if efficiency is None or credits is None or gate is None or findings:
+        return None, findings
+    name = system.physical_constants.name.removeprefix("invention:")
+    recipe = Recipe(name=name, efficiency_bps=int(efficiency), credits=credits,
+                    stages=tuple(stages), depth_gate_m=gate)
+    if not validated_notes or validated_notes[0] != recipe_digest(recipe):
+        return None, ["I105 invention digest does not match its channels -- unvalidated or tampered"]
+    _VALIDATED[recipe_digest(recipe)] = recipe
+    return recipe, []
 
 
 def _load_entry_point():
@@ -387,7 +587,56 @@ def _self_test() -> int:
         except CraftError:
             pass
 
-    _QUEUE.clear()
+    # research gate: a specimen must pass before installation, and export/import is byte-faithful
+    if not research_recipe(DRILL_T2).validated:
+        print("FAIL the plasma extractor failed its test specimen")
+        return 1
+    weak = Recipe(name="weak forge", efficiency_bps=5_000, credits=10.0,
+                  stages=(Stage("smelt", target="fab_alloy", input_kg=1.0, yield_bps=5_000,
+                                energy_j_per_tick=5.0, ticks=2),))
+    if research_recipe(weak).validated:
+        print("FAIL a sub-8000 bps stage passed the research Rule")
+        return 1
+    try:
+        install_recipe(weak)
+        print("FAIL an unvalidated recipe was installed")
+        return 1
+    except CraftError:
+        pass
+    if not is_validated(DRILL_T2) or install_recipe(DRILL_T2) is not DRILL_T2:
+        print("FAIL a validated recipe did not install")
+        return 1
+    restored, findings = import_invention(export_invention(DRILL_T2))
+    if findings or restored != DRILL_T2:
+        print(f"FAIL invention round trip drifted: {findings} {restored!r}")
+        return 1
+    # tampering with a channel without updating the digest must be reported, not accepted
+    import concept_pb2
+    tampered = concept_pb2.System()
+    tampered.ParseFromString(export_invention(DRILL_T2))
+    for vector in tampered.physical_constants.data:
+        if vector.name == "Invention|EfficiencyBps":
+            vector.values[0] = 9_999.0
+    bad, findings = import_invention(tampered.SerializeToString())
+    if bad is not None or not any(f.startswith("I105") for f in findings):
+        print(f"FAIL a tampered invention was accepted: {findings}")
+        return 1
+    bad, findings = import_invention(b"not a system")
+    if bad is not None or not findings:
+        print("FAIL malformed invention bytes were accepted")
+        return 1
+    # depth gates refuse shallow installation without touching the ledger
+    gated = new_tally()
+    ensure_accounts(gated)
+    try:
+        submit(gated, DRILL_T2, current_depth_m=4.0)
+        print("FAIL a deep-gated recipe was submitted from a shallow face")
+        return 1
+    except CraftError:
+        pass
+
+    clear_queue()
+    _VALIDATED.clear()
     print("xdb_craft: all checks passed")
     return 0
 

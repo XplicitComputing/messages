@@ -74,6 +74,8 @@ REGISTRY: dict[str, tuple[tuple[int, ...], int]] = {
 # -- while still letting the game run today.
 PROPOSED: dict[str, tuple[tuple[int, ...], int]] = {
     "Credit": (DIMENSIONLESS, 0),      # unit of account; dimensionless by construction
+    "Grade": (DIMENSIONLESS, 0),       # surveyed ore grade as a fraction in [0, 1]
+    "Survey|Done": (DIMENSIONLESS, 0), # per-cell survey flag: 1 surveyed, 0 unknown (never NaN)
 }
 
 MODIFIERS = frozenset("""

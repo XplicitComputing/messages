@@ -1,0 +1,75 @@
+{
+  "asset": "ore_body_a",
+  "seed": 7,
+  "prims": [
+    {
+      "kind": "sphere",
+      "center": [
+        0.0,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        8.0
+      ]
+    },
+    {
+      "kind": "cylinder",
+      "center": [
+        3.0,
+        -6.0,
+        0.0
+      ],
+      "size": [
+        1.5,
+        4.0
+      ]
+    }
+  ],
+  "zones": {
+    "counts": [
+      4,
+      2,
+      3
+    ],
+    "digest": "da2857770457e7842c124f90487bedf9604edfc39232b8b4c3d054c892ed65bf"
+  },
+  "holes": [
+    {
+      "origin": [
+        0.0,
+        -4.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "bit": {
+        "kind": "cylinder",
+        "radius_m": 0.5,
+        "length_m": 2.0,
+        "tip_radius_m": 0.0
+      }
+    },
+    {
+      "origin": [
+        3.0,
+        -6.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "bit": {
+        "kind": "cone",
+        "radius_m": 1.5,
+        "length_m": 6.0,
+        "tip_radius_m": 0.2
+      }
+    }
+  ]
+}

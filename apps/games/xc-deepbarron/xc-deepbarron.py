@@ -23,8 +23,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "bindings" / "python"))
 
+import xdb_campaign                                            # noqa: E402
+import xdb_camera                                              # noqa: E402
+import xdb_compute                                             # noqa: E402
 import xdb_craft                                               # noqa: E402
+import xdb_excavate                                            # noqa: E402
 import xdb_grid                                                # noqa: E402
+import xdb_mint                                                # noqa: E402
 import xdb_mine                                                # noqa: E402
 import xdb_solar                                               # noqa: E402
 import xdb_tally as tally_mod                                    # noqa: E402
@@ -63,7 +68,8 @@ ACCOUNTS = {
     # goods leave the settlement through "market", so a sale moves mass and credits together; fab_escrow
     # is where committed material waits, which is what makes a stalled job auditable rather than missing
     "Mass": ("ground", "store", "product", "slag", "market", "player", "fab_escrow",
-             "fab_alloy", "fab_frame", "equipment"),
+             "fab_alloy", "fab_frame", "equipment", xdb_mint.ESCROW_ACCOUNT,
+             "talus", "haul_losses", "fill", "structures"),
     xdb_craft.COUNT_KEY: ("equipment",),
     # power is per-site: each site owns its account, and line losses land in their own rather than vanishing
     "Energy": (SITE_ALPHA.name + ".grid", SITE_BETA.name + ".grid", "plant", "heat",
@@ -100,7 +106,11 @@ RULE_OP = {"!=": 1, "==": 2, "<": 3, ">": 4}
 
 
 def new_tally() -> Tally:
-    """A world with its opening balances funded and nothing else assumed."""
+    """A world with its opening balances funded and nothing else assumed.
+
+    Fabrication jobs belong to a world, so a fresh tally starts with an empty queue;
+    otherwise a previous world's in-flight job would be stepped against this ledger."""
+    xdb_craft.clear_queue()
     ledger = Tally()
     for quantity in QUANTITIES:
         ledger.declare(quantity, accounts=ACCOUNTS[quantity.key])
@@ -110,7 +120,7 @@ def new_tally() -> Tally:
     return ledger
 
 
-def simulate(ledger: Tally, ticks: int, seed: int) -> list[str]:
+def simulate(ledger: Tally, ticks: int, seed: int, *, on_tick=None) -> list[str]:
     """Advance the world deterministically. Same seed and tick count give the same digest.
 
     Each tick is one unit of simulated time; no wall clock is read anywhere in this module, which is
@@ -137,8 +147,12 @@ def simulate(ledger: Tally, ticks: int, seed: int) -> list[str]:
         queued = None
         if not xdb_craft.pending() and tier < len(xdb_craft.PROGRESSION):
             recipe = xdb_craft.PROGRESSION[tier]
+            if not xdb_craft.is_validated(recipe):
+                # an invention is validated on a test specimen before it may be installed
+                xdb_craft.research_recipe(recipe)
             try:
-                xdb_craft.submit(ledger, recipe)
+                xdb_craft.install_recipe(recipe)
+                xdb_craft.submit(ledger, recipe, current_depth_m=face_depth)
                 queued = recipe.name
             except (xdb_craft.CraftError, TallyError):
                 queued = None                    # cannot afford it yet; try again next tick
@@ -190,6 +204,8 @@ def simulate(ledger: Tally, ticks: int, seed: int) -> list[str]:
         log.append(f"tick {ledger.tick:4d}  solar={harvested[PIT_SITE.name]:7.2f} J  {spill}  "
                    f"dig={dig}{note}  store={major_of(ledger, 'Mass', 'store'):7.3f} kg  "
                    f"heat={major_of(ledger, 'Energy', 'heat') * 1000:9.1f} mJ{event}")
+        if on_tick is not None:
+            on_tick(ledger, log[-1])
     return log
 
 
@@ -238,17 +254,29 @@ def build_system(ledger: Tally) -> object:
 
     system.notes.append(f"tick {ledger.tick}")
     system.notes.append(f"digest {ledger.digest()}")
+    # Declared constants ride in physical_constants too: compute conversions and the collateral
+    # rate are data a world can be re-tuned by editing, not code (PLAN §2, addendum P1/P2).
+    for vector in xdb_compute.constants_record() + [xdb_mint.terms_vector()]:
+        record.data.append(vector)
+
     system.notes.append("Rule.op mapping: " + ", ".join(f"{v}={k}" for k, v in sorted(
         RULE_OP.items(), key=lambda item: item[1])) + " (proposed; comparators are 1..8)")
 
     # Supply has to travel with the balances. A re-read ledger that cannot explain why its totals exceed
     # opening supply would fail its own audit -- correctly, since the explanation was thrown away.
+    # Lock/unlock/terminal records use their own note prefixes but keep event field order, so a
+    # re-read replays the single ordered stream exactly as it happened.
     for key in sorted(ledger.opening):
         if ledger.opening[key]:
             system.notes.append(f"opening|{key}|{ledger.opening[key]}")
     for event in ledger.events:
-        system.notes.append(f"event|{event.tick}|{'+' if event.signed else '-'}|{event.quantity}"
-                            f"|{event.account}|{event.amount_minor}|{event.reason}")
+        prefix = {"supply": "event", "mint": "event",
+                  "lock": "lock", "unlock": "unlock", "terminal": "terminal"}.get(event.kind, "event")
+        note = (f"{prefix}|{event.tick}|{'+' if event.signed else '-'}|{event.quantity}"
+                f"|{event.account}|{event.amount_minor}|{event.reason}")
+        if event.collateral_grams:
+            note += f"|{event.collateral_grams}"
+        system.notes.append(note)
     return system
 
 
@@ -266,14 +294,23 @@ def ledger_from_system(system) -> Tally:
 
     for note in system.notes:
         parts = note.split("|")
-        if parts[0] == "opening" and len(parts) == 3:
+        if note.startswith("tick "):
+            ledger.tick = int(note.split()[1])
+        elif parts[0] == "opening" and len(parts) == 3:
             ledger.opening[parts[1]] = int(parts[2])
-        elif parts[0] == "event" and len(parts) == 7:
-            _, tick, sign, key, account, amount, reason = parts
+        elif parts[0] in ("event", "lock", "unlock", "terminal") and len(parts) in (7, 8):
+            _, tick, sign, key, account, amount, reason = parts[:7]
+            kind = {"event": None, "lock": "lock", "unlock": "unlock",
+                    "terminal": "terminal"}[parts[0]]
+            grams = int(parts[7]) if len(parts) == 8 else 0
+            # a plain event is a supply record unless it carries collateral grams (a mint)
             ledger.events.append(Event(int(tick), key, account, int(amount), reason,
-                                       signed=sign == "+"))
+                                       signed=sign == "+", kind=kind or ("mint" if grams else "supply"),
+                                       collateral_grams=grams))
 
     for vector in system.physical_constants.data:
+        if vector.name not in BY_KEY:      # declared constants, not balances
+            continue
         scale = BY_KEY[vector.name].minor_per_major
         for account, major in zip(ACCOUNTS[vector.name], vector.values):
             ledger.balances[(vector.name, account)] = int(round(major * scale))
@@ -416,15 +453,21 @@ def _self_test() -> int:
     try:
         write_system(system, path)
         loaded = read_system(path)
-        if len(loaded.physical_constants.data) != len(QUANTITIES):
+        # quantity vectors come first; declared-constant channels follow them
+        if [v.name for v in loaded.physical_constants.data[:len(QUANTITIES)]] != \
+                [q.key for q in QUANTITIES]:
             print("FAIL exported ledger lost a quantity")
+            return 1
+        if not any(v.name == "e_FLOP" for v in loaded.physical_constants.data):
+            print("FAIL declared compute constants did not survive the round trip")
             return 1
         for original, restored in zip(system.physical_constants.data,
                                       loaded.physical_constants.data):
             if list(original.values) != list(restored.values):
                 print(f"FAIL {original.name} did not survive the round trip")
                 return 1
-            if list(restored.size_hint) != [1, len(ACCOUNTS[restored.name])]:
+            want_hint = [1, len(ACCOUNTS[restored.name])] if restored.name in BY_KEY else [1, 1]
+            if list(restored.size_hint) != want_hint:
                 print(f"FAIL {restored.name} lost its size_hint discriminator")
                 return 1
         rules = {r.pk: r for r in loaded.physical_constants.requirements}
@@ -462,6 +505,73 @@ def _self_test() -> int:
     return 0
 
 
+def render_world(seed: int = 7, out: Path | None = None) -> dict:
+    """Export the planet as web/world.json: prims, zones and demo dig holes.
+
+    The viewer ray-marches max(planet, -hole_union); holes here are geometry-only demo
+    placements (a starter shaft and a plasma cone), so what renders is exactly what
+    xdb_excavate.net_field evaluates. Ledger-backed digging goes through excavate().
+    """
+    import json
+    import xdb_world as world
+    import xdb_zone as zone_mod
+    prims = [world.Primitive("sphere", (0.0, -12.0, 0.0), (8.0,)),
+             world.Primitive("cylinder", (3.0, -6.0, 0.0), (1.5, 4.0))]
+    asset = world.author_asset("ore_body_a", prims)
+    partition = zone_mod.mint_zones(asset, seed=seed)
+    holes = [
+        {"origin": [0.0, -4.0, 0.0], "axis": [0.0, -1.0, 0.0],
+         "bit": {"kind": "cylinder", "radius_m": 0.5, "length_m": 2.0, "tip_radius_m": 0.0}},
+        {"origin": [3.0, -6.0, 0.0], "axis": [0.0, -1.0, 0.0],
+         "bit": {"kind": "cone", "radius_m": 1.5, "length_m": 6.0, "tip_radius_m": 0.2}},
+    ]
+    payload = {
+        "asset": "ore_body_a", "seed": seed,
+        "prims": [{"kind": p.kind, "center": list(p.center), "size": list(p.size)} for p in prims],
+        "zones": {"counts": list(partition.counts), "digest": partition.digest()},
+        "holes": holes,
+    }
+    if out is not None:
+        out.write_text(json.dumps(payload, indent=2))
+    return payload
+
+
+def prospect(seed: int = 7) -> int:
+    """Survey a minted world once per cell and report what the information cost."""
+    import hashlib
+    import xdb_world as world
+    import xdb_zone as zone_mod
+    prims = [world.Primitive("sphere", (0.0, -12.0, 0.0), (8.0,)),
+             world.Primitive("cylinder", (3.0, -6.0, 0.0), (1.5, 4.0))]
+    asset = world.author_asset("ore_body_a", prims)
+    zoneset = zone_mod.mint_zones(asset, seed=seed)
+    ledger = new_tally()
+    ledger.fund("Energy", xdb_grid.grid_account(PIT_SITE.name), 500.0)   # declared opening supply
+    state = xdb_compute.SurveyState(
+        asset_digest=hashlib.sha256(asset.SerializeToString()).hexdigest(),
+        seed=seed, counts=zoneset.counts)
+    receipts = xdb_compute.survey_sweep(ledger, state, zoneset, prims,
+                                        power_account=xdb_grid.grid_account(PIT_SITE.name))
+    grades = [r.grade for r in receipts]
+    print(f"surveyed {len(receipts)} cells (seed {seed}): "
+          f"mean grade {sum(grades) / len(grades):.3f}, "
+          f"energy spent {sum(r.draw_minor for r in receipts) / xdb_mine.MINOR_PER_JOULE:.3f} J")
+    print(f"audit: {'clean' if not any(f.severity == 'error' for f in ledger.audit()) else 'ERROR'}")
+    return ledger.exit_code()
+
+
+def live_frame(ledger: Tally, line: str) -> str:
+    """One realtime frame: the tick line plus site storage and heat as bars."""
+    grid = major_of(ledger, "Energy", xdb_grid.grid_account(PIT_SITE.name))
+    heat = major_of(ledger, "Energy", "heat")
+    bar = lambda value, cap: "#" * max(0, min(40, int(value / cap * 40)))     # noqa: E731
+    return (f"\033[Hxc-deepbarron live -- tick {ledger.tick} (q to quit)\n"
+            f"{line}\n"
+            f"alpha.grid [{bar(grid, SITE_ALPHA.capacity_j)}] {grid:8.1f} / "
+            f"{SITE_ALPHA.capacity_j:g} J\n"
+            f"heat      [{bar(heat, 200.0)}] {heat * 1000:9.1f} mJ\n")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--self-test", action="store_true", help="run exact-invariant checks")
@@ -471,6 +581,31 @@ def main(argv=None) -> int:
     sim.add_argument("--ticks", type=int, default=24)
     sim.add_argument("--seed", type=int, default=7)
     sim.add_argument("--out", type=Path, default=None, help="write the ledger as a .xcs System")
+    sim.add_argument("--campaign", action="store_true",
+                     help="opt-in campaign mode: record a terminal verdict in the System")
+
+    live = sub.add_parser("live", help="realtime TUI prototype: one frame per tick")
+    live.add_argument("--ticks", type=int, default=24)
+    live.add_argument("--seed", type=int, default=7)
+    live.add_argument("--interval", type=float, default=0.25, help="seconds between frames")
+
+    render = sub.add_parser("render", help="export web/world.json for the ray-marched viewer")
+    render.add_argument("--seed", type=int, default=7)
+    render.add_argument("--out", type=Path, default=HERE / "web" / "world.json")
+
+    prospectcmd = sub.add_parser("prospect", help="survey a minted world once per cell")
+    prospectcmd.add_argument("--seed", type=int, default=7)
+
+    sub.add_parser("dig", help="run the SDF excavation demo: shaft, tunnel, cone, structure")
+
+    planetcmd = sub.add_parser("planet", help="generate the xc-world-style demo planet package")
+    planetcmd.add_argument("--seed", default="deepbarron-demo")
+    planetcmd.add_argument("--out", type=Path, default=None)
+
+    invention = sub.add_parser("invention", help="export or import a validated recipe as .xcs")
+    invention.add_argument("action", choices=("export", "import"))
+    invention.add_argument("target", type=Path, help="recipe name (export) or file (import)")
+    invention.add_argument("--out", type=Path, default=None)
 
     show = sub.add_parser("report", help="re-read a saved .xcs and report it")
     show.add_argument("path", type=Path)
@@ -526,10 +661,92 @@ def main(argv=None) -> int:
                 print(line)
             print()
             print(report(ledger))
+            verdict = None
+            if args.campaign:
+                verdict = xdb_campaign.evaluate(ledger)
+                xdb_campaign.record_terminal(ledger, verdict)   # before writing: file explains itself
+                print(f"\ncampaign: {verdict.status} -- {'; '.join(verdict.reasons)}")
             if args.out is not None:
                 write_system(build_system(ledger), args.out)
                 print(f"\nwrote {args.out}")
+            if verdict is not None and verdict.status == "lost":
+                return 3
             return ledger.exit_code()
+
+        if args.command == "live":
+            import time
+            ledger = new_tally()
+            def frame(led, line):
+                print(live_frame(led, line), end="", flush=True)
+                if sys.stdin.isatty():
+                    import select
+                    if select.select([sys.stdin], [], [], 0)[0] and sys.stdin.readline().strip() == "q":
+                        raise KeyboardInterrupt
+            try:
+                simulate(ledger, args.ticks, args.seed,
+                         on_tick=lambda led, line: (frame(led, line), time.sleep(args.interval)))
+            except KeyboardInterrupt:
+                print("\nlive: stopped by operator")
+            print(report(ledger))
+            return ledger.exit_code()
+
+        if args.command == "render":
+            render_world(seed=args.seed, out=args.out)
+            print(f"wrote {args.out}")
+            return 0
+
+        if args.command == "prospect":
+            return prospect(seed=args.seed)
+
+        if args.command == "planet":
+            import xdb_planet
+            path, meta = xdb_planet.write_planet_package(
+                args.seed, out_dir=args.out or HERE / "planets" / args.seed)
+            print(f"wrote {path} ({meta['leaf_count']} leaves, diameter {meta['diameter_m']:g} m)")
+            profile = xdb_planet.PlanetProfile()
+            for depth in (3.0, 20.0, 60.0, 200.0):
+                temp, press, layer = profile.conditions_at(depth)
+                print(f"  {depth:6.1f} m: {layer.name:<15} T={temp:7.2f} K  "
+                      f"P={press / 1e6:8.3f} MPa  rho={layer.density_kg_m3:.0f} kg/m^3")
+            site = xdb_planet.SiteField()
+            print(f"  site anchor elevation {float(site.height(0.0, 0.0)):.1f} m above sea level")
+            print("  water rule: " + site.can_dig((0.0, -10.0, 0.0))[1])
+            return 0
+
+        if args.command == "dig":
+            ledger, state, receipts = xdb_excavate.run_demo_digs()
+            for receipt in receipts:
+                print(f"{receipt.dig.tool:<18} depth {receipt.depth_m:5.1f} m  "
+                      f"volume {receipt.volume_m3:7.3f} m^3  mass {receipt.mass_grams / 1000:9.1f} kg  "
+                      f"draw {receipt.draw_minor / xdb_mine.MINOR_PER_JOULE:7.3f} J")
+            print(f"\nholes in net field: {len(state.holes)}, structures: {len(state.structures)}")
+            print(f"shaft mouth (0,-5,0) void? {state.is_void((0.0, -5.0, 0.0))} "
+                  f"(structure re-solidified it)")
+            print(f"tunnel axis (2,-12,0) void? {state.is_void((2.0, -12.0, 0.0))}")
+            findings = ledger.audit()
+            print("audit: " + ("clean" if not any(f.severity == "error" for f in findings)
+                                  else str(findings)))
+            return ledger.exit_code()
+
+        if args.command == "invention":
+            by_name = {recipe.name: recipe for recipe in xdb_craft.PROGRESSION}
+            if args.action == "export":
+                recipe = by_name.get(args.target.as_posix())
+                if recipe is None:
+                    print(f"error: unknown recipe {args.target}", file=sys.stderr)
+                    return 1
+                xdb_craft.research_recipe(recipe)
+                out = args.out or Path(f"{recipe.name.replace(' ', '_')}.xcs")
+                out.write_bytes(xdb_craft.export_invention(recipe))
+                print(f"wrote {out}")
+                return 0
+            recipe, findings = xdb_craft.import_invention(args.target.read_bytes())
+            if findings:
+                for finding in findings:
+                    print(f"  {finding}")
+                return 3
+            print(f"invention clean: {recipe.name} ({recipe.efficiency_bps / 100:.0f}% efficient)")
+            return 0
 
         parser.print_help()
         return 0

@@ -95,6 +95,18 @@ int main(int argc, char** argv) {
                           + std::to_string(total) + " vs " + std::to_string(rule.value()) + ")");
     }
 
+    // note grammar: lock/unlock/terminal records and collateral mints must keep the
+    // field order ledger_from_system() replays, or a re-read cannot reconstruct history.
+    for (const auto& note : system.notes()) {
+        const bool is_record = note.rfind("lock|", 0) == 0 || note.rfind("unlock|", 0) == 0 ||
+                               note.rfind("terminal|", 0) == 0 || note.rfind("event|", 0) == 0;
+        if (!is_record) continue;
+        int pipes = 0;
+        for (char c : note) if (c == '|') ++pipes;
+        check(pipes == 6 || pipes == 7, "note grammar: '" + note.substr(0, 24) +
+              "...' has 7 or 8 fields");
+    }
+
     if (failures != 0) {
         std::cout << failures << " check(s) failed\n";
         return 1;
