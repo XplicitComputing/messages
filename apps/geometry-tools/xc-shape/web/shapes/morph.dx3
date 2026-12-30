@@ -1,0 +1,5 @@
+# morph -- a time-varying blend of a thinned gyroid-carved sphere and a smaller sphere  (hard-coded shape 5)
+blobA  = sphere 0.5
+web    = gyroid 0.02 0.1
+blobB  = sphere 0.2
+root   = mix 0.25 (thin 0.05 (intersect blobA web)) blobB

@@ -1,0 +1,4 @@
+# ball -- a thin-walled sphere  (reproduces hard-coded shape 0)
+ball   = sphere 0.4
+holes   = gyroid 0.01
+root   = thin 0.012 (difference ball holes)

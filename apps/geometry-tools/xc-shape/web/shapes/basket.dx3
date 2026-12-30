@@ -1,0 +1,5 @@
+# basket -- a hollow bowl woven with a gyroid, rimmed by a torus  (hard-coded shape 1)
+bowl   = sphere_cut_hollow 0.4 -0.05 0.02
+web    = gyroid 0.01
+rim    = torus 0.4 0.03 0.02
+root   = smooth_union 0.02 (intersect bowl web) rim

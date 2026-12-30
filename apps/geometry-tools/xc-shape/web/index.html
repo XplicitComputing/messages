@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xc-shape — implicit geometry authoring</title>
+<!-- build 2026-12-29c: isolate-on-select, Combine, perspective march -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>xc-shape</h1>
+  <label>shape
+    <select id="shape-select"></select>
+  </label>
+  <button id="export-btn">Export .dx3</button>
+  <button id="export-xcg-btn">Export .xcg</button>
+  <label class="file-label">Import<input type="file" id="import-file" accept=".dx3,.txt" hidden></label>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="tree-pane">
+    <h2>Tree</h2>
+    <p class="hint">Order: 1) Add a primitive, 2) Combine operators/transforms around it,
+    3) edit parameters. Clicking a node isolates it in the viewport.</p>
+    <div id="tree"></div>
+    <h3>Add primitive</h3>
+    <select id="prim-select"></select><button id="add-prim">Add</button>
+    <h3>Combine selection in</h3>
+    <select id="wrap-select"></select><button id="wrap-btn">Combine</button>
+    <p class="hint" id="wrap-hint">Select a node to combine it.</p>
+  </section>
+  <section id="viewport-pane">
+    <canvas id="view"></canvas>
+    <div id="viewport-bar">
+      <label>background
+        <select id="bg-select">
+          <option value="0" selected>none</option>
+          <option value="15">jet field</option><option value="16">hsv field</option>
+          <option value="19">iso-jet</option><option value="20">iso-hsv</option>
+          <option value="21">iso-hot</option>
+        </select>
+      </label>
+      <label>clip z <input type="number" id="clip-z" min="-1" max="1" step="0.01" value="0"></label>
+      <label>quality
+        <select id="quality-select">
+          <option value="fast">fast</option><option value="balanced" selected>balanced</option>
+          <option value="full">full</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="perspective-toggle"> perspective</label>
+      <label><input type="checkbox" id="axes-toggle"> axes</label>
+      <label><input type="checkbox" id="bbox-toggle"> bounding box</label>
+      <button id="reset-view" title="Reset camera and visual settings">⟲ reset view</button>
+      <span id="fps"></span><span id="budget"></span><span id="probe"></span>
+    </div>
+  </section>
+  <section id="inspector-pane">
+    <h2>Inspector</h2>
+    <div id="inspector"><p class="hint">Select a node in the tree.</p></div>
+    <h2>Flat program</h2>
+    <table id="flat-table"></table>
+  </section>
+</main>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>

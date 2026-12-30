@@ -1,0 +1,5 @@
+# trivet -- a hot plate: a shell of a plane intersected with a ball, plus a liddinoid foot  (hard-coded shape 2)
+plate  = plane 0 1 0 -0.05
+dome   = sphere 0.4
+bump   = lidinoid 0.04
+root   = intersect (intersect (shell plate) dome) (shell bump)

@@ -1,0 +1,12 @@
+# swiss cheese -- a rounded-cylinder body with fischer-koch holes, a rind, and three orthogonal cuts  (hard-coded shape 3)
+body   = cylinder_rounded 0.25 0.2 0.01
+holes  = fischer_koch 0.02
+rind   = cylinder_rounded 0.25 0.2 0.01
+cutX   = cylinder 0 0.1 0 0 1 0 1
+cutY   = cylinder 0.1 0 0 1 0 0 1
+cutZ   = cylinder 0 0 0.1 0 0 1 1
+d      = intersect body (thicken 0.01 holes)
+d      = union d (shell rind)
+d      = intersect d (invert cutX)
+d      = intersect d (invert cutY)
+root   = intersect d (invert cutZ)

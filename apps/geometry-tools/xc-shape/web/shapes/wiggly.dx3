@@ -1,0 +1,4 @@
+# wiggly -- a chain link carved by a liddinoid  (hard-coded shape 4)
+link   = torus_link 0.2 0.2 0.05 0.1
+bump   = lidinoid 0.01
+root   = intersect link bump

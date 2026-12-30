@@ -1,0 +1,10 @@
+# offset -- first non-concentric demo: transforms place every part
+# core sphere, a satellite translated off-axis, and a ring rotated flat
+# then squashed in z. Exercises translate / rotate / scale together.
+core   = sphere 0.3
+sat    = sphere 0.15
+sat    = translate 0.55 0.2 0 sat
+ring   = torus 0.45 0.05 0.02
+ring   = rotate 1 0 0 1.570796 0 0 0 ring
+ring   = scale 1 1 0.6 ring
+root   = smooth_union 0.03 (union core sat) ring
