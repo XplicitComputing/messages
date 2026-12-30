@@ -100,9 +100,11 @@ class Event:
     `kind` distinguishes the one ordered stream of declarations from each other: "supply"
     (mint/burn, counted by expected_total), "mint" (a collateral-backed credit mint, also
     counted), and non-supply records -- "lock" / "unlock" (collateral moved into or out of
-    escrow) and "terminal" (a campaign outcome). Non-supply kinds move no total, so they must
-    never be counted by expected_total; keeping them in this single ordered list is what lets a
-    re-read replay lock-before-mint ordering instead of guessing it from separate note lists.
+    escrow), "terminal" (a campaign outcome) and "draw" (one sampled Markov transition:
+    quantity is the chain name, account the state left, reason the state entered). Non-supply
+    kinds move no total, so they must never be counted by expected_total; keeping them in this
+    single ordered list is what lets a re-read replay lock-before-mint ordering instead of
+    guessing it from separate note lists.
     """
 
     tick: int
@@ -137,6 +139,7 @@ class Tally:
     events: list[Event] = field(default_factory=list)
     opening: dict[str, int] = field(default_factory=dict)     # quantity -> total at declaration
     tick: int = 0
+    chains: dict = field(default_factory=dict)                # name -> xdb_chains.Chain definitions
 
     # -- declaration ------------------------------------------------------- #
 

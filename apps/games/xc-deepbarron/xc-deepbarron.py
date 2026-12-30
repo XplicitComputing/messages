@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE / "bindings" / "python"))
 
 import xdb_campaign                                            # noqa: E402
 import xdb_camera                                              # noqa: E402
+import xdb_chains                                              # noqa: E402
 import xdb_compute                                             # noqa: E402
 import xdb_craft                                               # noqa: E402
 import xdb_excavate                                            # noqa: E402
@@ -88,7 +89,11 @@ OPENING = {                                        # major units, fixed so runs 
                "plant": 0.0, "heat": 0.0, xdb_grid.LOSS_ACCOUNT: 0.0},
 }
 
-SMELT_YIELD_BPS = 8_200                           # 82% of ore mass becomes product; the rest is slag
+# Smelt yield is no longer a constant: it follows the strata grade sampled this tick (xdb_chains).
+# The vein body the pit works toward, as an SDF primitive; signed distance to it picks which
+# transition matrix applies. It spans depths 9..19 m, so shallow digging is barren and rich rock
+# only appears once the face has earned its way down.
+VEIN_PRIMITIVE = ("sphere", (0.0, -14.0, 0.0), (5.0,))
 PIT_START_DEPTH_M = 4.0                          # where the first cut begins
 PIT_DEEPENS_M_PER_TICK = 1.5                     # each tick the working face sits lower than it was
 # The ore body is finite, so the face is too: past its extent there is nothing to dig and cost would grow
@@ -126,7 +131,14 @@ def simulate(ledger: Tally, ticks: int, seed: int, *, on_tick=None) -> list[str]
     Each tick is one unit of simulated time; no wall clock is read anywhere in this module, which is
     what makes a played session reproducible enough to promote into a real study later.
     """
-    rng = random.Random(seed)
+    # One salted rng stream per stochastic process: adding a chain never reshuffles another's draws,
+    # and every draw is recorded as an event, so replay reads the record rather than the PRNG.
+    strata_rng = random.Random(seed ^ 0x5A17A)
+    weather_rngs = {power.name: random.Random(seed ^ (0xBEEF1 if power.name == "alpha" else 0xBEEF2))
+                    for power in SITES}
+    strata_state = xdb_chains.STRATA_STATES[0]   # the face starts in barren rock
+    weather_state = {power.name: "clear" for power in SITES}
+    ledger.chains = xdb_chains.chain_registry()  # definitions travel with the world, not just draws
     log: list[str] = []
     tool = xdb_mine.STARTER_DRILL
     tier = 0                                     # how far up the progression ladder we have climbed
@@ -136,9 +148,16 @@ def simulate(ledger: Tally, ticks: int, seed: int, *, on_tick=None) -> list[str]
 
         # sunlight first: each site harvests what its own panels see and stores it under its own ceiling.
         # Surplus at full charge is curtailed and reported rather than quietly invented as supply.
+        # Cloud cover is a persistent Markov process per site, not independent weather noise.
         harvested, curtailed = {}, 0
         for power in SITES:
-            credited, spilled = xdb_grid.harvest(ledger, power, PLANET, ledger.tick)
+            chain = xdb_chains.weather_chain(power.name)
+            next_state = chain.sample(weather_rngs[power.name], weather_state[power.name])
+            xdb_chains.record_draw(ledger, chain.name, weather_state[power.name], next_state)
+            weather_state[power.name] = next_state
+            credited, spilled = xdb_grid.harvest(
+                ledger, power, PLANET, ledger.tick,
+                transmittance=xdb_chains.transmittance(next_state))
             harvested[power.name] = credited / xdb_mine.MINOR_PER_JOULE
             curtailed += spilled / xdb_mine.MINOR_PER_JOULE
 
@@ -168,23 +187,37 @@ def simulate(ledger: Tally, ticks: int, seed: int, *, on_tick=None) -> list[str]
 
         # mining: the face deepens only when a dig succeeds, so cost tracks real progress rather than the
         # clock. A better tool draws less for the same rock; a dig the site cannot pay for is refused whole.
+        # What the rock turns out to be is sampled from a Markov chain whose matrix is selected by the
+        # face's signed distance to the vein body -- geometry says where we are, the chain says what
+        # we find. Faulted rock costs the dig but does not advance the face.
         depth_m = min(face_depth + PIT_DEEPENS_M_PER_TICK, MAX_FACE_DEPTH_M)
         exhausted = ledger.balance("Mass", "ground") == 0
+        import xdb_world as world_mod
+        vein_prim = world_mod.Primitive(*VEIN_PRIMITIVE)
+        distance_m = float(world_mod.primitive_sdf([[0.0, -depth_m, 0.0]], vein_prim)[0])
+        next_state = xdb_chains.strata_chain(distance_m).sample(strata_rng, strata_state)
+        xdb_chains.record_draw(ledger, "strata", strata_state, next_state)
+        strata_state = next_state
+        low_g, high_g = xdb_chains.mass_range_g(strata_state)
         try:
-            cost = xdb_mine.mine(ledger, depth_m=depth_m, ore_grams=rng.randint(800, 1_200),
+            cost = xdb_mine.mine(ledger, depth_m=depth_m,
+                                 ore_grams=strata_rng.randint(low_g, high_g),
                                  equipment=tool,
                                  power_account=xdb_grid.grid_account(PIT_SITE.name))
             refused = None
-            face_depth = depth_m                  # the pit only gets deeper by actually cutting rock
+            if strata_state != "faulted":
+                face_depth = depth_m              # the pit only gets deeper by actually cutting rock
         except (xdb_mine.MineError, TallyError) as error:
             cost, refused = None, str(error)
 
         # smelting splits mass rather than destroying it: product out, slag accounted for exactly.
-        # A fixed charge per tick keeps a visible store instead of draining it to zero every time.
+        # Yield follows the grade sampled this tick; a fixed charge per tick keeps a visible store
+        # instead of draining it to zero every time.
         store = ledger.balance("Mass", "store")
         if store:
             batch = min(store, SMELT_BATCH_G)
-            ledger.convert("Mass", "store", "product", "slag", SMELT_YIELD_BPS, minor_amount=batch)
+            ledger.convert("Mass", "store", "product", "slag",
+                           xdb_chains.grade_bps(strata_state), minor_amount=batch)
 
         # trade is double entry: goods cross to the market and credits cross back. Neither ledger
         # gains anything, which is why a sale can never be a source of new money.
@@ -201,7 +234,8 @@ def simulate(ledger: Tally, ticks: int, seed: int, *, on_tick=None) -> list[str]
         spill = f"spill {curtailed:6.1f} J" if curtailed else "           "
         note = " (ground exhausted)" if exhausted and cost is not None else ""
         event = f"  [{upgraded}]" if upgraded else (f"  [queued {queued}]" if queued else "")
-        log.append(f"tick {ledger.tick:4d}  solar={harvested[PIT_SITE.name]:7.2f} J  {spill}  "
+        log.append(f"tick {ledger.tick:4d}  solar={harvested[PIT_SITE.name]:7.2f} J  "
+                   f"wx={weather_state[PIT_SITE.name]:<8} strata={strata_state:<9} {spill}  "
                    f"dig={dig}{note}  store={major_of(ledger, 'Mass', 'store'):7.3f} kg  "
                    f"heat={major_of(ledger, 'Energy', 'heat') * 1000:9.1f} mJ{event}")
         if on_tick is not None:
@@ -262,6 +296,20 @@ def build_system(ledger: Tally) -> object:
     system.notes.append("Rule.op mapping: " + ", ".join(f"{v}={k}" for k, v in sorted(
         RULE_OP.items(), key=lambda item: item[1])) + " (proposed; comparators are 1..8)")
 
+    # Stochastic processes travel as Models too: each chain's transition matrix rides in
+    # markov_matrix with state names in dofs, so a re-read restores the definitions rather than
+    # only the draws they produced. The encoding convention is stated here, not assumed.
+    if ledger.chains:
+        system.notes.append("markov_matrix encoding: size_hint=[n,n], indices are row*n+col, "
+                            "values are basis-point weights summing to 10000 per row")
+        for name in sorted(ledger.chains):
+            chain = ledger.chains[name]
+            model = system.models.add()
+            model.name = chain.name
+            model.dofs.extend(chain.states)
+            model.algorithms.append("xdb_chains.sample")
+            model.markov_matrix.CopyFrom(xdb_chains.to_markov_matrix(chain))
+
     # Supply has to travel with the balances. A re-read ledger that cannot explain why its totals exceed
     # opening supply would fail its own audit -- correctly, since the explanation was thrown away.
     # Lock/unlock/terminal records use their own note prefixes but keep event field order, so a
@@ -271,7 +319,8 @@ def build_system(ledger: Tally) -> object:
             system.notes.append(f"opening|{key}|{ledger.opening[key]}")
     for event in ledger.events:
         prefix = {"supply": "event", "mint": "event",
-                  "lock": "lock", "unlock": "unlock", "terminal": "terminal"}.get(event.kind, "event")
+                  "lock": "lock", "unlock": "unlock", "terminal": "terminal",
+                  "draw": "draw"}.get(event.kind, "event")
         note = (f"{prefix}|{event.tick}|{'+' if event.signed else '-'}|{event.quantity}"
                 f"|{event.account}|{event.amount_minor}|{event.reason}")
         if event.collateral_grams:
@@ -307,6 +356,16 @@ def ledger_from_system(system) -> Tally:
             ledger.events.append(Event(int(tick), key, account, int(amount), reason,
                                        signed=sign == "+", kind=kind or ("mint" if grams else "supply"),
                                        collateral_grams=grams))
+        elif parts[0] == "draw" and len(parts) == 7:
+            # draw|tick|+|chain|from_state|0|to_state -- a sampled transition, no totals involved
+            _, tick, _sign, chain_name, from_state, _amount, to_state = parts
+            ledger.events.append(Event(int(tick), chain_name, from_state, 0, to_state,
+                                       signed=True, kind="draw"))
+
+    for model in system.models:
+        if model.HasField("markov_matrix") and list(model.dofs):
+            ledger.chains[model.name] = xdb_chains.from_markov_matrix(
+                model.markov_matrix, states=tuple(model.dofs))
 
     for vector in system.physical_constants.data:
         if vector.name not in BY_KEY:      # declared constants, not balances
@@ -602,6 +661,11 @@ def main(argv=None) -> int:
     planetcmd.add_argument("--seed", default="deepbarron-demo")
     planetcmd.add_argument("--out", type=Path, default=None)
 
+    planetdata = sub.add_parser("planet-data",
+                                help="export the demo planet tree as web/xdb_planet_data.js")
+    planetdata.add_argument("--seed", default="deepbarron-demo")
+    planetdata.add_argument("--out", type=Path, default=None)
+
     invention = sub.add_parser("invention", help="export or import a validated recipe as .xcs")
     invention.add_argument("action", choices=("export", "import"))
     invention.add_argument("target", type=Path, help="recipe name (export) or file (import)")
@@ -697,6 +761,12 @@ def main(argv=None) -> int:
 
         if args.command == "prospect":
             return prospect(seed=args.seed)
+
+        if args.command == "planet-data":
+            import xdb_planet
+            path = xdb_planet.export_planet_js(args.seed, out_path=args.out)
+            print(f"wrote {path}")
+            return 0
 
         if args.command == "planet":
             import xdb_planet

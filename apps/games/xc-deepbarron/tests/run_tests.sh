@@ -31,7 +31,7 @@ fi
 # Every module carrying self-checks must be listed. xc-testbed learned this the hard way: a module
 # absent from the list fails silently while the suite still prints ALL TESTS PASSED.
 for mod in xdb_units xdb_tally xdb_world xdb_zone xdb_mine xdb_craft xdb_thermal xdb_solar xdb_grid \
-           xdb_compute xdb_mint xdb_haul xdb_excavate xdb_campaign xdb_planet xdb_camera; do
+           xdb_compute xdb_mint xdb_haul xdb_excavate xdb_campaign xdb_planet xdb_camera xdb_chains; do
     echo "--- $mod ---"
     if python3 "$mod.py"; then
         :
@@ -144,7 +144,7 @@ if ! command -v node >/dev/null 2>&1; then
 else
     python3 tests/web_parity_test.py || { echo "FAILED: web parity" >&2; failed=1; }
     python3 tests/web_static_test.py || { echo "FAILED: web static checks" >&2; failed=1; }
-    python3 tests/explorer_parity_test.py || { echo "FAILED: explorer terrain parity" >&2; failed=1; }
+    python3 tests/planet_js_parity_test.py || { echo "FAILED: planet JS parity" >&2; failed=1; }
     python3 tests/explorer_static_test.py || { echo "FAILED: explorer static checks" >&2; failed=1; }
 fi
 

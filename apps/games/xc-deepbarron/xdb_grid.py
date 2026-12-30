@@ -72,16 +72,18 @@ def declare_site(ledger, power: SitePower) -> None:
                    accounts=(grid_account(power.name), LOSS_ACCOUNT))
 
 
-def harvest(ledger, power: SitePower, planet: Planet, tick: int) -> tuple[int, int]:
+def harvest(ledger, power: SitePower, planet: Planet, tick: int,
+            transmittance: float | None = None) -> tuple[int, int]:
     """Credit this site's panels for one tick. Returns (credited, curtailed) in minor units.
 
     Curtailed energy is reported rather than silently dropped into the books: it never entered the world,
     so crediting it would invent supply and discarding it quietly would hide a real constraint on how
-    much array a site can usefully carry.
+    much array a site can usefully carry. `transmittance` defaults to clear sky; weather chains pass
+    cloud cover through here.
     """
     declare_site(ledger, power)
     account = grid_account(power.name)
-    field = insolation_field(planet, power.site, tick, cells=1)
+    field = insolation_field(planet, power.site, tick, cells=1, transmittance=transmittance)
     generated = generation_joules(field, power.panel_area_m2, power.efficiency)
 
     headroom = max(0, power.capacity_minor - ledger.balance("Energy", account))

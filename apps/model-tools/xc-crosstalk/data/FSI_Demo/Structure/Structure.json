@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "name": "Structure",
+    "surfaces": [
+      1,
+      2
+    ],
+    "properties": [
+      "Pressure",
+      "Displacement",
+      "Temperature"
+    ]
+  },
+  "models": [
+    {
+      "name": "Structure-physics",
+      "available_outputs": [
+        "Pressure",
+        "Displacement",
+        "Temperature"
+      ]
+    }
+  ]
+}

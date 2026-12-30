@@ -99,7 +99,8 @@ int main(int argc, char** argv) {
     // field order ledger_from_system() replays, or a re-read cannot reconstruct history.
     for (const auto& note : system.notes()) {
         const bool is_record = note.rfind("lock|", 0) == 0 || note.rfind("unlock|", 0) == 0 ||
-                               note.rfind("terminal|", 0) == 0 || note.rfind("event|", 0) == 0;
+                               note.rfind("terminal|", 0) == 0 || note.rfind("event|", 0) == 0 ||
+                               note.rfind("draw|", 0) == 0;  // sampled Markov transitions
         if (!is_record) continue;
         int pipes = 0;
         for (char c : note) if (c == '|') ++pipes;

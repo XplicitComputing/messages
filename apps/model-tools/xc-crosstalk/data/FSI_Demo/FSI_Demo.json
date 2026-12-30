@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "name": "FSI_Demo"
+  },
+  "children": [
+    "Fluid",
+    "Structure"
+  ],
+  "couplings": [
+    {
+      "source_system": "Fluid",
+      "target_system": "Structure",
+      "source_region": {
+        "name": "interface",
+        "id": 1,
+        "dimensionality": 2
+      },
+      "target_region": {
+        "name": "interface",
+        "id": 1,
+        "dimensionality": 2
+      },
+      "sampling_mode": 1,
+      "name": "fluid-structure-interface",
+      "dofs": [
+        "Pressure",
+        "Displacement"
+      ],
+      "enabled": true,
+      "forward": true
+    },
+    {
+      "source_system": "Fluid",
+      "target_system": "Structure",
+      "source_region": {
+        "name": "wall",
+        "id": 2,
+        "dimensionality": 2
+      },
+      "target_region": {
+        "name": "wall",
+        "id": 2,
+        "dimensionality": 2
+      },
+      "sampling_mode": 2,
+      "name": "wall-heat",
+      "dofs": [
+        "Temperature"
+      ],
+      "enabled": true,
+      "forward": true
+    },
+    {
+      "source_system": "Fluid",
+      "target_system": "Structure",
+      "source_region": {
+        "name": "nonexistent",
+        "id": 99,
+        "dimensionality": 2
+      },
+      "target_region": {
+        "name": "interface",
+        "id": 1,
+        "dimensionality": 2
+      },
+      "sampling_mode": 8,
+      "name": "ghost-link",
+      "dofs": [
+        "Pressure"
+      ],
+      "enabled": true,
+      "forward": true
+    }
+  ],
+  "models": [
+    {
+      "name": "FSI_Demo-physics"
+    }
+  ]
+}

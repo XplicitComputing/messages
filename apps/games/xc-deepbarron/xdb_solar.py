@@ -123,23 +123,27 @@ def daily_total_w_m2(planet: Planet, site: Site, ticks_per_day: int | None = Non
     return total
 
 
-def insolation_field(planet: Planet, site: Site, tick: int, cells: int):
+def insolation_field(planet: Planet, site: Site, tick: int, cells: int,
+                     transmittance: float | None = None):
     """The flux over a zone grid as a declared Vector64, one component per cell.
 
     Cells within a site share its latitude, so the field is uniform across the asset today; the point of
     emitting it as a vector rather than a scalar is that local shading, aspect or panel tilt can vary it
-    per cell later without changing how anything reads it.
+    per cell later without changing how anything reads it. `transmittance` defaults to clear sky;
+    weather chains (xdb_chains) supply cloud cover when they are in play.
     """
     import vector_pb2
 
     if cells <= 0:
         raise SolarError("a field needs at least one cell")
-    flux = insolation_w_m2(planet, site, tick)
+    flux = insolation_w_m2(planet, site, tick,
+                           ATMOSPHERE_TRANSMITTANCE if transmittance is None else transmittance)
     vector = vector_pb2.Vector64()
     vector.name = INSOLATION_KEY
     vector.units = INSOLATION_UNITS
     vector.components = 1
-    vector.comment = (f"clear-sky irradiance at {site.name} on tick {tick}; "
+    vector.comment = (f"irradiance at {site.name} on tick {tick} "
+                      f"(transmittance {ATMOSPHERE_TRANSMITTANCE if transmittance is None else transmittance}); "
                       f"indexed by zone-grid cell, uniform across the site")
     vector.values.extend([flux] * cells)
     vector.size_hint.extend([cells, 1])
