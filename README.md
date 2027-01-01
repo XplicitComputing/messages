@@ -2,7 +2,7 @@
 
 # Messages
 
-**A file & wire schema for sharing numerical data across high-performance computing sessions and programming environments.**
+**A file & wire schema for sharing engineering data across high-performance computing sessions and programming environments.**
 
 _Managed by XC-Operations Team_
 
