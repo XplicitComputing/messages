@@ -155,7 +155,7 @@ if (goog.DEBUG && !COMPILED) {
  * @private {!Array<number>}
  * @const
  */
-proto.Messages.Shape.repeatedFields_ = [1];
+proto.Messages.Shape.repeatedFields_ = [1,5];
 
 
 
@@ -192,7 +192,9 @@ proto.Messages.Shape.toObject = function(includeInstance, msg) {
     proto.Messages.Shape.toObject, includeInstance),
     opcode: jspb.Message.getFieldWithDefault(msg, 2, 0),
     elementIndex: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    value: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0)
+    value: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+    paramsList: (f = jspb.Message.getRepeatedFloatingPointField(msg, 5)) == null ? undefined : f,
+    name: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -245,6 +247,16 @@ proto.Messages.Shape.deserializeBinaryFromReader = function(msg, reader) {
     case 4:
       var value = /** @type {number} */ (reader.readDouble());
       msg.setValue(value);
+      break;
+    case 5:
+      var values = /** @type {!Array<number>} */ (reader.isDelimited() ? reader.readPackedFloat() : [reader.readFloat()]);
+      for (var i = 0; i < values.length; i++) {
+        msg.addParams(values[i]);
+      }
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
       break;
     default:
       reader.skipField();
@@ -301,6 +313,20 @@ proto.Messages.Shape.serializeBinaryToWriter = function(message, writer) {
   if (f !== 0.0) {
     writer.writeDouble(
       4,
+      f
+    );
+  }
+  f = message.getParamsList();
+  if (f.length > 0) {
+    writer.writePackedFloat(
+      5,
+      f
+    );
+  }
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      6,
       f
     );
   }
@@ -396,6 +422,61 @@ proto.Messages.Shape.prototype.getValue = function() {
  */
 proto.Messages.Shape.prototype.setValue = function(value) {
   return jspb.Message.setProto3FloatField(this, 4, value);
+};
+
+
+/**
+ * repeated float params = 5;
+ * @return {!Array<number>}
+ */
+proto.Messages.Shape.prototype.getParamsList = function() {
+  return /** @type {!Array<number>} */ (jspb.Message.getRepeatedFloatingPointField(this, 5));
+};
+
+
+/**
+ * @param {!Array<number>} value
+ * @return {!proto.Messages.Shape} returns this
+ */
+proto.Messages.Shape.prototype.setParamsList = function(value) {
+  return jspb.Message.setField(this, 5, value || []);
+};
+
+
+/**
+ * @param {number} value
+ * @param {number=} opt_index
+ * @return {!proto.Messages.Shape} returns this
+ */
+proto.Messages.Shape.prototype.addParams = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 5, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.Messages.Shape} returns this
+ */
+proto.Messages.Shape.prototype.clearParamsList = function() {
+  return this.setParamsList([]);
+};
+
+
+/**
+ * optional string name = 6;
+ * @return {string}
+ */
+proto.Messages.Shape.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.Messages.Shape} returns this
+ */
+proto.Messages.Shape.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 6, value);
 };
 
 

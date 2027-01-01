@@ -17,13 +17,15 @@ class Spatial
         \GPBMetadata\Vector::initOnce();
         $pool->internalAddGeneratedFile(
             '
-’
-spatial.protoMessages"d
+±
+spatial.protoMessages"‚
 Shape%
 dependencies (2.Messages.Shape
 opcode (
 element_index (
-value ("ù
+value (
+params (
+name (	"ù
 Zone
 name (	
 

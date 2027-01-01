@@ -61,8 +61,17 @@ typedef GPB_ENUM(Shape_FieldNumber) {
   Shape_FieldNumber_Opcode = 2,
   Shape_FieldNumber_ElementIndex = 3,
   Shape_FieldNumber_Value = 4,
+  Shape_FieldNumber_ParamsArray = 5,
+  Shape_FieldNumber_Name = 6,
 };
 
+/**
+ * xc-shape extension (additive, fields 5-6): the authoring tree of an
+ * implicit solid. `dependencies` are children in order (left, then right);
+ * `opcode` is the element_types.h / sdfops.h code; `value` carries the scalar
+ * operator parameter k (legacy name kept). `params` holds the node's packed
+ * vec3 slots exactly as in FlatProgram (12 floats: primitives and transforms).
+ **/
 GPB_FINAL @interface Shape : GPBMessage
 
 @property(nonatomic, readwrite, strong, null_resettable) NSMutableArray<Shape*> *dependenciesArray;
@@ -74,6 +83,12 @@ GPB_FINAL @interface Shape : GPBMessage
 @property(nonatomic, readwrite) uint32_t elementIndex;
 
 @property(nonatomic, readwrite) double value;
+
+@property(nonatomic, readwrite, strong, null_resettable) GPBFloatArray *paramsArray;
+/** The number of items in @c paramsArray without causing the array to be created. */
+@property(nonatomic, readonly) NSUInteger paramsArray_Count;
+
+@property(nonatomic, readwrite, copy, null_resettable) NSString *name;
 
 @end
 

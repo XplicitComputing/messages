@@ -12,6 +12,8 @@ Google::Protobuf::DescriptorPool.generated_pool.build do
       optional :opcode, :uint32, 2
       optional :element_index, :uint32, 3
       optional :value, :double, 4
+      repeated :params, :float, 5
+      optional :name, :string, 6
     end
     add_message "Messages.Zone" do
       optional :name, :string, 1

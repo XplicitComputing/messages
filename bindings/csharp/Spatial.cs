@@ -24,51 +24,52 @@ namespace Messages {
     static SpatialReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cg1zcGF0aWFsLnByb3RvEghNZXNzYWdlcxoMdmVjdG9yLnByb3RvImQKBVNo",
-            "YXBlEiUKDGRlcGVuZGVuY2llcxgBIAMoCzIPLk1lc3NhZ2VzLlNoYXBlEg4K",
-            "Bm9wY29kZRgCIAEoDRIVCg1lbGVtZW50X2luZGV4GAMgASgNEg0KBXZhbHVl",
-            "GAQgASgBIvkBCgRab25lEgwKBG5hbWUYASABKAkSCgoCaWQYAiABKAUSFgoO",
-            "ZGltZW5zaW9uYWxpdHkYAyABKA0SJAoIcmV2aXNpb24YBCABKAsyEi5NZXNz",
-            "YWdlcy5SZXZpc2lvbhIQCghlbGVtZW50cxgFIAMoDRIVCg1lbGVtZW50X2Nv",
-            "dW50GAYgASgNEhAKCGNvbW1lbnRzGAcgASgJEgwKBGluZm8YCCABKAkSFQoN",
-            "cmVzb3VyY2VfbmFtZRgJIAEoCRIhCgZib3VuZHMYCiABKAsyES5NZXNzYWdl",
-            "cy5FeHRyZW1hEhYKDnRlcm1pbmFsX2Nvb3JkGAsgAygCIt4BCgtHcmlkQ29u",
-            "dHJvbBINCgViYXNpcxgBIAEoDRIMCgRzaXplGAIgAygNEg8KB3NwYWNpbmcY",
-            "AyADKAESDwoHZ3JhZGluZxgEIAMoARIUCgxsZW5ndGhfdW5pdHMYCCABKA0S",
-            "EAoIdGFyZ2V0X24YCSABKAQSIQoGYm91bmRzGAogASgLMhEuTWVzc2FnZXMu",
-            "RXh0cmVtYRISCgpzeW1tZXRyaWVzGAsgAygIEhAKCGludGVyaW9yGAwgASgI",
-            "EhAKCGV4dGVyaW9yGA0gASgIEg0KBXNoZWxsGA4gASgIIvcDCgtNZXNoQ29u",
-            "dHJvbBIQCgh0YXJnZXRfbhgBIAEoBBIWCg5tYXhfaXRlcmF0aW9ucxgCIAEo",
-            "DRISCgpzaXplX3JhdGlvGAMgASgBEhIKCnNpemVfZGVjYXkYBCABKAESFQoN",
-            "c2l6ZV9leHBvbmVudBgFIAEoARISCgpjdXJ2X3JhdGlvGAYgASgBEhIKCmN1",
-            "cnZfZGVjYXkYByABKAESFQoNY3Vydl9leHBvbmVudBgIIAEoARITCgtub2Rl",
-            "X3JhZGl1cxgJIAEoARIhCgZib3VuZHMYCiABKAsyES5NZXNzYWdlcy5FeHRy",
-            "ZW1hEhQKDGxlbmd0aF91bml0cxgLIAEoDRIQCghpbnRlcmlvchgMIAEoCBIQ",
-            "CghleHRlcmlvchgNIAEoCBINCgVzaGVsbBgOIAEoCBIQCghlcXVhbGl6ZRgP",
-            "IAEoCBIOCgZzbW9vdGgYECABKAgSGgoSaW5jbHVkZV9iYWNrZ3JvdW5kGBIg",
-            "ASgIEhwKFGtlZXBfZXhpc3RpbmdfcG9pbnRzGBMgASgIEhcKD2F1dG9fZml0",
-            "X2RvbWFpbhgUIAEoCBIgChhib3VuZGFyeV9sYXllcl90aGlja25lc3MYFyAB",
-            "KAESEgoKc3ltbWV0cmllcxgYIAMoCBIUCgxiYWNrZ3JvdW5kX24YHiABKAQi",
-            "mgEKC1RyZWVDb250cm9sEhEKCW1pbl9kZXB0aBgBIAEoDRIRCgltYXhfZGVw",
-            "dGgYAiABKA0SEAoIbWF4X3NpemUYAyABKAQSGgoScmVmX2RpbWVuc2lvbmFs",
-            "aXR5GAcgASgNEhQKDGxlbmd0aF91bml0cxgIIAEoDRIhCgZib3VuZHMYCiAB",
-            "KAsyES5NZXNzYWdlcy5FeHRyZW1hIpQECghUb3BvbG9neRIMCgRuYW1lGAEg",
-            "ASgJEgwKBHR5cGUYAiABKA0SDAoEbmRpbRgDIAEoDRINCgViYXNpcxgEIAEo",
-            "DRIQCghmaWxlbmFtZRgFIAEoCRIkCghyZXZpc2lvbhgGIAEoCzISLk1lc3Nh",
-            "Z2VzLlJldmlzaW9uEgwKBGluZm8YByABKAkSIQoFbm9kZXMYCiABKAsyEi5N",
-            "ZXNzYWdlcy5FbGVtZW50cxIhCgVlZGdlcxgLIAEoCzISLk1lc3NhZ2VzLkVs",
-            "ZW1lbnRzEiEKBWZhY2VzGAwgASgLMhIuTWVzc2FnZXMuRWxlbWVudHMSIQoF",
-            "Y2VsbHMYDSABKAsyEi5NZXNzYWdlcy5FbGVtZW50cxInCg5pbXBsaWNpdF9z",
-            "aGFwZRgOIAEoCzIPLk1lc3NhZ2VzLlNoYXBlEiAKBGRhdGEYDyABKAsyEi5N",
-            "ZXNzYWdlcy5SZWNvcmQ2NBIrCgtzcGFyc2VfZGF0YRgQIAMoCzIWLk1lc3Nh",
-            "Z2VzLlNwYXJzZU1hdHJpeBIrCgxncmlkX2NvbnRyb2wYFCABKAsyFS5NZXNz",
-            "YWdlcy5HcmlkQ29udHJvbBIrCgxtZXNoX2NvbnRyb2wYFSABKAsyFS5NZXNz",
-            "YWdlcy5NZXNoQ29udHJvbBIrCgx0cmVlX2NvbnRyb2wYFiABKAsyFS5NZXNz",
-            "YWdlcy5UcmVlQ29udHJvbGIGcHJvdG8z"));
+            "Cg1zcGF0aWFsLnByb3RvEghNZXNzYWdlcxoMdmVjdG9yLnByb3RvIoIBCgVT",
+            "aGFwZRIlCgxkZXBlbmRlbmNpZXMYASADKAsyDy5NZXNzYWdlcy5TaGFwZRIO",
+            "CgZvcGNvZGUYAiABKA0SFQoNZWxlbWVudF9pbmRleBgDIAEoDRINCgV2YWx1",
+            "ZRgEIAEoARIOCgZwYXJhbXMYBSADKAISDAoEbmFtZRgGIAEoCSL5AQoEWm9u",
+            "ZRIMCgRuYW1lGAEgASgJEgoKAmlkGAIgASgFEhYKDmRpbWVuc2lvbmFsaXR5",
+            "GAMgASgNEiQKCHJldmlzaW9uGAQgASgLMhIuTWVzc2FnZXMuUmV2aXNpb24S",
+            "EAoIZWxlbWVudHMYBSADKA0SFQoNZWxlbWVudF9jb3VudBgGIAEoDRIQCghj",
+            "b21tZW50cxgHIAEoCRIMCgRpbmZvGAggASgJEhUKDXJlc291cmNlX25hbWUY",
+            "CSABKAkSIQoGYm91bmRzGAogASgLMhEuTWVzc2FnZXMuRXh0cmVtYRIWCg50",
+            "ZXJtaW5hbF9jb29yZBgLIAMoAiLeAQoLR3JpZENvbnRyb2wSDQoFYmFzaXMY",
+            "ASABKA0SDAoEc2l6ZRgCIAMoDRIPCgdzcGFjaW5nGAMgAygBEg8KB2dyYWRp",
+            "bmcYBCADKAESFAoMbGVuZ3RoX3VuaXRzGAggASgNEhAKCHRhcmdldF9uGAkg",
+            "ASgEEiEKBmJvdW5kcxgKIAEoCzIRLk1lc3NhZ2VzLkV4dHJlbWESEgoKc3lt",
+            "bWV0cmllcxgLIAMoCBIQCghpbnRlcmlvchgMIAEoCBIQCghleHRlcmlvchgN",
+            "IAEoCBINCgVzaGVsbBgOIAEoCCL3AwoLTWVzaENvbnRyb2wSEAoIdGFyZ2V0",
+            "X24YASABKAQSFgoObWF4X2l0ZXJhdGlvbnMYAiABKA0SEgoKc2l6ZV9yYXRp",
+            "bxgDIAEoARISCgpzaXplX2RlY2F5GAQgASgBEhUKDXNpemVfZXhwb25lbnQY",
+            "BSABKAESEgoKY3Vydl9yYXRpbxgGIAEoARISCgpjdXJ2X2RlY2F5GAcgASgB",
+            "EhUKDWN1cnZfZXhwb25lbnQYCCABKAESEwoLbm9kZV9yYWRpdXMYCSABKAES",
+            "IQoGYm91bmRzGAogASgLMhEuTWVzc2FnZXMuRXh0cmVtYRIUCgxsZW5ndGhf",
+            "dW5pdHMYCyABKA0SEAoIaW50ZXJpb3IYDCABKAgSEAoIZXh0ZXJpb3IYDSAB",
+            "KAgSDQoFc2hlbGwYDiABKAgSEAoIZXF1YWxpemUYDyABKAgSDgoGc21vb3Ro",
+            "GBAgASgIEhoKEmluY2x1ZGVfYmFja2dyb3VuZBgSIAEoCBIcChRrZWVwX2V4",
+            "aXN0aW5nX3BvaW50cxgTIAEoCBIXCg9hdXRvX2ZpdF9kb21haW4YFCABKAgS",
+            "IAoYYm91bmRhcnlfbGF5ZXJfdGhpY2tuZXNzGBcgASgBEhIKCnN5bW1ldHJp",
+            "ZXMYGCADKAgSFAoMYmFja2dyb3VuZF9uGB4gASgEIpoBCgtUcmVlQ29udHJv",
+            "bBIRCgltaW5fZGVwdGgYASABKA0SEQoJbWF4X2RlcHRoGAIgASgNEhAKCG1h",
+            "eF9zaXplGAMgASgEEhoKEnJlZl9kaW1lbnNpb25hbGl0eRgHIAEoDRIUCgxs",
+            "ZW5ndGhfdW5pdHMYCCABKA0SIQoGYm91bmRzGAogASgLMhEuTWVzc2FnZXMu",
+            "RXh0cmVtYSKUBAoIVG9wb2xvZ3kSDAoEbmFtZRgBIAEoCRIMCgR0eXBlGAIg",
+            "ASgNEgwKBG5kaW0YAyABKA0SDQoFYmFzaXMYBCABKA0SEAoIZmlsZW5hbWUY",
+            "BSABKAkSJAoIcmV2aXNpb24YBiABKAsyEi5NZXNzYWdlcy5SZXZpc2lvbhIM",
+            "CgRpbmZvGAcgASgJEiEKBW5vZGVzGAogASgLMhIuTWVzc2FnZXMuRWxlbWVu",
+            "dHMSIQoFZWRnZXMYCyABKAsyEi5NZXNzYWdlcy5FbGVtZW50cxIhCgVmYWNl",
+            "cxgMIAEoCzISLk1lc3NhZ2VzLkVsZW1lbnRzEiEKBWNlbGxzGA0gASgLMhIu",
+            "TWVzc2FnZXMuRWxlbWVudHMSJwoOaW1wbGljaXRfc2hhcGUYDiABKAsyDy5N",
+            "ZXNzYWdlcy5TaGFwZRIgCgRkYXRhGA8gASgLMhIuTWVzc2FnZXMuUmVjb3Jk",
+            "NjQSKwoLc3BhcnNlX2RhdGEYECADKAsyFi5NZXNzYWdlcy5TcGFyc2VNYXRy",
+            "aXgSKwoMZ3JpZF9jb250cm9sGBQgASgLMhUuTWVzc2FnZXMuR3JpZENvbnRy",
+            "b2wSKwoMbWVzaF9jb250cm9sGBUgASgLMhUuTWVzc2FnZXMuTWVzaENvbnRy",
+            "b2wSKwoMdHJlZV9jb250cm9sGBYgASgLMhUuTWVzc2FnZXMuVHJlZUNvbnRy",
+            "b2xiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Messages.VectorReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Messages.Shape), global::Messages.Shape.Parser, new[]{ "Dependencies", "Opcode", "ElementIndex", "Value" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Messages.Shape), global::Messages.Shape.Parser, new[]{ "Dependencies", "Opcode", "ElementIndex", "Value", "Params", "Name" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Messages.Zone), global::Messages.Zone.Parser, new[]{ "Name", "Id", "Dimensionality", "Revision", "Elements", "ElementCount", "Comments", "Info", "ResourceName", "Bounds", "TerminalCoord" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Messages.GridControl), global::Messages.GridControl.Parser, new[]{ "Basis", "Size", "Spacing", "Grading", "LengthUnits", "TargetN", "Bounds", "Symmetries", "Interior", "Exterior", "Shell" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Messages.MeshControl), global::Messages.MeshControl.Parser, new[]{ "TargetN", "MaxIterations", "SizeRatio", "SizeDecay", "SizeExponent", "CurvRatio", "CurvDecay", "CurvExponent", "NodeRadius", "Bounds", "LengthUnits", "Interior", "Exterior", "Shell", "Equalize", "Smooth", "IncludeBackground", "KeepExistingPoints", "AutoFitDomain", "BoundaryLayerThickness", "Symmetries", "BackgroundN" }, null, null, null, null),
@@ -80,6 +81,13 @@ namespace Messages {
 
   }
   #region Messages
+  /// <summary>
+  /// xc-shape extension (additive, fields 5-6): the authoring tree of an
+  /// implicit solid. `dependencies` are children in order (left, then right);
+  /// `opcode` is the element_types.h / sdfops.h code; `value` carries the scalar
+  /// operator parameter k (legacy name kept). `params` holds the node's packed
+  /// vec3 slots exactly as in FlatProgram (12 floats: primitives and transforms).
+  /// </summary>
   public sealed partial class Shape : pb::IMessage<Shape>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -118,6 +126,8 @@ namespace Messages {
       opcode_ = other.opcode_;
       elementIndex_ = other.elementIndex_;
       value_ = other.value_;
+      params_ = other.params_.Clone();
+      name_ = other.name_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -174,6 +184,29 @@ namespace Messages {
       }
     }
 
+    /// <summary>Field number for the "params" field.</summary>
+    public const int ParamsFieldNumber = 5;
+    private static readonly pb::FieldCodec<float> _repeated_params_codec
+        = pb::FieldCodec.ForFloat(42);
+    private readonly pbc::RepeatedField<float> params_ = new pbc::RepeatedField<float>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<float> Params {
+      get { return params_; }
+    }
+
+    /// <summary>Field number for the "name" field.</summary>
+    public const int NameFieldNumber = 6;
+    private string name_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Name {
+      get { return name_; }
+      set {
+        name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -193,6 +226,8 @@ namespace Messages {
       if (Opcode != other.Opcode) return false;
       if (ElementIndex != other.ElementIndex) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Value, other.Value)) return false;
+      if(!params_.Equals(other.params_)) return false;
+      if (Name != other.Name) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -204,6 +239,8 @@ namespace Messages {
       if (Opcode != 0) hash ^= Opcode.GetHashCode();
       if (ElementIndex != 0) hash ^= ElementIndex.GetHashCode();
       if (Value != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Value);
+      hash ^= params_.GetHashCode();
+      if (Name.Length != 0) hash ^= Name.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -235,6 +272,11 @@ namespace Messages {
         output.WriteRawTag(33);
         output.WriteDouble(Value);
       }
+      params_.WriteTo(output, _repeated_params_codec);
+      if (Name.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Name);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -258,6 +300,11 @@ namespace Messages {
         output.WriteRawTag(33);
         output.WriteDouble(Value);
       }
+      params_.WriteTo(ref output, _repeated_params_codec);
+      if (Name.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Name);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -277,6 +324,10 @@ namespace Messages {
       }
       if (Value != 0D) {
         size += 1 + 8;
+      }
+      size += params_.CalculateSize(_repeated_params_codec);
+      if (Name.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -299,6 +350,10 @@ namespace Messages {
       }
       if (other.Value != 0D) {
         Value = other.Value;
+      }
+      params_.Add(other.params_);
+      if (other.Name.Length != 0) {
+        Name = other.Name;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -331,6 +386,15 @@ namespace Messages {
             Value = input.ReadDouble();
             break;
           }
+          case 42:
+          case 45: {
+            params_.AddEntriesFrom(input, _repeated_params_codec);
+            break;
+          }
+          case 50: {
+            Name = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -360,6 +424,15 @@ namespace Messages {
           }
           case 33: {
             Value = input.ReadDouble();
+            break;
+          }
+          case 42:
+          case 45: {
+            params_.AddEntriesFrom(ref input, _repeated_params_codec);
+            break;
+          }
+          case 50: {
+            Name = input.ReadString();
             break;
           }
         }

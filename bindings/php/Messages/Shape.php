@@ -9,6 +9,12 @@ use Google\Protobuf\Internal\RepeatedField;
 use Google\Protobuf\Internal\GPBUtil;
 
 /**
+ * xc-shape extension (additive, fields 5-6): the authoring tree of an
+ * implicit solid. `dependencies` are children in order (left, then right);
+ * `opcode` is the element_types.h / sdfops.h code; `value` carries the scalar
+ * operator parameter k (legacy name kept). `params` holds the node's packed
+ * vec3 slots exactly as in FlatProgram (12 floats: primitives and transforms).
+ *
  * Generated from protobuf message <code>Messages.Shape</code>
  */
 class Shape extends \Google\Protobuf\Internal\Message
@@ -29,6 +35,14 @@ class Shape extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>double value = 4;</code>
      */
     protected $value = 0.0;
+    /**
+     * Generated from protobuf field <code>repeated float params = 5;</code>
+     */
+    private $params;
+    /**
+     * Generated from protobuf field <code>string name = 6;</code>
+     */
+    protected $name = '';
 
     /**
      * Constructor.
@@ -40,6 +54,8 @@ class Shape extends \Google\Protobuf\Internal\Message
      *     @type int $opcode
      *     @type int $element_index
      *     @type float $value
+     *     @type float[]|\Google\Protobuf\Internal\RepeatedField $params
+     *     @type string $name
      * }
      */
     public function __construct($data = NULL) {
@@ -131,6 +147,50 @@ class Shape extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkDouble($var);
         $this->value = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated float params = 5;</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getParams()
+    {
+        return $this->params;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated float params = 5;</code>
+     * @param float[]|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setParams($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::FLOAT);
+        $this->params = $arr;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string name = 6;</code>
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    /**
+     * Generated from protobuf field <code>string name = 6;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setName($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->name = $var;
 
         return $this;
     }

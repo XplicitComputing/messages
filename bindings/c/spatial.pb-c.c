@@ -277,7 +277,7 @@ void   messages__topology__free_unpacked
   assert(message->base.descriptor == &messages__topology__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor messages__shape__field_descriptors[4] =
+static const ProtobufCFieldDescriptor messages__shape__field_descriptors[6] =
 {
   {
     "dependencies",
@@ -327,17 +327,43 @@ static const ProtobufCFieldDescriptor messages__shape__field_descriptors[4] =
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "params",
+    5,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_FLOAT,
+    offsetof(Messages__Shape, n_params),
+    offsetof(Messages__Shape, params),
+    NULL,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "name",
+    6,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(Messages__Shape, name),
+    NULL,
+    &protobuf_c_empty_string,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned messages__shape__field_indices_by_name[] = {
   0,   /* field[0] = dependencies */
   2,   /* field[2] = element_index */
+  5,   /* field[5] = name */
   1,   /* field[1] = opcode */
+  4,   /* field[4] = params */
   3,   /* field[3] = value */
 };
 static const ProtobufCIntRange messages__shape__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 4 }
+  { 0, 6 }
 };
 const ProtobufCMessageDescriptor messages__shape__descriptor =
 {
@@ -347,7 +373,7 @@ const ProtobufCMessageDescriptor messages__shape__descriptor =
   "Messages__Shape",
   "Messages",
   sizeof(Messages__Shape),
-  4,
+  6,
   messages__shape__field_descriptors,
   messages__shape__field_indices_by_name,
   1,  messages__shape__number_ranges,

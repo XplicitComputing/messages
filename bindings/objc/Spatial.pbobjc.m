@@ -66,12 +66,16 @@ static GPBFileDescriptor *SpatialRoot_FileDescriptor(void) {
 @dynamic opcode;
 @dynamic elementIndex;
 @dynamic value;
+@dynamic paramsArray, paramsArray_Count;
+@dynamic name;
 
 typedef struct Shape__storage_ {
   uint32_t _has_storage_[1];
   uint32_t opcode;
   uint32_t elementIndex;
   NSMutableArray *dependenciesArray;
+  GPBFloatArray *paramsArray;
+  NSString *name;
   double value;
 } Shape__storage_;
 
@@ -116,6 +120,24 @@ typedef struct Shape__storage_ {
         .offset = (uint32_t)offsetof(Shape__storage_, value),
         .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
         .dataType = GPBDataTypeDouble,
+      },
+      {
+        .name = "paramsArray",
+        .dataTypeSpecific.clazz = Nil,
+        .number = Shape_FieldNumber_ParamsArray,
+        .hasIndex = GPBNoHasBit,
+        .offset = (uint32_t)offsetof(Shape__storage_, paramsArray),
+        .flags = (GPBFieldFlags)(GPBFieldRepeated | GPBFieldPacked),
+        .dataType = GPBDataTypeFloat,
+      },
+      {
+        .name = "name",
+        .dataTypeSpecific.clazz = Nil,
+        .number = Shape_FieldNumber_Name,
+        .hasIndex = 3,
+        .offset = (uint32_t)offsetof(Shape__storage_, name),
+        .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldClearHasIvarOnZero),
+        .dataType = GPBDataTypeString,
       },
     };
     GPBDescriptor *localDescriptor =

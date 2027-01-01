@@ -29,6 +29,13 @@ typedef struct Messages__Topology Messages__Topology;
 
 /* --- messages --- */
 
+/*
+ * xc-shape extension (additive, fields 5-6): the authoring tree of an
+ * implicit solid. `dependencies` are children in order (left, then right);
+ * `opcode` is the element_types.h / sdfops.h code; `value` carries the scalar
+ * operator parameter k (legacy name kept). `params` holds the node's packed
+ * vec3 slots exactly as in FlatProgram (12 floats: primitives and transforms).
+ */
 struct  Messages__Shape
 {
   ProtobufCMessage base;
@@ -37,10 +44,13 @@ struct  Messages__Shape
   uint32_t opcode;
   uint32_t element_index;
   double value;
+  size_t n_params;
+  float *params;
+  char *name;
 };
 #define MESSAGES__SHAPE__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&messages__shape__descriptor) \
-    , 0,NULL, 0, 0, 0 }
+    , 0,NULL, 0, 0, 0, 0,NULL, (char *)protobuf_c_empty_string }
 
 
 struct  Messages__Zone
