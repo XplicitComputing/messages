@@ -56,6 +56,17 @@ message Representation
 }
 
 
+// Parametric (non-linear) element for client-side curve rendering.
+// The client evaluates the parent-element shape functions over `nodes`
+// (canonical parent order, see common/element_types.h) instead of using
+// the tessellated triangles/lines fallback emitted alongside it. Older
+// clients ignore this field and render the fallback soup.
+message ParametricElement
+{
+    uint32 type = 1;              // Element::Type id (common/element_types.h)
+    repeated uint32 nodes = 2;    // node indices in canonical parent order
+}
+
 message Visual
 {
     Zone region = 1;
@@ -69,6 +80,7 @@ message Visual
     repeated uint32 elements_to_indices = 9;                                                            // only used on composite elements (e.g. QUAD4 represented using triangles)
     repeated uint32 indices_to_elements = 10;                                                           // only used on composite elements (e.g. QUAD4 represented using triangles)
     repeated Vector32 extras = 15;                                                                      // optional data such as displacement vectors and positions (if not nodal positions)
+    repeated ParametricElement parametric_elements = 16;                                                // higher-order elements for client-side curve evaluation (fallback soup above is always emitted too)
 }
 
 
